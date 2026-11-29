@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"github.com/jackc/pgx/v5"
 	"variedades_carolina/src/config"
 	"variedades_carolina/src/inventory/models"
 )
@@ -30,4 +31,17 @@ func ListIva(ctx context.Context) (*[]models.Iva, error) {
 	}
 
 	return &alicuotas, nil
+}
+
+func GetIva(ctx context.Context, id string, pool pgx.Tx) (*models.Iva, error){
+	sqlQuery := `SELECT id FROM inventario.alicuota WHERE id_vista=$1`
+
+	var iva models.Iva
+	err := pool.QueryRow(ctx, sqlQuery, id).Scan(&iva.ID)
+
+	if err != nil{
+		return nil, err
+	}
+
+	return &iva, nil
 }

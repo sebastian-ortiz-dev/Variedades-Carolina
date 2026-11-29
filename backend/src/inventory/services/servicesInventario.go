@@ -114,6 +114,11 @@ func GetAlerMinumum(ctx context.Context) (*DTOs.AlertCount, error){
 }
 
 func CreateProdcut(ctx context.Context, data *DTOs.CreateMovementDTO) error{
+	if data.IDCategoria == nil || data.IDMedida == nil || data.Iva == nil {
+		error_http := &errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Faltan datos del producto: categoría, medida o alícuota.", Codigo:"BAD_REQUEST"}
+		return error_http
+	}
+	
 	imagenAux := "product_defecto.jpg"
 	db := config.Poolglobal
 	pool := db.Getpool()
@@ -123,6 +128,7 @@ func CreateProdcut(ctx context.Context, data *DTOs.CreateMovementDTO) error{
 		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "Error al conectar con el servicio.", Codigo:"INTERNAL_SERVER_ERROR"}
 		return error_http
 	}
+	defer tx.Rollback(ctx)
 
 	moviment, err := repository.GetOneMoviment(ctx, data.MovementTypeID, tx)
 
@@ -145,11 +151,18 @@ func CreateProdcut(ctx context.Context, data *DTOs.CreateMovementDTO) error{
 		return error_http
 	}
 
+	iva, err := repository.GetIva(ctx, *data.Iva, tx)
+
+	if err != nil {
+		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No existe la alicuota.", Codigo:"INTERNAL_SERVER_ERROR"}
+		return error_http
+	}
+
 	if data.Imagen == "" || data.Imagen == "string"{
 		data.Imagen = imagenAux
 	}
 
-	product, err := repository.InsertProduct(ctx, data, categorie.ID, unidad.ID, tx)
+	product, err := repository.InsertProduct(ctx, data, categorie.ID, unidad.ID, iva.ID, tx)
 
 	if err != nil {
 		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "Fallo al crear el producto.", Codigo:"INTERNAL_SERVER_ERROR"}

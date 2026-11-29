@@ -5,7 +5,7 @@
 -- Dumped from database version 17.5
 -- Dumped by pg_dump version 17.5
 
--- Started on 2026-10-20 19:41:56
+-- Started on 2026-11-29 13:08:48
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -21,53 +21,43 @@ SET row_security = off;
 
 --
 -- TOC entry 6 (class 2615 OID 99570)
--- Name: autenticacion; Type: SCHEMA; Schema: -; Owner: postgres
+-- Name: autenticacion; Type: SCHEMA; Schema: -; Owner: -
 --
 
 CREATE SCHEMA autenticacion;
 
 
-ALTER SCHEMA autenticacion OWNER TO postgres;
-
 --
 -- TOC entry 9 (class 2615 OID 99573)
--- Name: currency; Type: SCHEMA; Schema: -; Owner: postgres
+-- Name: currency; Type: SCHEMA; Schema: -; Owner: -
 --
 
 CREATE SCHEMA currency;
 
 
-ALTER SCHEMA currency OWNER TO postgres;
-
 --
 -- TOC entry 10 (class 2615 OID 99574)
--- Name: deudores; Type: SCHEMA; Schema: -; Owner: postgres
+-- Name: deudores; Type: SCHEMA; Schema: -; Owner: -
 --
 
 CREATE SCHEMA deudores;
 
 
-ALTER SCHEMA deudores OWNER TO postgres;
-
 --
 -- TOC entry 7 (class 2615 OID 99571)
--- Name: inventario; Type: SCHEMA; Schema: -; Owner: postgres
+-- Name: inventario; Type: SCHEMA; Schema: -; Owner: -
 --
 
 CREATE SCHEMA inventario;
 
 
-ALTER SCHEMA inventario OWNER TO postgres;
-
 --
 -- TOC entry 8 (class 2615 OID 99572)
--- Name: ventas; Type: SCHEMA; Schema: -; Owner: postgres
+-- Name: ventas; Type: SCHEMA; Schema: -; Owner: -
 --
 
 CREATE SCHEMA ventas;
 
-
-ALTER SCHEMA ventas OWNER TO postgres;
 
 SET default_tablespace = '';
 
@@ -75,7 +65,7 @@ SET default_table_access_method = heap;
 
 --
 -- TOC entry 225 (class 1259 OID 99593)
--- Name: refreh_token; Type: TABLE; Schema: autenticacion; Owner: postgres
+-- Name: refreh_token; Type: TABLE; Schema: autenticacion; Owner: -
 --
 
 CREATE TABLE autenticacion.refreh_token (
@@ -87,11 +77,9 @@ CREATE TABLE autenticacion.refreh_token (
 );
 
 
-ALTER TABLE autenticacion.refreh_token OWNER TO postgres;
-
 --
 -- TOC entry 224 (class 1259 OID 99592)
--- Name: refreh_token_id_refresh_seq; Type: SEQUENCE; Schema: autenticacion; Owner: postgres
+-- Name: refreh_token_id_refresh_seq; Type: SEQUENCE; Schema: autenticacion; Owner: -
 --
 
 CREATE SEQUENCE autenticacion.refreh_token_id_refresh_seq
@@ -103,12 +91,10 @@ CREATE SEQUENCE autenticacion.refreh_token_id_refresh_seq
     CACHE 1;
 
 
-ALTER SEQUENCE autenticacion.refreh_token_id_refresh_seq OWNER TO postgres;
-
 --
--- TOC entry 5276 (class 0 OID 0)
+-- TOC entry 5286 (class 0 OID 0)
 -- Dependencies: 224
--- Name: refreh_token_id_refresh_seq; Type: SEQUENCE OWNED BY; Schema: autenticacion; Owner: postgres
+-- Name: refreh_token_id_refresh_seq; Type: SEQUENCE OWNED BY; Schema: autenticacion; Owner: -
 --
 
 ALTER SEQUENCE autenticacion.refreh_token_id_refresh_seq OWNED BY autenticacion.refreh_token.id_refresh;
@@ -116,7 +102,7 @@ ALTER SEQUENCE autenticacion.refreh_token_id_refresh_seq OWNED BY autenticacion.
 
 --
 -- TOC entry 227 (class 1259 OID 99607)
--- Name: roles; Type: TABLE; Schema: autenticacion; Owner: postgres
+-- Name: roles; Type: TABLE; Schema: autenticacion; Owner: -
 --
 
 CREATE TABLE autenticacion.roles (
@@ -126,11 +112,9 @@ CREATE TABLE autenticacion.roles (
 );
 
 
-ALTER TABLE autenticacion.roles OWNER TO postgres;
-
 --
 -- TOC entry 226 (class 1259 OID 99606)
--- Name: roles_id_rol_seq; Type: SEQUENCE; Schema: autenticacion; Owner: postgres
+-- Name: roles_id_rol_seq; Type: SEQUENCE; Schema: autenticacion; Owner: -
 --
 
 CREATE SEQUENCE autenticacion.roles_id_rol_seq
@@ -142,12 +126,10 @@ CREATE SEQUENCE autenticacion.roles_id_rol_seq
     CACHE 1;
 
 
-ALTER SEQUENCE autenticacion.roles_id_rol_seq OWNER TO postgres;
-
 --
--- TOC entry 5277 (class 0 OID 0)
+-- TOC entry 5287 (class 0 OID 0)
 -- Dependencies: 226
--- Name: roles_id_rol_seq; Type: SEQUENCE OWNED BY; Schema: autenticacion; Owner: postgres
+-- Name: roles_id_rol_seq; Type: SEQUENCE OWNED BY; Schema: autenticacion; Owner: -
 --
 
 ALTER SEQUENCE autenticacion.roles_id_rol_seq OWNED BY autenticacion.roles.id_rol;
@@ -155,7 +137,7 @@ ALTER SEQUENCE autenticacion.roles_id_rol_seq OWNED BY autenticacion.roles.id_ro
 
 --
 -- TOC entry 223 (class 1259 OID 99576)
--- Name: usuarios; Type: TABLE; Schema: autenticacion; Owner: postgres
+-- Name: usuarios; Type: TABLE; Schema: autenticacion; Owner: -
 --
 
 CREATE TABLE autenticacion.usuarios (
@@ -172,11 +154,9 @@ CREATE TABLE autenticacion.usuarios (
 );
 
 
-ALTER TABLE autenticacion.usuarios OWNER TO postgres;
-
 --
 -- TOC entry 222 (class 1259 OID 99575)
--- Name: usuarios_id_usuario_seq; Type: SEQUENCE; Schema: autenticacion; Owner: postgres
+-- Name: usuarios_id_usuario_seq; Type: SEQUENCE; Schema: autenticacion; Owner: -
 --
 
 CREATE SEQUENCE autenticacion.usuarios_id_usuario_seq
@@ -188,12 +168,10 @@ CREATE SEQUENCE autenticacion.usuarios_id_usuario_seq
     CACHE 1;
 
 
-ALTER SEQUENCE autenticacion.usuarios_id_usuario_seq OWNER TO postgres;
-
 --
--- TOC entry 5278 (class 0 OID 0)
+-- TOC entry 5288 (class 0 OID 0)
 -- Dependencies: 222
--- Name: usuarios_id_usuario_seq; Type: SEQUENCE OWNED BY; Schema: autenticacion; Owner: postgres
+-- Name: usuarios_id_usuario_seq; Type: SEQUENCE OWNED BY; Schema: autenticacion; Owner: -
 --
 
 ALTER SEQUENCE autenticacion.usuarios_id_usuario_seq OWNED BY autenticacion.usuarios.id_usuario;
@@ -201,7 +179,7 @@ ALTER SEQUENCE autenticacion.usuarios_id_usuario_seq OWNED BY autenticacion.usua
 
 --
 -- TOC entry 267 (class 1259 OID 99831)
--- Name: bancos; Type: TABLE; Schema: currency; Owner: postgres
+-- Name: bancos; Type: TABLE; Schema: currency; Owner: -
 --
 
 CREATE TABLE currency.bancos (
@@ -213,11 +191,9 @@ CREATE TABLE currency.bancos (
 );
 
 
-ALTER TABLE currency.bancos OWNER TO postgres;
-
 --
 -- TOC entry 266 (class 1259 OID 99830)
--- Name: bancos_id_banco_seq; Type: SEQUENCE; Schema: currency; Owner: postgres
+-- Name: bancos_id_banco_seq; Type: SEQUENCE; Schema: currency; Owner: -
 --
 
 CREATE SEQUENCE currency.bancos_id_banco_seq
@@ -229,12 +205,10 @@ CREATE SEQUENCE currency.bancos_id_banco_seq
     CACHE 1;
 
 
-ALTER SEQUENCE currency.bancos_id_banco_seq OWNER TO postgres;
-
 --
--- TOC entry 5279 (class 0 OID 0)
+-- TOC entry 5289 (class 0 OID 0)
 -- Dependencies: 266
--- Name: bancos_id_banco_seq; Type: SEQUENCE OWNED BY; Schema: currency; Owner: postgres
+-- Name: bancos_id_banco_seq; Type: SEQUENCE OWNED BY; Schema: currency; Owner: -
 --
 
 ALTER SEQUENCE currency.bancos_id_banco_seq OWNED BY currency.bancos.id_banco;
@@ -242,7 +216,7 @@ ALTER SEQUENCE currency.bancos_id_banco_seq OWNED BY currency.bancos.id_banco;
 
 --
 -- TOC entry 265 (class 1259 OID 99815)
--- Name: historial_tasas; Type: TABLE; Schema: currency; Owner: postgres
+-- Name: historial_tasas; Type: TABLE; Schema: currency; Owner: -
 --
 
 CREATE TABLE currency.historial_tasas (
@@ -255,21 +229,19 @@ CREATE TABLE currency.historial_tasas (
 );
 
 
-ALTER TABLE currency.historial_tasas OWNER TO postgres;
-
 --
--- TOC entry 5280 (class 0 OID 0)
+-- TOC entry 5290 (class 0 OID 0)
 -- Dependencies: 265
--- Name: COLUMN historial_tasas.fecha_tasa; Type: COMMENT; Schema: currency; Owner: postgres
+-- Name: COLUMN historial_tasas.fecha_tasa; Type: COMMENT; Schema: currency; Owner: -
 --
 
 COMMENT ON COLUMN currency.historial_tasas.fecha_tasa IS 'Una fila por día para evitar duplicados';
 
 
 --
--- TOC entry 5281 (class 0 OID 0)
+-- TOC entry 5291 (class 0 OID 0)
 -- Dependencies: 265
--- Name: COLUMN historial_tasas.valores_currency; Type: COMMENT; Schema: currency; Owner: postgres
+-- Name: COLUMN historial_tasas.valores_currency; Type: COMMENT; Schema: currency; Owner: -
 --
 
 COMMENT ON COLUMN currency.historial_tasas.valores_currency IS 'Objeto NoSQL flexible: {"EUR": 0.92, "VES": 36.5, "COP": 3900}';
@@ -277,7 +249,7 @@ COMMENT ON COLUMN currency.historial_tasas.valores_currency IS 'Objeto NoSQL fle
 
 --
 -- TOC entry 264 (class 1259 OID 99814)
--- Name: historial_tasas_id_tasa_seq; Type: SEQUENCE; Schema: currency; Owner: postgres
+-- Name: historial_tasas_id_tasa_seq; Type: SEQUENCE; Schema: currency; Owner: -
 --
 
 CREATE SEQUENCE currency.historial_tasas_id_tasa_seq
@@ -289,12 +261,10 @@ CREATE SEQUENCE currency.historial_tasas_id_tasa_seq
     CACHE 1;
 
 
-ALTER SEQUENCE currency.historial_tasas_id_tasa_seq OWNER TO postgres;
-
 --
--- TOC entry 5282 (class 0 OID 0)
+-- TOC entry 5292 (class 0 OID 0)
 -- Dependencies: 264
--- Name: historial_tasas_id_tasa_seq; Type: SEQUENCE OWNED BY; Schema: currency; Owner: postgres
+-- Name: historial_tasas_id_tasa_seq; Type: SEQUENCE OWNED BY; Schema: currency; Owner: -
 --
 
 ALTER SEQUENCE currency.historial_tasas_id_tasa_seq OWNED BY currency.historial_tasas.id_tasa;
@@ -302,7 +272,7 @@ ALTER SEQUENCE currency.historial_tasas_id_tasa_seq OWNED BY currency.historial_
 
 --
 -- TOC entry 270 (class 1259 OID 99851)
--- Name: pago_movil; Type: TABLE; Schema: currency; Owner: postgres
+-- Name: pago_movil; Type: TABLE; Schema: currency; Owner: -
 --
 
 CREATE TABLE currency.pago_movil (
@@ -315,11 +285,9 @@ CREATE TABLE currency.pago_movil (
 );
 
 
-ALTER TABLE currency.pago_movil OWNER TO postgres;
-
 --
 -- TOC entry 269 (class 1259 OID 99850)
--- Name: pago_movil_id_movil_seq; Type: SEQUENCE; Schema: currency; Owner: postgres
+-- Name: pago_movil_id_movil_seq; Type: SEQUENCE; Schema: currency; Owner: -
 --
 
 CREATE SEQUENCE currency.pago_movil_id_movil_seq
@@ -331,12 +299,10 @@ CREATE SEQUENCE currency.pago_movil_id_movil_seq
     CACHE 1;
 
 
-ALTER SEQUENCE currency.pago_movil_id_movil_seq OWNER TO postgres;
-
 --
--- TOC entry 5283 (class 0 OID 0)
+-- TOC entry 5293 (class 0 OID 0)
 -- Dependencies: 269
--- Name: pago_movil_id_movil_seq; Type: SEQUENCE OWNED BY; Schema: currency; Owner: postgres
+-- Name: pago_movil_id_movil_seq; Type: SEQUENCE OWNED BY; Schema: currency; Owner: -
 --
 
 ALTER SEQUENCE currency.pago_movil_id_movil_seq OWNED BY currency.pago_movil.id_movil;
@@ -344,7 +310,7 @@ ALTER SEQUENCE currency.pago_movil_id_movil_seq OWNED BY currency.pago_movil.id_
 
 --
 -- TOC entry 268 (class 1259 OID 99843)
--- Name: tarifas_operadoras; Type: TABLE; Schema: currency; Owner: postgres
+-- Name: tarifas_operadoras; Type: TABLE; Schema: currency; Owner: -
 --
 
 CREATE TABLE currency.tarifas_operadoras (
@@ -354,11 +320,9 @@ CREATE TABLE currency.tarifas_operadoras (
 );
 
 
-ALTER TABLE currency.tarifas_operadoras OWNER TO postgres;
-
 --
 -- TOC entry 272 (class 1259 OID 99861)
--- Name: clientes; Type: TABLE; Schema: deudores; Owner: postgres
+-- Name: clientes; Type: TABLE; Schema: deudores; Owner: -
 --
 
 CREATE TABLE deudores.clientes (
@@ -372,11 +336,9 @@ CREATE TABLE deudores.clientes (
 );
 
 
-ALTER TABLE deudores.clientes OWNER TO postgres;
-
 --
 -- TOC entry 271 (class 1259 OID 99860)
--- Name: clientes_id_cliente_seq; Type: SEQUENCE; Schema: deudores; Owner: postgres
+-- Name: clientes_id_cliente_seq; Type: SEQUENCE; Schema: deudores; Owner: -
 --
 
 CREATE SEQUENCE deudores.clientes_id_cliente_seq
@@ -388,12 +350,10 @@ CREATE SEQUENCE deudores.clientes_id_cliente_seq
     CACHE 1;
 
 
-ALTER SEQUENCE deudores.clientes_id_cliente_seq OWNER TO postgres;
-
 --
--- TOC entry 5284 (class 0 OID 0)
+-- TOC entry 5294 (class 0 OID 0)
 -- Dependencies: 271
--- Name: clientes_id_cliente_seq; Type: SEQUENCE OWNED BY; Schema: deudores; Owner: postgres
+-- Name: clientes_id_cliente_seq; Type: SEQUENCE OWNED BY; Schema: deudores; Owner: -
 --
 
 ALTER SEQUENCE deudores.clientes_id_cliente_seq OWNED BY deudores.clientes.id_cliente;
@@ -401,7 +361,7 @@ ALTER SEQUENCE deudores.clientes_id_cliente_seq OWNED BY deudores.clientes.id_cl
 
 --
 -- TOC entry 276 (class 1259 OID 99881)
--- Name: cuentas_por_cobrar; Type: TABLE; Schema: deudores; Owner: postgres
+-- Name: cuentas_por_cobrar; Type: TABLE; Schema: deudores; Owner: -
 --
 
 CREATE TABLE deudores.cuentas_por_cobrar (
@@ -419,21 +379,19 @@ CREATE TABLE deudores.cuentas_por_cobrar (
 );
 
 
-ALTER TABLE deudores.cuentas_por_cobrar OWNER TO postgres;
-
 --
--- TOC entry 5285 (class 0 OID 0)
+-- TOC entry 5295 (class 0 OID 0)
 -- Dependencies: 276
--- Name: COLUMN cuentas_por_cobrar.estado_cuenta; Type: COMMENT; Schema: deudores; Owner: postgres
+-- Name: COLUMN cuentas_por_cobrar.estado_cuenta; Type: COMMENT; Schema: deudores; Owner: -
 --
 
 COMMENT ON COLUMN deudores.cuentas_por_cobrar.estado_cuenta IS 'false = Abierta/Debe, true = Cerrada/Pagada';
 
 
 --
--- TOC entry 5286 (class 0 OID 0)
+-- TOC entry 5296 (class 0 OID 0)
 -- Dependencies: 276
--- Name: COLUMN cuentas_por_cobrar.id_venta_final; Type: COMMENT; Schema: deudores; Owner: postgres
+-- Name: COLUMN cuentas_por_cobrar.id_venta_final; Type: COMMENT; Schema: deudores; Owner: -
 --
 
 COMMENT ON COLUMN deudores.cuentas_por_cobrar.id_venta_final IS 'ID de la factura generada en ventas al cerrar la cuenta';
@@ -441,7 +399,7 @@ COMMENT ON COLUMN deudores.cuentas_por_cobrar.id_venta_final IS 'ID de la factur
 
 --
 -- TOC entry 275 (class 1259 OID 99880)
--- Name: cuentas_por_cobrar_id_cuenta_seq; Type: SEQUENCE; Schema: deudores; Owner: postgres
+-- Name: cuentas_por_cobrar_id_cuenta_seq; Type: SEQUENCE; Schema: deudores; Owner: -
 --
 
 CREATE SEQUENCE deudores.cuentas_por_cobrar_id_cuenta_seq
@@ -453,12 +411,10 @@ CREATE SEQUENCE deudores.cuentas_por_cobrar_id_cuenta_seq
     CACHE 1;
 
 
-ALTER SEQUENCE deudores.cuentas_por_cobrar_id_cuenta_seq OWNER TO postgres;
-
 --
--- TOC entry 5287 (class 0 OID 0)
+-- TOC entry 5297 (class 0 OID 0)
 -- Dependencies: 275
--- Name: cuentas_por_cobrar_id_cuenta_seq; Type: SEQUENCE OWNED BY; Schema: deudores; Owner: postgres
+-- Name: cuentas_por_cobrar_id_cuenta_seq; Type: SEQUENCE OWNED BY; Schema: deudores; Owner: -
 --
 
 ALTER SEQUENCE deudores.cuentas_por_cobrar_id_cuenta_seq OWNED BY deudores.cuentas_por_cobrar.id_cuenta;
@@ -466,7 +422,7 @@ ALTER SEQUENCE deudores.cuentas_por_cobrar_id_cuenta_seq OWNED BY deudores.cuent
 
 --
 -- TOC entry 274 (class 1259 OID 99874)
--- Name: estado_cuenta; Type: TABLE; Schema: deudores; Owner: postgres
+-- Name: estado_cuenta; Type: TABLE; Schema: deudores; Owner: -
 --
 
 CREATE TABLE deudores.estado_cuenta (
@@ -475,11 +431,9 @@ CREATE TABLE deudores.estado_cuenta (
 );
 
 
-ALTER TABLE deudores.estado_cuenta OWNER TO postgres;
-
 --
 -- TOC entry 273 (class 1259 OID 99873)
--- Name: estado_cuenta_id_estado_seq; Type: SEQUENCE; Schema: deudores; Owner: postgres
+-- Name: estado_cuenta_id_estado_seq; Type: SEQUENCE; Schema: deudores; Owner: -
 --
 
 CREATE SEQUENCE deudores.estado_cuenta_id_estado_seq
@@ -491,12 +445,10 @@ CREATE SEQUENCE deudores.estado_cuenta_id_estado_seq
     CACHE 1;
 
 
-ALTER SEQUENCE deudores.estado_cuenta_id_estado_seq OWNER TO postgres;
-
 --
--- TOC entry 5288 (class 0 OID 0)
+-- TOC entry 5298 (class 0 OID 0)
 -- Dependencies: 273
--- Name: estado_cuenta_id_estado_seq; Type: SEQUENCE OWNED BY; Schema: deudores; Owner: postgres
+-- Name: estado_cuenta_id_estado_seq; Type: SEQUENCE OWNED BY; Schema: deudores; Owner: -
 --
 
 ALTER SEQUENCE deudores.estado_cuenta_id_estado_seq OWNED BY deudores.estado_cuenta.id_estado;
@@ -504,7 +456,7 @@ ALTER SEQUENCE deudores.estado_cuenta_id_estado_seq OWNED BY deudores.estado_cue
 
 --
 -- TOC entry 280 (class 1259 OID 99906)
--- Name: historial_fiado; Type: TABLE; Schema: deudores; Owner: postgres
+-- Name: historial_fiado; Type: TABLE; Schema: deudores; Owner: -
 --
 
 CREATE TABLE deudores.historial_fiado (
@@ -516,11 +468,9 @@ CREATE TABLE deudores.historial_fiado (
 );
 
 
-ALTER TABLE deudores.historial_fiado OWNER TO postgres;
-
 --
 -- TOC entry 279 (class 1259 OID 99905)
--- Name: historial_fiado_id_fiado_seq; Type: SEQUENCE; Schema: deudores; Owner: postgres
+-- Name: historial_fiado_id_fiado_seq; Type: SEQUENCE; Schema: deudores; Owner: -
 --
 
 CREATE SEQUENCE deudores.historial_fiado_id_fiado_seq
@@ -532,12 +482,10 @@ CREATE SEQUENCE deudores.historial_fiado_id_fiado_seq
     CACHE 1;
 
 
-ALTER SEQUENCE deudores.historial_fiado_id_fiado_seq OWNER TO postgres;
-
 --
--- TOC entry 5289 (class 0 OID 0)
+-- TOC entry 5299 (class 0 OID 0)
 -- Dependencies: 279
--- Name: historial_fiado_id_fiado_seq; Type: SEQUENCE OWNED BY; Schema: deudores; Owner: postgres
+-- Name: historial_fiado_id_fiado_seq; Type: SEQUENCE OWNED BY; Schema: deudores; Owner: -
 --
 
 ALTER SEQUENCE deudores.historial_fiado_id_fiado_seq OWNED BY deudores.historial_fiado.id_fiado;
@@ -545,7 +493,7 @@ ALTER SEQUENCE deudores.historial_fiado_id_fiado_seq OWNED BY deudores.historial
 
 --
 -- TOC entry 282 (class 1259 OID 99913)
--- Name: historial_pagos; Type: TABLE; Schema: deudores; Owner: postgres
+-- Name: historial_pagos; Type: TABLE; Schema: deudores; Owner: -
 --
 
 CREATE TABLE deudores.historial_pagos (
@@ -561,12 +509,10 @@ CREATE TABLE deudores.historial_pagos (
 );
 
 
-ALTER TABLE deudores.historial_pagos OWNER TO postgres;
-
 --
--- TOC entry 5290 (class 0 OID 0)
+-- TOC entry 5300 (class 0 OID 0)
 -- Dependencies: 282
--- Name: COLUMN historial_pagos.tipo_pago; Type: COMMENT; Schema: deudores; Owner: postgres
+-- Name: COLUMN historial_pagos.tipo_pago; Type: COMMENT; Schema: deudores; Owner: -
 --
 
 COMMENT ON COLUMN deudores.historial_pagos.tipo_pago IS 'abono o completo';
@@ -574,7 +520,7 @@ COMMENT ON COLUMN deudores.historial_pagos.tipo_pago IS 'abono o completo';
 
 --
 -- TOC entry 281 (class 1259 OID 99912)
--- Name: historial_pagos_id_pago_seq; Type: SEQUENCE; Schema: deudores; Owner: postgres
+-- Name: historial_pagos_id_pago_seq; Type: SEQUENCE; Schema: deudores; Owner: -
 --
 
 CREATE SEQUENCE deudores.historial_pagos_id_pago_seq
@@ -586,12 +532,10 @@ CREATE SEQUENCE deudores.historial_pagos_id_pago_seq
     CACHE 1;
 
 
-ALTER SEQUENCE deudores.historial_pagos_id_pago_seq OWNER TO postgres;
-
 --
--- TOC entry 5291 (class 0 OID 0)
+-- TOC entry 5301 (class 0 OID 0)
 -- Dependencies: 281
--- Name: historial_pagos_id_pago_seq; Type: SEQUENCE OWNED BY; Schema: deudores; Owner: postgres
+-- Name: historial_pagos_id_pago_seq; Type: SEQUENCE OWNED BY; Schema: deudores; Owner: -
 --
 
 ALTER SEQUENCE deudores.historial_pagos_id_pago_seq OWNED BY deudores.historial_pagos.id_pago;
@@ -599,7 +543,7 @@ ALTER SEQUENCE deudores.historial_pagos_id_pago_seq OWNED BY deudores.historial_
 
 --
 -- TOC entry 278 (class 1259 OID 99897)
--- Name: productos_fiados; Type: TABLE; Schema: deudores; Owner: postgres
+-- Name: productos_fiados; Type: TABLE; Schema: deudores; Owner: -
 --
 
 CREATE TABLE deudores.productos_fiados (
@@ -613,11 +557,9 @@ CREATE TABLE deudores.productos_fiados (
 );
 
 
-ALTER TABLE deudores.productos_fiados OWNER TO postgres;
-
 --
 -- TOC entry 277 (class 1259 OID 99896)
--- Name: productos_fiados_id_tabla_seq; Type: SEQUENCE; Schema: deudores; Owner: postgres
+-- Name: productos_fiados_id_tabla_seq; Type: SEQUENCE; Schema: deudores; Owner: -
 --
 
 CREATE SEQUENCE deudores.productos_fiados_id_tabla_seq
@@ -629,20 +571,52 @@ CREATE SEQUENCE deudores.productos_fiados_id_tabla_seq
     CACHE 1;
 
 
-ALTER SEQUENCE deudores.productos_fiados_id_tabla_seq OWNER TO postgres;
-
 --
--- TOC entry 5292 (class 0 OID 0)
+-- TOC entry 5302 (class 0 OID 0)
 -- Dependencies: 277
--- Name: productos_fiados_id_tabla_seq; Type: SEQUENCE OWNED BY; Schema: deudores; Owner: postgres
+-- Name: productos_fiados_id_tabla_seq; Type: SEQUENCE OWNED BY; Schema: deudores; Owner: -
 --
 
 ALTER SEQUENCE deudores.productos_fiados_id_tabla_seq OWNED BY deudores.productos_fiados.id_tabla;
 
 
 --
+-- TOC entry 284 (class 1259 OID 204925)
+-- Name: alicuota; Type: TABLE; Schema: inventario; Owner: -
+--
+
+CREATE TABLE inventario.alicuota (
+    id bigint NOT NULL,
+    id_vista character varying(200) NOT NULL,
+    iva bigint NOT NULL
+);
+
+
+--
+-- TOC entry 283 (class 1259 OID 204924)
+-- Name: alicuota_id_seq; Type: SEQUENCE; Schema: inventario; Owner: -
+--
+
+CREATE SEQUENCE inventario.alicuota_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- TOC entry 5303 (class 0 OID 0)
+-- Dependencies: 283
+-- Name: alicuota_id_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: -
+--
+
+ALTER SEQUENCE inventario.alicuota_id_seq OWNED BY inventario.alicuota.id;
+
+
+--
 -- TOC entry 233 (class 1259 OID 99640)
--- Name: billete_minimo; Type: TABLE; Schema: inventario; Owner: postgres
+-- Name: billete_minimo; Type: TABLE; Schema: inventario; Owner: -
 --
 
 CREATE TABLE inventario.billete_minimo (
@@ -652,11 +626,9 @@ CREATE TABLE inventario.billete_minimo (
 );
 
 
-ALTER TABLE inventario.billete_minimo OWNER TO postgres;
-
 --
 -- TOC entry 232 (class 1259 OID 99639)
--- Name: billete_minimo_id_billete_seq; Type: SEQUENCE; Schema: inventario; Owner: postgres
+-- Name: billete_minimo_id_billete_seq; Type: SEQUENCE; Schema: inventario; Owner: -
 --
 
 CREATE SEQUENCE inventario.billete_minimo_id_billete_seq
@@ -668,12 +640,10 @@ CREATE SEQUENCE inventario.billete_minimo_id_billete_seq
     CACHE 1;
 
 
-ALTER SEQUENCE inventario.billete_minimo_id_billete_seq OWNER TO postgres;
-
 --
--- TOC entry 5293 (class 0 OID 0)
+-- TOC entry 5304 (class 0 OID 0)
 -- Dependencies: 232
--- Name: billete_minimo_id_billete_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: postgres
+-- Name: billete_minimo_id_billete_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: -
 --
 
 ALTER SEQUENCE inventario.billete_minimo_id_billete_seq OWNED BY inventario.billete_minimo.id_billete;
@@ -681,7 +651,7 @@ ALTER SEQUENCE inventario.billete_minimo_id_billete_seq OWNED BY inventario.bill
 
 --
 -- TOC entry 231 (class 1259 OID 99629)
--- Name: categorias; Type: TABLE; Schema: inventario; Owner: postgres
+-- Name: categorias; Type: TABLE; Schema: inventario; Owner: -
 --
 
 CREATE TABLE inventario.categorias (
@@ -693,11 +663,9 @@ CREATE TABLE inventario.categorias (
 );
 
 
-ALTER TABLE inventario.categorias OWNER TO postgres;
-
 --
 -- TOC entry 230 (class 1259 OID 99628)
--- Name: categorias_id_categoria_seq; Type: SEQUENCE; Schema: inventario; Owner: postgres
+-- Name: categorias_id_categoria_seq; Type: SEQUENCE; Schema: inventario; Owner: -
 --
 
 CREATE SEQUENCE inventario.categorias_id_categoria_seq
@@ -709,12 +677,10 @@ CREATE SEQUENCE inventario.categorias_id_categoria_seq
     CACHE 1;
 
 
-ALTER SEQUENCE inventario.categorias_id_categoria_seq OWNER TO postgres;
-
 --
--- TOC entry 5294 (class 0 OID 0)
+-- TOC entry 5305 (class 0 OID 0)
 -- Dependencies: 230
--- Name: categorias_id_categoria_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: postgres
+-- Name: categorias_id_categoria_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: -
 --
 
 ALTER SEQUENCE inventario.categorias_id_categoria_seq OWNED BY inventario.categorias.id_categoria;
@@ -722,7 +688,7 @@ ALTER SEQUENCE inventario.categorias_id_categoria_seq OWNED BY inventario.catego
 
 --
 -- TOC entry 239 (class 1259 OID 99678)
--- Name: historial; Type: TABLE; Schema: inventario; Owner: postgres
+-- Name: historial; Type: TABLE; Schema: inventario; Owner: -
 --
 
 CREATE TABLE inventario.historial (
@@ -738,12 +704,10 @@ CREATE TABLE inventario.historial (
 );
 
 
-ALTER TABLE inventario.historial OWNER TO postgres;
-
 --
--- TOC entry 5295 (class 0 OID 0)
+-- TOC entry 5306 (class 0 OID 0)
 -- Dependencies: 239
--- Name: COLUMN historial.id_usuario; Type: COMMENT; Schema: inventario; Owner: postgres
+-- Name: COLUMN historial.id_usuario; Type: COMMENT; Schema: inventario; Owner: -
 --
 
 COMMENT ON COLUMN inventario.historial.id_usuario IS 'Llave foránea lógica al módulo usuarios';
@@ -751,7 +715,7 @@ COMMENT ON COLUMN inventario.historial.id_usuario IS 'Llave foránea lógica al 
 
 --
 -- TOC entry 238 (class 1259 OID 99677)
--- Name: historial_id_historial_seq; Type: SEQUENCE; Schema: inventario; Owner: postgres
+-- Name: historial_id_historial_seq; Type: SEQUENCE; Schema: inventario; Owner: -
 --
 
 CREATE SEQUENCE inventario.historial_id_historial_seq
@@ -763,12 +727,10 @@ CREATE SEQUENCE inventario.historial_id_historial_seq
     CACHE 1;
 
 
-ALTER SEQUENCE inventario.historial_id_historial_seq OWNER TO postgres;
-
 --
--- TOC entry 5296 (class 0 OID 0)
+-- TOC entry 5307 (class 0 OID 0)
 -- Dependencies: 238
--- Name: historial_id_historial_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: postgres
+-- Name: historial_id_historial_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: -
 --
 
 ALTER SEQUENCE inventario.historial_id_historial_seq OWNED BY inventario.historial.id_historial;
@@ -776,7 +738,7 @@ ALTER SEQUENCE inventario.historial_id_historial_seq OWNED BY inventario.histori
 
 --
 -- TOC entry 229 (class 1259 OID 99618)
--- Name: medidas; Type: TABLE; Schema: inventario; Owner: postgres
+-- Name: medidas; Type: TABLE; Schema: inventario; Owner: -
 --
 
 CREATE TABLE inventario.medidas (
@@ -784,15 +746,15 @@ CREATE TABLE inventario.medidas (
     id_medida_visual character varying(250) NOT NULL,
     nombre character varying(100) NOT NULL,
     fecha_creacion timestamp without time zone DEFAULT now(),
-    borrado boolean DEFAULT false
+    borrado boolean DEFAULT false NOT NULL,
+    abreviatura character varying(100) NOT NULL,
+    codigo_estandar character varying(100) NOT NULL
 );
 
 
-ALTER TABLE inventario.medidas OWNER TO postgres;
-
 --
 -- TOC entry 228 (class 1259 OID 99617)
--- Name: medidas_id_medida_seq; Type: SEQUENCE; Schema: inventario; Owner: postgres
+-- Name: medidas_id_medida_seq; Type: SEQUENCE; Schema: inventario; Owner: -
 --
 
 CREATE SEQUENCE inventario.medidas_id_medida_seq
@@ -804,12 +766,10 @@ CREATE SEQUENCE inventario.medidas_id_medida_seq
     CACHE 1;
 
 
-ALTER SEQUENCE inventario.medidas_id_medida_seq OWNER TO postgres;
-
 --
--- TOC entry 5297 (class 0 OID 0)
+-- TOC entry 5308 (class 0 OID 0)
 -- Dependencies: 228
--- Name: medidas_id_medida_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: postgres
+-- Name: medidas_id_medida_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: -
 --
 
 ALTER SEQUENCE inventario.medidas_id_medida_seq OWNED BY inventario.medidas.id_medida;
@@ -817,7 +777,7 @@ ALTER SEQUENCE inventario.medidas_id_medida_seq OWNED BY inventario.medidas.id_m
 
 --
 -- TOC entry 237 (class 1259 OID 99669)
--- Name: movimientos; Type: TABLE; Schema: inventario; Owner: postgres
+-- Name: movimientos; Type: TABLE; Schema: inventario; Owner: -
 --
 
 CREATE TABLE inventario.movimientos (
@@ -827,11 +787,9 @@ CREATE TABLE inventario.movimientos (
 );
 
 
-ALTER TABLE inventario.movimientos OWNER TO postgres;
-
 --
 -- TOC entry 236 (class 1259 OID 99668)
--- Name: movimientos_id_movimiento_seq; Type: SEQUENCE; Schema: inventario; Owner: postgres
+-- Name: movimientos_id_movimiento_seq; Type: SEQUENCE; Schema: inventario; Owner: -
 --
 
 CREATE SEQUENCE inventario.movimientos_id_movimiento_seq
@@ -843,12 +801,10 @@ CREATE SEQUENCE inventario.movimientos_id_movimiento_seq
     CACHE 1;
 
 
-ALTER SEQUENCE inventario.movimientos_id_movimiento_seq OWNER TO postgres;
-
 --
--- TOC entry 5298 (class 0 OID 0)
+-- TOC entry 5309 (class 0 OID 0)
 -- Dependencies: 236
--- Name: movimientos_id_movimiento_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: postgres
+-- Name: movimientos_id_movimiento_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: -
 --
 
 ALTER SEQUENCE inventario.movimientos_id_movimiento_seq OWNED BY inventario.movimientos.id_movimiento;
@@ -856,7 +812,7 @@ ALTER SEQUENCE inventario.movimientos_id_movimiento_seq OWNED BY inventario.movi
 
 --
 -- TOC entry 235 (class 1259 OID 99649)
--- Name: productos; Type: TABLE; Schema: inventario; Owner: postgres
+-- Name: productos; Type: TABLE; Schema: inventario; Owner: -
 --
 
 CREATE TABLE inventario.productos (
@@ -875,18 +831,17 @@ CREATE TABLE inventario.productos (
     borrado boolean DEFAULT false,
     nombre character varying(250),
     imagen character varying(500),
+    iva bigint DEFAULT 1 NOT NULL,
     CONSTRAINT limit_amount_product CHECK ((cantidad >= 0)),
     CONSTRAINT limit_earn_product CHECK ((porcentaje_ganancia >= (0)::numeric)),
     CONSTRAINT limit_price_product CHECK ((precio_compra >= (0)::numeric))
 );
 
 
-ALTER TABLE inventario.productos OWNER TO postgres;
-
 --
--- TOC entry 5299 (class 0 OID 0)
+-- TOC entry 5310 (class 0 OID 0)
 -- Dependencies: 235
--- Name: COLUMN productos.precio_compra; Type: COMMENT; Schema: inventario; Owner: postgres
+-- Name: COLUMN productos.precio_compra; Type: COMMENT; Schema: inventario; Owner: -
 --
 
 COMMENT ON COLUMN inventario.productos.precio_compra IS 'Guardado en centavos';
@@ -894,7 +849,7 @@ COMMENT ON COLUMN inventario.productos.precio_compra IS 'Guardado en centavos';
 
 --
 -- TOC entry 234 (class 1259 OID 99648)
--- Name: productos_id_product_seq; Type: SEQUENCE; Schema: inventario; Owner: postgres
+-- Name: productos_id_product_seq; Type: SEQUENCE; Schema: inventario; Owner: -
 --
 
 CREATE SEQUENCE inventario.productos_id_product_seq
@@ -906,12 +861,10 @@ CREATE SEQUENCE inventario.productos_id_product_seq
     CACHE 1;
 
 
-ALTER SEQUENCE inventario.productos_id_product_seq OWNER TO postgres;
-
 --
--- TOC entry 5300 (class 0 OID 0)
+-- TOC entry 5311 (class 0 OID 0)
 -- Dependencies: 234
--- Name: productos_id_product_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: postgres
+-- Name: productos_id_product_seq; Type: SEQUENCE OWNED BY; Schema: inventario; Owner: -
 --
 
 ALTER SEQUENCE inventario.productos_id_product_seq OWNED BY inventario.productos.id_product;
@@ -919,7 +872,7 @@ ALTER SEQUENCE inventario.productos_id_product_seq OWNED BY inventario.productos
 
 --
 -- TOC entry 251 (class 1259 OID 99742)
--- Name: Recarga_telefonica; Type: TABLE; Schema: ventas; Owner: postgres
+-- Name: Recarga_telefonica; Type: TABLE; Schema: ventas; Owner: -
 --
 
 CREATE TABLE ventas."Recarga_telefonica" (
@@ -932,11 +885,9 @@ CREATE TABLE ventas."Recarga_telefonica" (
 );
 
 
-ALTER TABLE ventas."Recarga_telefonica" OWNER TO postgres;
-
 --
 -- TOC entry 250 (class 1259 OID 99741)
--- Name: Recarga_telefonica_id_venta_recarga_seq; Type: SEQUENCE; Schema: ventas; Owner: postgres
+-- Name: Recarga_telefonica_id_venta_recarga_seq; Type: SEQUENCE; Schema: ventas; Owner: -
 --
 
 CREATE SEQUENCE ventas."Recarga_telefonica_id_venta_recarga_seq"
@@ -948,12 +899,10 @@ CREATE SEQUENCE ventas."Recarga_telefonica_id_venta_recarga_seq"
     CACHE 1;
 
 
-ALTER SEQUENCE ventas."Recarga_telefonica_id_venta_recarga_seq" OWNER TO postgres;
-
 --
--- TOC entry 5301 (class 0 OID 0)
+-- TOC entry 5312 (class 0 OID 0)
 -- Dependencies: 250
--- Name: Recarga_telefonica_id_venta_recarga_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: postgres
+-- Name: Recarga_telefonica_id_venta_recarga_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: -
 --
 
 ALTER SEQUENCE ventas."Recarga_telefonica_id_venta_recarga_seq" OWNED BY ventas."Recarga_telefonica".id_venta_recarga;
@@ -961,7 +910,7 @@ ALTER SEQUENCE ventas."Recarga_telefonica_id_venta_recarga_seq" OWNED BY ventas.
 
 --
 -- TOC entry 249 (class 1259 OID 99733)
--- Name: avances; Type: TABLE; Schema: ventas; Owner: postgres
+-- Name: avances; Type: TABLE; Schema: ventas; Owner: -
 --
 
 CREATE TABLE ventas.avances (
@@ -974,11 +923,9 @@ CREATE TABLE ventas.avances (
 );
 
 
-ALTER TABLE ventas.avances OWNER TO postgres;
-
 --
 -- TOC entry 248 (class 1259 OID 99732)
--- Name: avances_id_venta_avance_seq; Type: SEQUENCE; Schema: ventas; Owner: postgres
+-- Name: avances_id_venta_avance_seq; Type: SEQUENCE; Schema: ventas; Owner: -
 --
 
 CREATE SEQUENCE ventas.avances_id_venta_avance_seq
@@ -990,12 +937,10 @@ CREATE SEQUENCE ventas.avances_id_venta_avance_seq
     CACHE 1;
 
 
-ALTER SEQUENCE ventas.avances_id_venta_avance_seq OWNER TO postgres;
-
 --
--- TOC entry 5302 (class 0 OID 0)
+-- TOC entry 5313 (class 0 OID 0)
 -- Dependencies: 248
--- Name: avances_id_venta_avance_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: postgres
+-- Name: avances_id_venta_avance_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: -
 --
 
 ALTER SEQUENCE ventas.avances_id_venta_avance_seq OWNED BY ventas.avances.id_venta_avance;
@@ -1003,7 +948,7 @@ ALTER SEQUENCE ventas.avances_id_venta_avance_seq OWNED BY ventas.avances.id_ven
 
 --
 -- TOC entry 259 (class 1259 OID 99788)
--- Name: devolucion; Type: TABLE; Schema: ventas; Owner: postgres
+-- Name: devolucion; Type: TABLE; Schema: ventas; Owner: -
 --
 
 CREATE TABLE ventas.devolucion (
@@ -1017,11 +962,9 @@ CREATE TABLE ventas.devolucion (
 );
 
 
-ALTER TABLE ventas.devolucion OWNER TO postgres;
-
 --
 -- TOC entry 258 (class 1259 OID 99787)
--- Name: devolucion_id_venta_producto_seq; Type: SEQUENCE; Schema: ventas; Owner: postgres
+-- Name: devolucion_id_venta_producto_seq; Type: SEQUENCE; Schema: ventas; Owner: -
 --
 
 CREATE SEQUENCE ventas.devolucion_id_venta_producto_seq
@@ -1033,12 +976,10 @@ CREATE SEQUENCE ventas.devolucion_id_venta_producto_seq
     CACHE 1;
 
 
-ALTER SEQUENCE ventas.devolucion_id_venta_producto_seq OWNER TO postgres;
-
 --
--- TOC entry 5303 (class 0 OID 0)
+-- TOC entry 5314 (class 0 OID 0)
 -- Dependencies: 258
--- Name: devolucion_id_venta_producto_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: postgres
+-- Name: devolucion_id_venta_producto_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: -
 --
 
 ALTER SEQUENCE ventas.devolucion_id_venta_producto_seq OWNED BY ventas.devolucion.id_venta_producto;
@@ -1046,7 +987,7 @@ ALTER SEQUENCE ventas.devolucion_id_venta_producto_seq OWNED BY ventas.devolucio
 
 --
 -- TOC entry 255 (class 1259 OID 99761)
--- Name: historial_cierre; Type: TABLE; Schema: ventas; Owner: postgres
+-- Name: historial_cierre; Type: TABLE; Schema: ventas; Owner: -
 --
 
 CREATE TABLE ventas.historial_cierre (
@@ -1060,12 +1001,10 @@ CREATE TABLE ventas.historial_cierre (
 );
 
 
-ALTER TABLE ventas.historial_cierre OWNER TO postgres;
-
 --
--- TOC entry 5304 (class 0 OID 0)
+-- TOC entry 5315 (class 0 OID 0)
 -- Dependencies: 255
--- Name: COLUMN historial_cierre.fecha_cierre; Type: COMMENT; Schema: ventas; Owner: postgres
+-- Name: COLUMN historial_cierre.fecha_cierre; Type: COMMENT; Schema: ventas; Owner: -
 --
 
 COMMENT ON COLUMN ventas.historial_cierre.fecha_cierre IS 'Fecha y hora exacta del cierre';
@@ -1073,7 +1012,7 @@ COMMENT ON COLUMN ventas.historial_cierre.fecha_cierre IS 'Fecha y hora exacta d
 
 --
 -- TOC entry 254 (class 1259 OID 99760)
--- Name: historial_cierre_id_cierre_seq; Type: SEQUENCE; Schema: ventas; Owner: postgres
+-- Name: historial_cierre_id_cierre_seq; Type: SEQUENCE; Schema: ventas; Owner: -
 --
 
 CREATE SEQUENCE ventas.historial_cierre_id_cierre_seq
@@ -1085,12 +1024,10 @@ CREATE SEQUENCE ventas.historial_cierre_id_cierre_seq
     CACHE 1;
 
 
-ALTER SEQUENCE ventas.historial_cierre_id_cierre_seq OWNER TO postgres;
-
 --
--- TOC entry 5305 (class 0 OID 0)
+-- TOC entry 5316 (class 0 OID 0)
 -- Dependencies: 254
--- Name: historial_cierre_id_cierre_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: postgres
+-- Name: historial_cierre_id_cierre_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: -
 --
 
 ALTER SEQUENCE ventas.historial_cierre_id_cierre_seq OWNED BY ventas.historial_cierre.id_cierre;
@@ -1098,7 +1035,7 @@ ALTER SEQUENCE ventas.historial_cierre_id_cierre_seq OWNED BY ventas.historial_c
 
 --
 -- TOC entry 243 (class 1259 OID 99700)
--- Name: historial_ventas; Type: TABLE; Schema: ventas; Owner: postgres
+-- Name: historial_ventas; Type: TABLE; Schema: ventas; Owner: -
 --
 
 CREATE TABLE ventas.historial_ventas (
@@ -1113,30 +1050,28 @@ CREATE TABLE ventas.historial_ventas (
 );
 
 
-ALTER TABLE ventas.historial_ventas OWNER TO postgres;
-
 --
--- TOC entry 5306 (class 0 OID 0)
+-- TOC entry 5317 (class 0 OID 0)
 -- Dependencies: 243
--- Name: COLUMN historial_ventas.id_venta_visual; Type: COMMENT; Schema: ventas; Owner: postgres
+-- Name: COLUMN historial_ventas.id_venta_visual; Type: COMMENT; Schema: ventas; Owner: -
 --
 
 COMMENT ON COLUMN ventas.historial_ventas.id_venta_visual IS 'Ej: FAC-0001';
 
 
 --
--- TOC entry 5307 (class 0 OID 0)
+-- TOC entry 5318 (class 0 OID 0)
 -- Dependencies: 243
--- Name: COLUMN historial_ventas.dia_fecha; Type: COMMENT; Schema: ventas; Owner: postgres
+-- Name: COLUMN historial_ventas.dia_fecha; Type: COMMENT; Schema: ventas; Owner: -
 --
 
 COMMENT ON COLUMN ventas.historial_ventas.dia_fecha IS 'Fecha y hora exacta de la transacción';
 
 
 --
--- TOC entry 5308 (class 0 OID 0)
+-- TOC entry 5319 (class 0 OID 0)
 -- Dependencies: 243
--- Name: COLUMN historial_ventas.total; Type: COMMENT; Schema: ventas; Owner: postgres
+-- Name: COLUMN historial_ventas.total; Type: COMMENT; Schema: ventas; Owner: -
 --
 
 COMMENT ON COLUMN ventas.historial_ventas.total IS 'Total de la venta en centavos/enteros';
@@ -1144,7 +1079,7 @@ COMMENT ON COLUMN ventas.historial_ventas.total IS 'Total de la venta en centavo
 
 --
 -- TOC entry 242 (class 1259 OID 99699)
--- Name: historial_ventas_id_venta_seq; Type: SEQUENCE; Schema: ventas; Owner: postgres
+-- Name: historial_ventas_id_venta_seq; Type: SEQUENCE; Schema: ventas; Owner: -
 --
 
 CREATE SEQUENCE ventas.historial_ventas_id_venta_seq
@@ -1156,12 +1091,10 @@ CREATE SEQUENCE ventas.historial_ventas_id_venta_seq
     CACHE 1;
 
 
-ALTER SEQUENCE ventas.historial_ventas_id_venta_seq OWNER TO postgres;
-
 --
--- TOC entry 5309 (class 0 OID 0)
+-- TOC entry 5320 (class 0 OID 0)
 -- Dependencies: 242
--- Name: historial_ventas_id_venta_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: postgres
+-- Name: historial_ventas_id_venta_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: -
 --
 
 ALTER SEQUENCE ventas.historial_ventas_id_venta_seq OWNED BY ventas.historial_ventas.id_venta;
@@ -1169,7 +1102,7 @@ ALTER SEQUENCE ventas.historial_ventas_id_venta_seq OWNED BY ventas.historial_ve
 
 --
 -- TOC entry 261 (class 1259 OID 99798)
--- Name: motivos_devolucion; Type: TABLE; Schema: ventas; Owner: postgres
+-- Name: motivos_devolucion; Type: TABLE; Schema: ventas; Owner: -
 --
 
 CREATE TABLE ventas.motivos_devolucion (
@@ -1178,11 +1111,9 @@ CREATE TABLE ventas.motivos_devolucion (
 );
 
 
-ALTER TABLE ventas.motivos_devolucion OWNER TO postgres;
-
 --
 -- TOC entry 260 (class 1259 OID 99797)
--- Name: motivos_devolucion_id_motivo_seq; Type: SEQUENCE; Schema: ventas; Owner: postgres
+-- Name: motivos_devolucion_id_motivo_seq; Type: SEQUENCE; Schema: ventas; Owner: -
 --
 
 CREATE SEQUENCE ventas.motivos_devolucion_id_motivo_seq
@@ -1194,12 +1125,10 @@ CREATE SEQUENCE ventas.motivos_devolucion_id_motivo_seq
     CACHE 1;
 
 
-ALTER SEQUENCE ventas.motivos_devolucion_id_motivo_seq OWNER TO postgres;
-
 --
--- TOC entry 5310 (class 0 OID 0)
+-- TOC entry 5321 (class 0 OID 0)
 -- Dependencies: 260
--- Name: motivos_devolucion_id_motivo_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: postgres
+-- Name: motivos_devolucion_id_motivo_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: -
 --
 
 ALTER SEQUENCE ventas.motivos_devolucion_id_motivo_seq OWNED BY ventas.motivos_devolucion.id_motivo;
@@ -1207,7 +1136,7 @@ ALTER SEQUENCE ventas.motivos_devolucion_id_motivo_seq OWNED BY ventas.motivos_d
 
 --
 -- TOC entry 241 (class 1259 OID 99693)
--- Name: movimiento_caja; Type: TABLE; Schema: ventas; Owner: postgres
+-- Name: movimiento_caja; Type: TABLE; Schema: ventas; Owner: -
 --
 
 CREATE TABLE ventas.movimiento_caja (
@@ -1216,12 +1145,10 @@ CREATE TABLE ventas.movimiento_caja (
 );
 
 
-ALTER TABLE ventas.movimiento_caja OWNER TO postgres;
-
 --
--- TOC entry 5311 (class 0 OID 0)
+-- TOC entry 5322 (class 0 OID 0)
 -- Dependencies: 241
--- Name: COLUMN movimiento_caja.nombre; Type: COMMENT; Schema: ventas; Owner: postgres
+-- Name: COLUMN movimiento_caja.nombre; Type: COMMENT; Schema: ventas; Owner: -
 --
 
 COMMENT ON COLUMN ventas.movimiento_caja.nombre IS 'Ej: Efectivo, Débito, Pago Móvil, Divisa';
@@ -1229,7 +1156,7 @@ COMMENT ON COLUMN ventas.movimiento_caja.nombre IS 'Ej: Efectivo, Débito, Pago 
 
 --
 -- TOC entry 240 (class 1259 OID 99692)
--- Name: movimiento_caja_id_movimiento_seq; Type: SEQUENCE; Schema: ventas; Owner: postgres
+-- Name: movimiento_caja_id_movimiento_seq; Type: SEQUENCE; Schema: ventas; Owner: -
 --
 
 CREATE SEQUENCE ventas.movimiento_caja_id_movimiento_seq
@@ -1241,12 +1168,10 @@ CREATE SEQUENCE ventas.movimiento_caja_id_movimiento_seq
     CACHE 1;
 
 
-ALTER SEQUENCE ventas.movimiento_caja_id_movimiento_seq OWNER TO postgres;
-
 --
--- TOC entry 5312 (class 0 OID 0)
+-- TOC entry 5323 (class 0 OID 0)
 -- Dependencies: 240
--- Name: movimiento_caja_id_movimiento_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: postgres
+-- Name: movimiento_caja_id_movimiento_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: -
 --
 
 ALTER SEQUENCE ventas.movimiento_caja_id_movimiento_seq OWNED BY ventas.movimiento_caja.id_movimiento;
@@ -1254,7 +1179,7 @@ ALTER SEQUENCE ventas.movimiento_caja_id_movimiento_seq OWNED BY ventas.movimien
 
 --
 -- TOC entry 257 (class 1259 OID 99776)
--- Name: ofertas; Type: TABLE; Schema: ventas; Owner: postgres
+-- Name: ofertas; Type: TABLE; Schema: ventas; Owner: -
 --
 
 CREATE TABLE ventas.ofertas (
@@ -1269,11 +1194,9 @@ CREATE TABLE ventas.ofertas (
 );
 
 
-ALTER TABLE ventas.ofertas OWNER TO postgres;
-
 --
 -- TOC entry 256 (class 1259 OID 99775)
--- Name: ofertas_id_oferta_seq; Type: SEQUENCE; Schema: ventas; Owner: postgres
+-- Name: ofertas_id_oferta_seq; Type: SEQUENCE; Schema: ventas; Owner: -
 --
 
 CREATE SEQUENCE ventas.ofertas_id_oferta_seq
@@ -1285,12 +1208,10 @@ CREATE SEQUENCE ventas.ofertas_id_oferta_seq
     CACHE 1;
 
 
-ALTER SEQUENCE ventas.ofertas_id_oferta_seq OWNER TO postgres;
-
 --
--- TOC entry 5313 (class 0 OID 0)
+-- TOC entry 5324 (class 0 OID 0)
 -- Dependencies: 256
--- Name: ofertas_id_oferta_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: postgres
+-- Name: ofertas_id_oferta_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: -
 --
 
 ALTER SEQUENCE ventas.ofertas_id_oferta_seq OWNED BY ventas.ofertas.id_oferta;
@@ -1298,7 +1219,7 @@ ALTER SEQUENCE ventas.ofertas_id_oferta_seq OWNED BY ventas.ofertas.id_oferta;
 
 --
 -- TOC entry 247 (class 1259 OID 99724)
--- Name: ofertas_vendidas; Type: TABLE; Schema: ventas; Owner: postgres
+-- Name: ofertas_vendidas; Type: TABLE; Schema: ventas; Owner: -
 --
 
 CREATE TABLE ventas.ofertas_vendidas (
@@ -1312,11 +1233,9 @@ CREATE TABLE ventas.ofertas_vendidas (
 );
 
 
-ALTER TABLE ventas.ofertas_vendidas OWNER TO postgres;
-
 --
 -- TOC entry 246 (class 1259 OID 99723)
--- Name: ofertas_vendidas_id_venta_oferta_seq; Type: SEQUENCE; Schema: ventas; Owner: postgres
+-- Name: ofertas_vendidas_id_venta_oferta_seq; Type: SEQUENCE; Schema: ventas; Owner: -
 --
 
 CREATE SEQUENCE ventas.ofertas_vendidas_id_venta_oferta_seq
@@ -1328,12 +1247,10 @@ CREATE SEQUENCE ventas.ofertas_vendidas_id_venta_oferta_seq
     CACHE 1;
 
 
-ALTER SEQUENCE ventas.ofertas_vendidas_id_venta_oferta_seq OWNER TO postgres;
-
 --
--- TOC entry 5314 (class 0 OID 0)
+-- TOC entry 5325 (class 0 OID 0)
 -- Dependencies: 246
--- Name: ofertas_vendidas_id_venta_oferta_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: postgres
+-- Name: ofertas_vendidas_id_venta_oferta_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: -
 --
 
 ALTER SEQUENCE ventas.ofertas_vendidas_id_venta_oferta_seq OWNED BY ventas.ofertas_vendidas.id_venta_oferta;
@@ -1341,7 +1258,7 @@ ALTER SEQUENCE ventas.ofertas_vendidas_id_venta_oferta_seq OWNED BY ventas.ofert
 
 --
 -- TOC entry 253 (class 1259 OID 99751)
--- Name: pago_detalles; Type: TABLE; Schema: ventas; Owner: postgres
+-- Name: pago_detalles; Type: TABLE; Schema: ventas; Owner: -
 --
 
 CREATE TABLE ventas.pago_detalles (
@@ -1353,11 +1270,9 @@ CREATE TABLE ventas.pago_detalles (
 );
 
 
-ALTER TABLE ventas.pago_detalles OWNER TO postgres;
-
 --
 -- TOC entry 252 (class 1259 OID 99750)
--- Name: pago_detalles_id_pago_detal_seq; Type: SEQUENCE; Schema: ventas; Owner: postgres
+-- Name: pago_detalles_id_pago_detal_seq; Type: SEQUENCE; Schema: ventas; Owner: -
 --
 
 CREATE SEQUENCE ventas.pago_detalles_id_pago_detal_seq
@@ -1369,12 +1284,10 @@ CREATE SEQUENCE ventas.pago_detalles_id_pago_detal_seq
     CACHE 1;
 
 
-ALTER SEQUENCE ventas.pago_detalles_id_pago_detal_seq OWNER TO postgres;
-
 --
--- TOC entry 5315 (class 0 OID 0)
+-- TOC entry 5326 (class 0 OID 0)
 -- Dependencies: 252
--- Name: pago_detalles_id_pago_detal_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: postgres
+-- Name: pago_detalles_id_pago_detal_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: -
 --
 
 ALTER SEQUENCE ventas.pago_detalles_id_pago_detal_seq OWNED BY ventas.pago_detalles.id_pago_detal;
@@ -1382,7 +1295,7 @@ ALTER SEQUENCE ventas.pago_detalles_id_pago_detal_seq OWNED BY ventas.pago_detal
 
 --
 -- TOC entry 263 (class 1259 OID 99805)
--- Name: parametros; Type: TABLE; Schema: ventas; Owner: postgres
+-- Name: parametros; Type: TABLE; Schema: ventas; Owner: -
 --
 
 CREATE TABLE ventas.parametros (
@@ -1395,11 +1308,9 @@ CREATE TABLE ventas.parametros (
 );
 
 
-ALTER TABLE ventas.parametros OWNER TO postgres;
-
 --
 -- TOC entry 262 (class 1259 OID 99804)
--- Name: parametros_id_clave_seq; Type: SEQUENCE; Schema: ventas; Owner: postgres
+-- Name: parametros_id_clave_seq; Type: SEQUENCE; Schema: ventas; Owner: -
 --
 
 CREATE SEQUENCE ventas.parametros_id_clave_seq
@@ -1411,12 +1322,10 @@ CREATE SEQUENCE ventas.parametros_id_clave_seq
     CACHE 1;
 
 
-ALTER SEQUENCE ventas.parametros_id_clave_seq OWNER TO postgres;
-
 --
--- TOC entry 5316 (class 0 OID 0)
+-- TOC entry 5327 (class 0 OID 0)
 -- Dependencies: 262
--- Name: parametros_id_clave_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: postgres
+-- Name: parametros_id_clave_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: -
 --
 
 ALTER SEQUENCE ventas.parametros_id_clave_seq OWNED BY ventas.parametros.id_clave;
@@ -1424,7 +1333,7 @@ ALTER SEQUENCE ventas.parametros_id_clave_seq OWNED BY ventas.parametros.id_clav
 
 --
 -- TOC entry 245 (class 1259 OID 99715)
--- Name: productos_vendidos; Type: TABLE; Schema: ventas; Owner: postgres
+-- Name: productos_vendidos; Type: TABLE; Schema: ventas; Owner: -
 --
 
 CREATE TABLE ventas.productos_vendidos (
@@ -1438,21 +1347,19 @@ CREATE TABLE ventas.productos_vendidos (
 );
 
 
-ALTER TABLE ventas.productos_vendidos OWNER TO postgres;
-
 --
--- TOC entry 5317 (class 0 OID 0)
+-- TOC entry 5328 (class 0 OID 0)
 -- Dependencies: 245
--- Name: COLUMN productos_vendidos.id_producto; Type: COMMENT; Schema: ventas; Owner: postgres
+-- Name: COLUMN productos_vendidos.id_producto; Type: COMMENT; Schema: ventas; Owner: -
 --
 
 COMMENT ON COLUMN ventas.productos_vendidos.id_producto IS 'FK lógica al módulo de inventario';
 
 
 --
--- TOC entry 5318 (class 0 OID 0)
+-- TOC entry 5329 (class 0 OID 0)
 -- Dependencies: 245
--- Name: COLUMN productos_vendidos.precio_unitario; Type: COMMENT; Schema: ventas; Owner: postgres
+-- Name: COLUMN productos_vendidos.precio_unitario; Type: COMMENT; Schema: ventas; Owner: -
 --
 
 COMMENT ON COLUMN ventas.productos_vendidos.precio_unitario IS 'Precio de compra congelado en el momento de la venta';
@@ -1460,7 +1367,7 @@ COMMENT ON COLUMN ventas.productos_vendidos.precio_unitario IS 'Precio de compra
 
 --
 -- TOC entry 244 (class 1259 OID 99714)
--- Name: productos_vendidos_id_venta_producto_seq; Type: SEQUENCE; Schema: ventas; Owner: postgres
+-- Name: productos_vendidos_id_venta_producto_seq; Type: SEQUENCE; Schema: ventas; Owner: -
 --
 
 CREATE SEQUENCE ventas.productos_vendidos_id_venta_producto_seq
@@ -1472,260 +1379,266 @@ CREATE SEQUENCE ventas.productos_vendidos_id_venta_producto_seq
     CACHE 1;
 
 
-ALTER SEQUENCE ventas.productos_vendidos_id_venta_producto_seq OWNER TO postgres;
-
 --
--- TOC entry 5319 (class 0 OID 0)
+-- TOC entry 5330 (class 0 OID 0)
 -- Dependencies: 244
--- Name: productos_vendidos_id_venta_producto_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: postgres
+-- Name: productos_vendidos_id_venta_producto_seq; Type: SEQUENCE OWNED BY; Schema: ventas; Owner: -
 --
 
 ALTER SEQUENCE ventas.productos_vendidos_id_venta_producto_seq OWNED BY ventas.productos_vendidos.id_venta_producto;
 
 
 --
--- TOC entry 4899 (class 2604 OID 99596)
--- Name: refreh_token id_refresh; Type: DEFAULT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4904 (class 2604 OID 99596)
+-- Name: refreh_token id_refresh; Type: DEFAULT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.refreh_token ALTER COLUMN id_refresh SET DEFAULT nextval('autenticacion.refreh_token_id_refresh_seq'::regclass);
 
 
 --
--- TOC entry 4901 (class 2604 OID 99610)
--- Name: roles id_rol; Type: DEFAULT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4906 (class 2604 OID 99610)
+-- Name: roles id_rol; Type: DEFAULT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.roles ALTER COLUMN id_rol SET DEFAULT nextval('autenticacion.roles_id_rol_seq'::regclass);
 
 
 --
--- TOC entry 4896 (class 2604 OID 99579)
--- Name: usuarios id_usuario; Type: DEFAULT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4901 (class 2604 OID 99579)
+-- Name: usuarios id_usuario; Type: DEFAULT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.usuarios ALTER COLUMN id_usuario SET DEFAULT nextval('autenticacion.usuarios_id_usuario_seq'::regclass);
 
 
 --
--- TOC entry 4934 (class 2604 OID 99834)
--- Name: bancos id_banco; Type: DEFAULT; Schema: currency; Owner: postgres
+-- TOC entry 4940 (class 2604 OID 99834)
+-- Name: bancos id_banco; Type: DEFAULT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.bancos ALTER COLUMN id_banco SET DEFAULT nextval('currency.bancos_id_banco_seq'::regclass);
 
 
 --
--- TOC entry 4932 (class 2604 OID 99818)
--- Name: historial_tasas id_tasa; Type: DEFAULT; Schema: currency; Owner: postgres
+-- TOC entry 4938 (class 2604 OID 99818)
+-- Name: historial_tasas id_tasa; Type: DEFAULT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.historial_tasas ALTER COLUMN id_tasa SET DEFAULT nextval('currency.historial_tasas_id_tasa_seq'::regclass);
 
 
 --
--- TOC entry 4936 (class 2604 OID 99854)
--- Name: pago_movil id_movil; Type: DEFAULT; Schema: currency; Owner: postgres
+-- TOC entry 4942 (class 2604 OID 99854)
+-- Name: pago_movil id_movil; Type: DEFAULT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.pago_movil ALTER COLUMN id_movil SET DEFAULT nextval('currency.pago_movil_id_movil_seq'::regclass);
 
 
 --
--- TOC entry 4938 (class 2604 OID 99864)
--- Name: clientes id_cliente; Type: DEFAULT; Schema: deudores; Owner: postgres
+-- TOC entry 4944 (class 2604 OID 99864)
+-- Name: clientes id_cliente; Type: DEFAULT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.clientes ALTER COLUMN id_cliente SET DEFAULT nextval('deudores.clientes_id_cliente_seq'::regclass);
 
 
 --
--- TOC entry 4942 (class 2604 OID 99884)
--- Name: cuentas_por_cobrar id_cuenta; Type: DEFAULT; Schema: deudores; Owner: postgres
+-- TOC entry 4948 (class 2604 OID 99884)
+-- Name: cuentas_por_cobrar id_cuenta; Type: DEFAULT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.cuentas_por_cobrar ALTER COLUMN id_cuenta SET DEFAULT nextval('deudores.cuentas_por_cobrar_id_cuenta_seq'::regclass);
 
 
 --
--- TOC entry 4941 (class 2604 OID 99877)
--- Name: estado_cuenta id_estado; Type: DEFAULT; Schema: deudores; Owner: postgres
+-- TOC entry 4947 (class 2604 OID 99877)
+-- Name: estado_cuenta id_estado; Type: DEFAULT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.estado_cuenta ALTER COLUMN id_estado SET DEFAULT nextval('deudores.estado_cuenta_id_estado_seq'::regclass);
 
 
 --
--- TOC entry 4945 (class 2604 OID 99909)
--- Name: historial_fiado id_fiado; Type: DEFAULT; Schema: deudores; Owner: postgres
+-- TOC entry 4951 (class 2604 OID 99909)
+-- Name: historial_fiado id_fiado; Type: DEFAULT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.historial_fiado ALTER COLUMN id_fiado SET DEFAULT nextval('deudores.historial_fiado_id_fiado_seq'::regclass);
 
 
 --
--- TOC entry 4946 (class 2604 OID 99916)
--- Name: historial_pagos id_pago; Type: DEFAULT; Schema: deudores; Owner: postgres
+-- TOC entry 4952 (class 2604 OID 99916)
+-- Name: historial_pagos id_pago; Type: DEFAULT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.historial_pagos ALTER COLUMN id_pago SET DEFAULT nextval('deudores.historial_pagos_id_pago_seq'::regclass);
 
 
 --
--- TOC entry 4944 (class 2604 OID 99900)
--- Name: productos_fiados id_tabla; Type: DEFAULT; Schema: deudores; Owner: postgres
+-- TOC entry 4950 (class 2604 OID 99900)
+-- Name: productos_fiados id_tabla; Type: DEFAULT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.productos_fiados ALTER COLUMN id_tabla SET DEFAULT nextval('deudores.productos_fiados_id_tabla_seq'::regclass);
 
 
 --
--- TOC entry 4908 (class 2604 OID 99643)
--- Name: billete_minimo id_billete; Type: DEFAULT; Schema: inventario; Owner: postgres
+-- TOC entry 4954 (class 2604 OID 204928)
+-- Name: alicuota id; Type: DEFAULT; Schema: inventario; Owner: -
+--
+
+ALTER TABLE ONLY inventario.alicuota ALTER COLUMN id SET DEFAULT nextval('inventario.alicuota_id_seq'::regclass);
+
+
+--
+-- TOC entry 4913 (class 2604 OID 99643)
+-- Name: billete_minimo id_billete; Type: DEFAULT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.billete_minimo ALTER COLUMN id_billete SET DEFAULT nextval('inventario.billete_minimo_id_billete_seq'::regclass);
 
 
 --
--- TOC entry 4905 (class 2604 OID 99632)
--- Name: categorias id_categoria; Type: DEFAULT; Schema: inventario; Owner: postgres
+-- TOC entry 4910 (class 2604 OID 99632)
+-- Name: categorias id_categoria; Type: DEFAULT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.categorias ALTER COLUMN id_categoria SET DEFAULT nextval('inventario.categorias_id_categoria_seq'::regclass);
 
 
 --
--- TOC entry 4915 (class 2604 OID 99681)
--- Name: historial id_historial; Type: DEFAULT; Schema: inventario; Owner: postgres
+-- TOC entry 4921 (class 2604 OID 99681)
+-- Name: historial id_historial; Type: DEFAULT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.historial ALTER COLUMN id_historial SET DEFAULT nextval('inventario.historial_id_historial_seq'::regclass);
 
 
 --
--- TOC entry 4902 (class 2604 OID 99621)
--- Name: medidas id_medida; Type: DEFAULT; Schema: inventario; Owner: postgres
+-- TOC entry 4907 (class 2604 OID 99621)
+-- Name: medidas id_medida; Type: DEFAULT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.medidas ALTER COLUMN id_medida SET DEFAULT nextval('inventario.medidas_id_medida_seq'::regclass);
 
 
 --
--- TOC entry 4914 (class 2604 OID 99672)
--- Name: movimientos id_movimiento; Type: DEFAULT; Schema: inventario; Owner: postgres
+-- TOC entry 4920 (class 2604 OID 99672)
+-- Name: movimientos id_movimiento; Type: DEFAULT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.movimientos ALTER COLUMN id_movimiento SET DEFAULT nextval('inventario.movimientos_id_movimiento_seq'::regclass);
 
 
 --
--- TOC entry 4909 (class 2604 OID 99652)
--- Name: productos id_product; Type: DEFAULT; Schema: inventario; Owner: postgres
+-- TOC entry 4914 (class 2604 OID 99652)
+-- Name: productos id_product; Type: DEFAULT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.productos ALTER COLUMN id_product SET DEFAULT nextval('inventario.productos_id_product_seq'::regclass);
 
 
 --
--- TOC entry 4923 (class 2604 OID 99745)
--- Name: Recarga_telefonica id_venta_recarga; Type: DEFAULT; Schema: ventas; Owner: postgres
+-- TOC entry 4929 (class 2604 OID 99745)
+-- Name: Recarga_telefonica id_venta_recarga; Type: DEFAULT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas."Recarga_telefonica" ALTER COLUMN id_venta_recarga SET DEFAULT nextval('ventas."Recarga_telefonica_id_venta_recarga_seq"'::regclass);
 
 
 --
--- TOC entry 4922 (class 2604 OID 99736)
--- Name: avances id_venta_avance; Type: DEFAULT; Schema: ventas; Owner: postgres
+-- TOC entry 4928 (class 2604 OID 99736)
+-- Name: avances id_venta_avance; Type: DEFAULT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.avances ALTER COLUMN id_venta_avance SET DEFAULT nextval('ventas.avances_id_venta_avance_seq'::regclass);
 
 
 --
--- TOC entry 4929 (class 2604 OID 99791)
--- Name: devolucion id_venta_producto; Type: DEFAULT; Schema: ventas; Owner: postgres
+-- TOC entry 4935 (class 2604 OID 99791)
+-- Name: devolucion id_venta_producto; Type: DEFAULT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.devolucion ALTER COLUMN id_venta_producto SET DEFAULT nextval('ventas.devolucion_id_venta_producto_seq'::regclass);
 
 
 --
--- TOC entry 4925 (class 2604 OID 99764)
--- Name: historial_cierre id_cierre; Type: DEFAULT; Schema: ventas; Owner: postgres
+-- TOC entry 4931 (class 2604 OID 99764)
+-- Name: historial_cierre id_cierre; Type: DEFAULT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.historial_cierre ALTER COLUMN id_cierre SET DEFAULT nextval('ventas.historial_cierre_id_cierre_seq'::regclass);
 
 
 --
--- TOC entry 4918 (class 2604 OID 99703)
--- Name: historial_ventas id_venta; Type: DEFAULT; Schema: ventas; Owner: postgres
+-- TOC entry 4924 (class 2604 OID 99703)
+-- Name: historial_ventas id_venta; Type: DEFAULT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.historial_ventas ALTER COLUMN id_venta SET DEFAULT nextval('ventas.historial_ventas_id_venta_seq'::regclass);
 
 
 --
--- TOC entry 4930 (class 2604 OID 99801)
--- Name: motivos_devolucion id_motivo; Type: DEFAULT; Schema: ventas; Owner: postgres
+-- TOC entry 4936 (class 2604 OID 99801)
+-- Name: motivos_devolucion id_motivo; Type: DEFAULT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.motivos_devolucion ALTER COLUMN id_motivo SET DEFAULT nextval('ventas.motivos_devolucion_id_motivo_seq'::regclass);
 
 
 --
--- TOC entry 4917 (class 2604 OID 99696)
--- Name: movimiento_caja id_movimiento; Type: DEFAULT; Schema: ventas; Owner: postgres
+-- TOC entry 4923 (class 2604 OID 99696)
+-- Name: movimiento_caja id_movimiento; Type: DEFAULT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.movimiento_caja ALTER COLUMN id_movimiento SET DEFAULT nextval('ventas.movimiento_caja_id_movimiento_seq'::regclass);
 
 
 --
--- TOC entry 4927 (class 2604 OID 99779)
--- Name: ofertas id_oferta; Type: DEFAULT; Schema: ventas; Owner: postgres
+-- TOC entry 4933 (class 2604 OID 99779)
+-- Name: ofertas id_oferta; Type: DEFAULT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.ofertas ALTER COLUMN id_oferta SET DEFAULT nextval('ventas.ofertas_id_oferta_seq'::regclass);
 
 
 --
--- TOC entry 4921 (class 2604 OID 99727)
--- Name: ofertas_vendidas id_venta_oferta; Type: DEFAULT; Schema: ventas; Owner: postgres
+-- TOC entry 4927 (class 2604 OID 99727)
+-- Name: ofertas_vendidas id_venta_oferta; Type: DEFAULT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.ofertas_vendidas ALTER COLUMN id_venta_oferta SET DEFAULT nextval('ventas.ofertas_vendidas_id_venta_oferta_seq'::regclass);
 
 
 --
--- TOC entry 4924 (class 2604 OID 99754)
--- Name: pago_detalles id_pago_detal; Type: DEFAULT; Schema: ventas; Owner: postgres
+-- TOC entry 4930 (class 2604 OID 99754)
+-- Name: pago_detalles id_pago_detal; Type: DEFAULT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.pago_detalles ALTER COLUMN id_pago_detal SET DEFAULT nextval('ventas.pago_detalles_id_pago_detal_seq'::regclass);
 
 
 --
--- TOC entry 4931 (class 2604 OID 99808)
--- Name: parametros id_clave; Type: DEFAULT; Schema: ventas; Owner: postgres
+-- TOC entry 4937 (class 2604 OID 99808)
+-- Name: parametros id_clave; Type: DEFAULT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.parametros ALTER COLUMN id_clave SET DEFAULT nextval('ventas.parametros_id_clave_seq'::regclass);
 
 
 --
--- TOC entry 4920 (class 2604 OID 99718)
--- Name: productos_vendidos id_venta_producto; Type: DEFAULT; Schema: ventas; Owner: postgres
+-- TOC entry 4926 (class 2604 OID 99718)
+-- Name: productos_vendidos id_venta_producto; Type: DEFAULT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.productos_vendidos ALTER COLUMN id_venta_producto SET DEFAULT nextval('ventas.productos_vendidos_id_venta_producto_seq'::regclass);
 
 
 --
--- TOC entry 4978 (class 2606 OID 99603)
--- Name: refreh_token refreh_token_id_usuario_key; Type: CONSTRAINT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4985 (class 2606 OID 99603)
+-- Name: refreh_token refreh_token_id_usuario_key; Type: CONSTRAINT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.refreh_token
@@ -1733,8 +1646,8 @@ ALTER TABLE ONLY autenticacion.refreh_token
 
 
 --
--- TOC entry 4980 (class 2606 OID 99601)
--- Name: refreh_token refreh_token_pkey; Type: CONSTRAINT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4987 (class 2606 OID 99601)
+-- Name: refreh_token refreh_token_pkey; Type: CONSTRAINT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.refreh_token
@@ -1742,8 +1655,8 @@ ALTER TABLE ONLY autenticacion.refreh_token
 
 
 --
--- TOC entry 4982 (class 2606 OID 99605)
--- Name: refreh_token refreh_token_uuid_key; Type: CONSTRAINT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4989 (class 2606 OID 99605)
+-- Name: refreh_token refreh_token_uuid_key; Type: CONSTRAINT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.refreh_token
@@ -1751,8 +1664,8 @@ ALTER TABLE ONLY autenticacion.refreh_token
 
 
 --
--- TOC entry 4984 (class 2606 OID 99614)
--- Name: roles roles_id_rol_visual_key; Type: CONSTRAINT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4991 (class 2606 OID 99614)
+-- Name: roles roles_id_rol_visual_key; Type: CONSTRAINT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.roles
@@ -1760,8 +1673,8 @@ ALTER TABLE ONLY autenticacion.roles
 
 
 --
--- TOC entry 4986 (class 2606 OID 99616)
--- Name: roles roles_nombre_rol_key; Type: CONSTRAINT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4993 (class 2606 OID 99616)
+-- Name: roles roles_nombre_rol_key; Type: CONSTRAINT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.roles
@@ -1769,8 +1682,8 @@ ALTER TABLE ONLY autenticacion.roles
 
 
 --
--- TOC entry 4988 (class 2606 OID 99612)
--- Name: roles roles_pkey; Type: CONSTRAINT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4995 (class 2606 OID 99612)
+-- Name: roles roles_pkey; Type: CONSTRAINT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.roles
@@ -1778,8 +1691,8 @@ ALTER TABLE ONLY autenticacion.roles
 
 
 --
--- TOC entry 4970 (class 2606 OID 106621)
--- Name: usuarios usuarios_cedula_key; Type: CONSTRAINT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4977 (class 2606 OID 106621)
+-- Name: usuarios usuarios_cedula_key; Type: CONSTRAINT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.usuarios
@@ -1787,8 +1700,8 @@ ALTER TABLE ONLY autenticacion.usuarios
 
 
 --
--- TOC entry 4972 (class 2606 OID 99589)
--- Name: usuarios usuarios_correo_key; Type: CONSTRAINT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4979 (class 2606 OID 99589)
+-- Name: usuarios usuarios_correo_key; Type: CONSTRAINT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.usuarios
@@ -1796,8 +1709,8 @@ ALTER TABLE ONLY autenticacion.usuarios
 
 
 --
--- TOC entry 4974 (class 2606 OID 99587)
--- Name: usuarios usuarios_id_usuario_visual_key; Type: CONSTRAINT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4981 (class 2606 OID 99587)
+-- Name: usuarios usuarios_id_usuario_visual_key; Type: CONSTRAINT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.usuarios
@@ -1805,8 +1718,8 @@ ALTER TABLE ONLY autenticacion.usuarios
 
 
 --
--- TOC entry 4976 (class 2606 OID 99585)
--- Name: usuarios usuarios_pkey; Type: CONSTRAINT; Schema: autenticacion; Owner: postgres
+-- TOC entry 4983 (class 2606 OID 99585)
+-- Name: usuarios usuarios_pkey; Type: CONSTRAINT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.usuarios
@@ -1814,8 +1727,8 @@ ALTER TABLE ONLY autenticacion.usuarios
 
 
 --
--- TOC entry 5065 (class 2606 OID 99842)
--- Name: bancos bancos_codigo_banco_key; Type: CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5072 (class 2606 OID 99842)
+-- Name: bancos bancos_codigo_banco_key; Type: CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.bancos
@@ -1823,8 +1736,8 @@ ALTER TABLE ONLY currency.bancos
 
 
 --
--- TOC entry 5067 (class 2606 OID 99840)
--- Name: bancos bancos_nombre_key; Type: CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5074 (class 2606 OID 99840)
+-- Name: bancos bancos_nombre_key; Type: CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.bancos
@@ -1832,8 +1745,8 @@ ALTER TABLE ONLY currency.bancos
 
 
 --
--- TOC entry 5069 (class 2606 OID 99838)
--- Name: bancos bancos_pkey; Type: CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5076 (class 2606 OID 99838)
+-- Name: bancos bancos_pkey; Type: CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.bancos
@@ -1841,8 +1754,8 @@ ALTER TABLE ONLY currency.bancos
 
 
 --
--- TOC entry 5057 (class 2606 OID 99829)
--- Name: historial_tasas historial_tasas_fecha_tasa_key; Type: CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5064 (class 2606 OID 99829)
+-- Name: historial_tasas historial_tasas_fecha_tasa_key; Type: CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.historial_tasas
@@ -1850,8 +1763,8 @@ ALTER TABLE ONLY currency.historial_tasas
 
 
 --
--- TOC entry 5059 (class 2606 OID 99827)
--- Name: historial_tasas historial_tasas_id_tasas_codigo_key; Type: CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5066 (class 2606 OID 99827)
+-- Name: historial_tasas historial_tasas_id_tasas_codigo_key; Type: CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.historial_tasas
@@ -1859,8 +1772,8 @@ ALTER TABLE ONLY currency.historial_tasas
 
 
 --
--- TOC entry 5061 (class 2606 OID 99825)
--- Name: historial_tasas historial_tasas_id_tasas_visual_key; Type: CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5068 (class 2606 OID 99825)
+-- Name: historial_tasas historial_tasas_id_tasas_visual_key; Type: CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.historial_tasas
@@ -1868,8 +1781,8 @@ ALTER TABLE ONLY currency.historial_tasas
 
 
 --
--- TOC entry 5063 (class 2606 OID 99823)
--- Name: historial_tasas historial_tasas_pkey; Type: CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5070 (class 2606 OID 99823)
+-- Name: historial_tasas historial_tasas_pkey; Type: CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.historial_tasas
@@ -1877,8 +1790,8 @@ ALTER TABLE ONLY currency.historial_tasas
 
 
 --
--- TOC entry 5075 (class 2606 OID 99859)
--- Name: pago_movil pago_movil_id_movil_visual_key; Type: CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5082 (class 2606 OID 99859)
+-- Name: pago_movil pago_movil_id_movil_visual_key; Type: CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.pago_movil
@@ -1886,8 +1799,8 @@ ALTER TABLE ONLY currency.pago_movil
 
 
 --
--- TOC entry 5077 (class 2606 OID 99857)
--- Name: pago_movil pago_movil_pkey; Type: CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5084 (class 2606 OID 99857)
+-- Name: pago_movil pago_movil_pkey; Type: CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.pago_movil
@@ -1895,8 +1808,8 @@ ALTER TABLE ONLY currency.pago_movil
 
 
 --
--- TOC entry 5073 (class 2606 OID 99849)
--- Name: tarifas_operadoras tarifas_operadoras_pkey; Type: CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5080 (class 2606 OID 99849)
+-- Name: tarifas_operadoras tarifas_operadoras_pkey; Type: CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.tarifas_operadoras
@@ -1904,8 +1817,8 @@ ALTER TABLE ONLY currency.tarifas_operadoras
 
 
 --
--- TOC entry 5071 (class 2606 OID 106633)
--- Name: bancos unique_id_view; Type: CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5078 (class 2606 OID 106633)
+-- Name: bancos unique_id_view; Type: CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.bancos
@@ -1913,8 +1826,8 @@ ALTER TABLE ONLY currency.bancos
 
 
 --
--- TOC entry 5079 (class 2606 OID 99872)
--- Name: clientes clientes_id_cliente_visual_key; Type: CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5086 (class 2606 OID 99872)
+-- Name: clientes clientes_id_cliente_visual_key; Type: CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.clientes
@@ -1922,8 +1835,8 @@ ALTER TABLE ONLY deudores.clientes
 
 
 --
--- TOC entry 5081 (class 2606 OID 99870)
--- Name: clientes clientes_pkey; Type: CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5088 (class 2606 OID 99870)
+-- Name: clientes clientes_pkey; Type: CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.clientes
@@ -1931,8 +1844,8 @@ ALTER TABLE ONLY deudores.clientes
 
 
 --
--- TOC entry 5085 (class 2606 OID 99893)
--- Name: cuentas_por_cobrar cuentas_por_cobrar_id_cuenta_codigo_key; Type: CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5092 (class 2606 OID 99893)
+-- Name: cuentas_por_cobrar cuentas_por_cobrar_id_cuenta_codigo_key; Type: CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.cuentas_por_cobrar
@@ -1940,8 +1853,8 @@ ALTER TABLE ONLY deudores.cuentas_por_cobrar
 
 
 --
--- TOC entry 5087 (class 2606 OID 99891)
--- Name: cuentas_por_cobrar cuentas_por_cobrar_id_cuenta_visible_key; Type: CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5094 (class 2606 OID 99891)
+-- Name: cuentas_por_cobrar cuentas_por_cobrar_id_cuenta_visible_key; Type: CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.cuentas_por_cobrar
@@ -1949,8 +1862,8 @@ ALTER TABLE ONLY deudores.cuentas_por_cobrar
 
 
 --
--- TOC entry 5089 (class 2606 OID 99895)
--- Name: cuentas_por_cobrar cuentas_por_cobrar_id_venta_final_key; Type: CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5096 (class 2606 OID 99895)
+-- Name: cuentas_por_cobrar cuentas_por_cobrar_id_venta_final_key; Type: CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.cuentas_por_cobrar
@@ -1958,8 +1871,8 @@ ALTER TABLE ONLY deudores.cuentas_por_cobrar
 
 
 --
--- TOC entry 5091 (class 2606 OID 99889)
--- Name: cuentas_por_cobrar cuentas_por_cobrar_pkey; Type: CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5098 (class 2606 OID 99889)
+-- Name: cuentas_por_cobrar cuentas_por_cobrar_pkey; Type: CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.cuentas_por_cobrar
@@ -1967,8 +1880,8 @@ ALTER TABLE ONLY deudores.cuentas_por_cobrar
 
 
 --
--- TOC entry 5083 (class 2606 OID 99879)
--- Name: estado_cuenta estado_cuenta_pkey; Type: CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5090 (class 2606 OID 99879)
+-- Name: estado_cuenta estado_cuenta_pkey; Type: CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.estado_cuenta
@@ -1976,8 +1889,8 @@ ALTER TABLE ONLY deudores.estado_cuenta
 
 
 --
--- TOC entry 5095 (class 2606 OID 99911)
--- Name: historial_fiado historial_fiado_pkey; Type: CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5102 (class 2606 OID 99911)
+-- Name: historial_fiado historial_fiado_pkey; Type: CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.historial_fiado
@@ -1985,8 +1898,8 @@ ALTER TABLE ONLY deudores.historial_fiado
 
 
 --
--- TOC entry 5097 (class 2606 OID 99921)
--- Name: historial_pagos historial_pagos_pkey; Type: CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5104 (class 2606 OID 99921)
+-- Name: historial_pagos historial_pagos_pkey; Type: CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.historial_pagos
@@ -1994,8 +1907,8 @@ ALTER TABLE ONLY deudores.historial_pagos
 
 
 --
--- TOC entry 5093 (class 2606 OID 99904)
--- Name: productos_fiados productos_fiados_pkey; Type: CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5100 (class 2606 OID 99904)
+-- Name: productos_fiados productos_fiados_pkey; Type: CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.productos_fiados
@@ -2003,8 +1916,17 @@ ALTER TABLE ONLY deudores.productos_fiados
 
 
 --
--- TOC entry 5002 (class 2606 OID 106635)
--- Name: billete_minimo billete_minimo_id_billete_visual_key; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5106 (class 2606 OID 204930)
+-- Name: alicuota alicuota_pkey; Type: CONSTRAINT; Schema: inventario; Owner: -
+--
+
+ALTER TABLE ONLY inventario.alicuota
+    ADD CONSTRAINT alicuota_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5009 (class 2606 OID 106635)
+-- Name: billete_minimo billete_minimo_id_billete_visual_key; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.billete_minimo
@@ -2012,8 +1934,8 @@ ALTER TABLE ONLY inventario.billete_minimo
 
 
 --
--- TOC entry 5004 (class 2606 OID 99645)
--- Name: billete_minimo billete_minimo_pkey; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5011 (class 2606 OID 99645)
+-- Name: billete_minimo billete_minimo_pkey; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.billete_minimo
@@ -2021,8 +1943,8 @@ ALTER TABLE ONLY inventario.billete_minimo
 
 
 --
--- TOC entry 4996 (class 2606 OID 99638)
--- Name: categorias categorias_id_categoria_visual_key; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5003 (class 2606 OID 99638)
+-- Name: categorias categorias_id_categoria_visual_key; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.categorias
@@ -2030,8 +1952,8 @@ ALTER TABLE ONLY inventario.categorias
 
 
 --
--- TOC entry 4998 (class 2606 OID 99636)
--- Name: categorias categorias_pkey; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5005 (class 2606 OID 99636)
+-- Name: categorias categorias_pkey; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.categorias
@@ -2039,8 +1961,8 @@ ALTER TABLE ONLY inventario.categorias
 
 
 --
--- TOC entry 5018 (class 2606 OID 99689)
--- Name: historial historial_id_historial_visual_key; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5025 (class 2606 OID 99689)
+-- Name: historial historial_id_historial_visual_key; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.historial
@@ -2048,8 +1970,8 @@ ALTER TABLE ONLY inventario.historial
 
 
 --
--- TOC entry 5020 (class 2606 OID 99687)
--- Name: historial historial_pkey; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5027 (class 2606 OID 99687)
+-- Name: historial historial_pkey; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.historial
@@ -2057,8 +1979,8 @@ ALTER TABLE ONLY inventario.historial
 
 
 --
--- TOC entry 4990 (class 2606 OID 99627)
--- Name: medidas medidas_id_medida_visual_key; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 4997 (class 2606 OID 99627)
+-- Name: medidas medidas_id_medida_visual_key; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.medidas
@@ -2066,8 +1988,8 @@ ALTER TABLE ONLY inventario.medidas
 
 
 --
--- TOC entry 4992 (class 2606 OID 99625)
--- Name: medidas medidas_pkey; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 4999 (class 2606 OID 99625)
+-- Name: medidas medidas_pkey; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.medidas
@@ -2075,8 +1997,8 @@ ALTER TABLE ONLY inventario.medidas
 
 
 --
--- TOC entry 5012 (class 2606 OID 99676)
--- Name: movimientos movimientos_id_visual_key; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5019 (class 2606 OID 99676)
+-- Name: movimientos movimientos_id_visual_key; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.movimientos
@@ -2084,8 +2006,8 @@ ALTER TABLE ONLY inventario.movimientos
 
 
 --
--- TOC entry 5014 (class 2606 OID 99674)
--- Name: movimientos movimientos_pkey; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5021 (class 2606 OID 99674)
+-- Name: movimientos movimientos_pkey; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.movimientos
@@ -2093,8 +2015,8 @@ ALTER TABLE ONLY inventario.movimientos
 
 
 --
--- TOC entry 5006 (class 2606 OID 99665)
--- Name: productos productos_id_product_visual_key; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5013 (class 2606 OID 99665)
+-- Name: productos productos_id_product_visual_key; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.productos
@@ -2102,8 +2024,8 @@ ALTER TABLE ONLY inventario.productos
 
 
 --
--- TOC entry 5008 (class 2606 OID 99663)
--- Name: productos productos_pkey; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5015 (class 2606 OID 99663)
+-- Name: productos productos_pkey; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.productos
@@ -2111,8 +2033,8 @@ ALTER TABLE ONLY inventario.productos
 
 
 --
--- TOC entry 5010 (class 2606 OID 99667)
--- Name: productos productos_product_codigo_barra_key; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5017 (class 2606 OID 99667)
+-- Name: productos productos_product_codigo_barra_key; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.productos
@@ -2120,8 +2042,8 @@ ALTER TABLE ONLY inventario.productos
 
 
 --
--- TOC entry 5000 (class 2606 OID 106642)
--- Name: categorias unique_name_category; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5007 (class 2606 OID 106642)
+-- Name: categorias unique_name_category; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.categorias
@@ -2129,8 +2051,8 @@ ALTER TABLE ONLY inventario.categorias
 
 
 --
--- TOC entry 4994 (class 2606 OID 106644)
--- Name: medidas unique_name_medi; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5001 (class 2606 OID 106644)
+-- Name: medidas unique_name_medi; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.medidas
@@ -2138,8 +2060,8 @@ ALTER TABLE ONLY inventario.medidas
 
 
 --
--- TOC entry 5016 (class 2606 OID 106646)
--- Name: movimientos unique_name_moviments; Type: CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5023 (class 2606 OID 106646)
+-- Name: movimientos unique_name_moviments; Type: CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.movimientos
@@ -2147,8 +2069,8 @@ ALTER TABLE ONLY inventario.movimientos
 
 
 --
--- TOC entry 5037 (class 2606 OID 99749)
--- Name: Recarga_telefonica Recarga_telefonica_pkey; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5044 (class 2606 OID 99749)
+-- Name: Recarga_telefonica Recarga_telefonica_pkey; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas."Recarga_telefonica"
@@ -2156,8 +2078,8 @@ ALTER TABLE ONLY ventas."Recarga_telefonica"
 
 
 --
--- TOC entry 5035 (class 2606 OID 99740)
--- Name: avances avances_pkey; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5042 (class 2606 OID 99740)
+-- Name: avances avances_pkey; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.avances
@@ -2165,8 +2087,8 @@ ALTER TABLE ONLY ventas.avances
 
 
 --
--- TOC entry 5051 (class 2606 OID 99796)
--- Name: devolucion devolucion_pkey; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5058 (class 2606 OID 99796)
+-- Name: devolucion devolucion_pkey; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.devolucion
@@ -2174,8 +2096,8 @@ ALTER TABLE ONLY ventas.devolucion
 
 
 --
--- TOC entry 5041 (class 2606 OID 99774)
--- Name: historial_cierre historial_cierre_id_cierre_codigo_key; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5048 (class 2606 OID 99774)
+-- Name: historial_cierre historial_cierre_id_cierre_codigo_key; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.historial_cierre
@@ -2183,8 +2105,8 @@ ALTER TABLE ONLY ventas.historial_cierre
 
 
 --
--- TOC entry 5043 (class 2606 OID 99772)
--- Name: historial_cierre historial_cierre_id_cierre_visual_key; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5050 (class 2606 OID 99772)
+-- Name: historial_cierre historial_cierre_id_cierre_visual_key; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.historial_cierre
@@ -2192,8 +2114,8 @@ ALTER TABLE ONLY ventas.historial_cierre
 
 
 --
--- TOC entry 5045 (class 2606 OID 99770)
--- Name: historial_cierre historial_cierre_pkey; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5052 (class 2606 OID 99770)
+-- Name: historial_cierre historial_cierre_pkey; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.historial_cierre
@@ -2201,8 +2123,8 @@ ALTER TABLE ONLY ventas.historial_cierre
 
 
 --
--- TOC entry 5025 (class 2606 OID 99713)
--- Name: historial_ventas historial_ventas_id_venta_codigo_key; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5032 (class 2606 OID 99713)
+-- Name: historial_ventas historial_ventas_id_venta_codigo_key; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.historial_ventas
@@ -2210,8 +2132,8 @@ ALTER TABLE ONLY ventas.historial_ventas
 
 
 --
--- TOC entry 5027 (class 2606 OID 99711)
--- Name: historial_ventas historial_ventas_id_venta_visual_key; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5034 (class 2606 OID 99711)
+-- Name: historial_ventas historial_ventas_id_venta_visual_key; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.historial_ventas
@@ -2219,8 +2141,8 @@ ALTER TABLE ONLY ventas.historial_ventas
 
 
 --
--- TOC entry 5029 (class 2606 OID 99709)
--- Name: historial_ventas historial_ventas_pkey; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5036 (class 2606 OID 99709)
+-- Name: historial_ventas historial_ventas_pkey; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.historial_ventas
@@ -2228,8 +2150,8 @@ ALTER TABLE ONLY ventas.historial_ventas
 
 
 --
--- TOC entry 5053 (class 2606 OID 99803)
--- Name: motivos_devolucion motivos_devolucion_pkey; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5060 (class 2606 OID 99803)
+-- Name: motivos_devolucion motivos_devolucion_pkey; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.motivos_devolucion
@@ -2237,8 +2159,8 @@ ALTER TABLE ONLY ventas.motivos_devolucion
 
 
 --
--- TOC entry 5023 (class 2606 OID 99698)
--- Name: movimiento_caja movimiento_caja_pkey; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5030 (class 2606 OID 99698)
+-- Name: movimiento_caja movimiento_caja_pkey; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.movimiento_caja
@@ -2246,8 +2168,8 @@ ALTER TABLE ONLY ventas.movimiento_caja
 
 
 --
--- TOC entry 5047 (class 2606 OID 99786)
--- Name: ofertas ofertas_id_oferta_visible_key; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5054 (class 2606 OID 99786)
+-- Name: ofertas ofertas_id_oferta_visible_key; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.ofertas
@@ -2255,8 +2177,8 @@ ALTER TABLE ONLY ventas.ofertas
 
 
 --
--- TOC entry 5049 (class 2606 OID 99784)
--- Name: ofertas ofertas_pkey; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5056 (class 2606 OID 99784)
+-- Name: ofertas ofertas_pkey; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.ofertas
@@ -2264,8 +2186,8 @@ ALTER TABLE ONLY ventas.ofertas
 
 
 --
--- TOC entry 5033 (class 2606 OID 99731)
--- Name: ofertas_vendidas ofertas_vendidas_pkey; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5040 (class 2606 OID 99731)
+-- Name: ofertas_vendidas ofertas_vendidas_pkey; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.ofertas_vendidas
@@ -2273,8 +2195,8 @@ ALTER TABLE ONLY ventas.ofertas_vendidas
 
 
 --
--- TOC entry 5039 (class 2606 OID 99759)
--- Name: pago_detalles pago_detalles_pkey; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5046 (class 2606 OID 99759)
+-- Name: pago_detalles pago_detalles_pkey; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.pago_detalles
@@ -2282,8 +2204,8 @@ ALTER TABLE ONLY ventas.pago_detalles
 
 
 --
--- TOC entry 5055 (class 2606 OID 99813)
--- Name: parametros parametros_pkey; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5062 (class 2606 OID 99813)
+-- Name: parametros parametros_pkey; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.parametros
@@ -2291,8 +2213,8 @@ ALTER TABLE ONLY ventas.parametros
 
 
 --
--- TOC entry 5031 (class 2606 OID 99722)
--- Name: productos_vendidos productos_vendidos_pkey; Type: CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5038 (class 2606 OID 99722)
+-- Name: productos_vendidos productos_vendidos_pkey; Type: CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.productos_vendidos
@@ -2300,16 +2222,16 @@ ALTER TABLE ONLY ventas.productos_vendidos
 
 
 --
--- TOC entry 5021 (class 1259 OID 123004)
--- Name: idx_historial_moviment_date; Type: INDEX; Schema: inventario; Owner: postgres
+-- TOC entry 5028 (class 1259 OID 123004)
+-- Name: idx_historial_moviment_date; Type: INDEX; Schema: inventario; Owner: -
 --
 
 CREATE INDEX idx_historial_moviment_date ON inventario.historial USING btree (id_movimiento, fecha_hora DESC);
 
 
 --
--- TOC entry 5099 (class 2606 OID 99922)
--- Name: refreh_token refreh_token_id_usuario_fkey; Type: FK CONSTRAINT; Schema: autenticacion; Owner: postgres
+-- TOC entry 5108 (class 2606 OID 99922)
+-- Name: refreh_token refreh_token_id_usuario_fkey; Type: FK CONSTRAINT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.refreh_token
@@ -2317,8 +2239,8 @@ ALTER TABLE ONLY autenticacion.refreh_token
 
 
 --
--- TOC entry 5098 (class 2606 OID 99927)
--- Name: usuarios usuarios_rol_fkey; Type: FK CONSTRAINT; Schema: autenticacion; Owner: postgres
+-- TOC entry 5107 (class 2606 OID 99927)
+-- Name: usuarios usuarios_rol_fkey; Type: FK CONSTRAINT; Schema: autenticacion; Owner: -
 --
 
 ALTER TABLE ONLY autenticacion.usuarios
@@ -2326,8 +2248,8 @@ ALTER TABLE ONLY autenticacion.usuarios
 
 
 --
--- TOC entry 5117 (class 2606 OID 100052)
--- Name: pago_movil pago_movil_id_banco_fkey; Type: FK CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5127 (class 2606 OID 100052)
+-- Name: pago_movil pago_movil_id_banco_fkey; Type: FK CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.pago_movil
@@ -2335,8 +2257,8 @@ ALTER TABLE ONLY currency.pago_movil
 
 
 --
--- TOC entry 5118 (class 2606 OID 100057)
--- Name: pago_movil pago_movil_id_user_fkey; Type: FK CONSTRAINT; Schema: currency; Owner: postgres
+-- TOC entry 5128 (class 2606 OID 100057)
+-- Name: pago_movil pago_movil_id_user_fkey; Type: FK CONSTRAINT; Schema: currency; Owner: -
 --
 
 ALTER TABLE ONLY currency.pago_movil
@@ -2344,8 +2266,8 @@ ALTER TABLE ONLY currency.pago_movil
 
 
 --
--- TOC entry 5119 (class 2606 OID 100042)
--- Name: cuentas_por_cobrar cuentas_por_cobrar_estado_cuenta_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5129 (class 2606 OID 100042)
+-- Name: cuentas_por_cobrar cuentas_por_cobrar_estado_cuenta_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.cuentas_por_cobrar
@@ -2353,8 +2275,8 @@ ALTER TABLE ONLY deudores.cuentas_por_cobrar
 
 
 --
--- TOC entry 5120 (class 2606 OID 100012)
--- Name: cuentas_por_cobrar cuentas_por_cobrar_id_cliente_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5130 (class 2606 OID 100012)
+-- Name: cuentas_por_cobrar cuentas_por_cobrar_id_cliente_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.cuentas_por_cobrar
@@ -2362,8 +2284,8 @@ ALTER TABLE ONLY deudores.cuentas_por_cobrar
 
 
 --
--- TOC entry 5121 (class 2606 OID 100037)
--- Name: cuentas_por_cobrar cuentas_por_cobrar_id_venta_final_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5131 (class 2606 OID 100037)
+-- Name: cuentas_por_cobrar cuentas_por_cobrar_id_venta_final_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.cuentas_por_cobrar
@@ -2371,8 +2293,8 @@ ALTER TABLE ONLY deudores.cuentas_por_cobrar
 
 
 --
--- TOC entry 5124 (class 2606 OID 100022)
--- Name: historial_fiado historial_fiado_id_cuenta_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5134 (class 2606 OID 100022)
+-- Name: historial_fiado historial_fiado_id_cuenta_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.historial_fiado
@@ -2380,8 +2302,8 @@ ALTER TABLE ONLY deudores.historial_fiado
 
 
 --
--- TOC entry 5125 (class 2606 OID 100027)
--- Name: historial_pagos historial_pagos_id_cuenta_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5135 (class 2606 OID 100027)
+-- Name: historial_pagos historial_pagos_id_cuenta_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.historial_pagos
@@ -2389,8 +2311,8 @@ ALTER TABLE ONLY deudores.historial_pagos
 
 
 --
--- TOC entry 5122 (class 2606 OID 100017)
--- Name: productos_fiados productos_fiados_id_cuenta_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5132 (class 2606 OID 100017)
+-- Name: productos_fiados productos_fiados_id_cuenta_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.productos_fiados
@@ -2398,8 +2320,8 @@ ALTER TABLE ONLY deudores.productos_fiados
 
 
 --
--- TOC entry 5123 (class 2606 OID 100032)
--- Name: productos_fiados productos_fiados_id_producto_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: postgres
+-- TOC entry 5133 (class 2606 OID 100032)
+-- Name: productos_fiados productos_fiados_id_producto_fkey; Type: FK CONSTRAINT; Schema: deudores; Owner: -
 --
 
 ALTER TABLE ONLY deudores.productos_fiados
@@ -2407,8 +2329,8 @@ ALTER TABLE ONLY deudores.productos_fiados
 
 
 --
--- TOC entry 5102 (class 2606 OID 99947)
--- Name: historial historial_id_movimiento_fkey; Type: FK CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5112 (class 2606 OID 99947)
+-- Name: historial historial_id_movimiento_fkey; Type: FK CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.historial
@@ -2416,8 +2338,8 @@ ALTER TABLE ONLY inventario.historial
 
 
 --
--- TOC entry 5103 (class 2606 OID 99942)
--- Name: historial historial_id_producto_fkey; Type: FK CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5113 (class 2606 OID 99942)
+-- Name: historial historial_id_producto_fkey; Type: FK CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.historial
@@ -2425,8 +2347,8 @@ ALTER TABLE ONLY inventario.historial
 
 
 --
--- TOC entry 5104 (class 2606 OID 100047)
--- Name: historial historial_id_usuario_fkey; Type: FK CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5114 (class 2606 OID 100047)
+-- Name: historial historial_id_usuario_fkey; Type: FK CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.historial
@@ -2434,8 +2356,8 @@ ALTER TABLE ONLY inventario.historial
 
 
 --
--- TOC entry 5100 (class 2606 OID 99932)
--- Name: productos productos_id_categoria_fkey; Type: FK CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5109 (class 2606 OID 99932)
+-- Name: productos productos_id_categoria_fkey; Type: FK CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.productos
@@ -2443,8 +2365,17 @@ ALTER TABLE ONLY inventario.productos
 
 
 --
--- TOC entry 5101 (class 2606 OID 99937)
--- Name: productos productos_id_medida_fkey; Type: FK CONSTRAINT; Schema: inventario; Owner: postgres
+-- TOC entry 5110 (class 2606 OID 213117)
+-- Name: productos productos_id_iva_fkey; Type: FK CONSTRAINT; Schema: inventario; Owner: -
+--
+
+ALTER TABLE ONLY inventario.productos
+    ADD CONSTRAINT productos_id_iva_fkey FOREIGN KEY (iva) REFERENCES inventario.alicuota(id) NOT VALID;
+
+
+--
+-- TOC entry 5111 (class 2606 OID 99937)
+-- Name: productos productos_id_medida_fkey; Type: FK CONSTRAINT; Schema: inventario; Owner: -
 --
 
 ALTER TABLE ONLY inventario.productos
@@ -2452,8 +2383,8 @@ ALTER TABLE ONLY inventario.productos
 
 
 --
--- TOC entry 5111 (class 2606 OID 99972)
--- Name: Recarga_telefonica Recarga_telefonica_id_venta_historial_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5121 (class 2606 OID 99972)
+-- Name: Recarga_telefonica Recarga_telefonica_id_venta_historial_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas."Recarga_telefonica"
@@ -2461,8 +2392,8 @@ ALTER TABLE ONLY ventas."Recarga_telefonica"
 
 
 --
--- TOC entry 5110 (class 2606 OID 99967)
--- Name: avances avances_id_venta_historial_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5120 (class 2606 OID 99967)
+-- Name: avances avances_id_venta_historial_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.avances
@@ -2470,8 +2401,8 @@ ALTER TABLE ONLY ventas.avances
 
 
 --
--- TOC entry 5114 (class 2606 OID 100007)
--- Name: devolucion devolucion_id_producto_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5124 (class 2606 OID 100007)
+-- Name: devolucion devolucion_id_producto_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.devolucion
@@ -2479,8 +2410,8 @@ ALTER TABLE ONLY ventas.devolucion
 
 
 --
--- TOC entry 5115 (class 2606 OID 99982)
--- Name: devolucion devolucion_id_venta_historial_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5125 (class 2606 OID 99982)
+-- Name: devolucion devolucion_id_venta_historial_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.devolucion
@@ -2488,8 +2419,8 @@ ALTER TABLE ONLY ventas.devolucion
 
 
 --
--- TOC entry 5116 (class 2606 OID 99992)
--- Name: devolucion devolucion_motivo_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5126 (class 2606 OID 99992)
+-- Name: devolucion devolucion_motivo_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.devolucion
@@ -2497,8 +2428,8 @@ ALTER TABLE ONLY ventas.devolucion
 
 
 --
--- TOC entry 5105 (class 2606 OID 99952)
--- Name: historial_ventas historial_ventas_id_metodo_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5115 (class 2606 OID 99952)
+-- Name: historial_ventas historial_ventas_id_metodo_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.historial_ventas
@@ -2506,8 +2437,8 @@ ALTER TABLE ONLY ventas.historial_ventas
 
 
 --
--- TOC entry 5113 (class 2606 OID 100002)
--- Name: ofertas ofertas_id_producto_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5123 (class 2606 OID 100002)
+-- Name: ofertas ofertas_id_producto_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.ofertas
@@ -2515,8 +2446,8 @@ ALTER TABLE ONLY ventas.ofertas
 
 
 --
--- TOC entry 5108 (class 2606 OID 99977)
--- Name: ofertas_vendidas ofertas_vendidas_id_oferta_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5118 (class 2606 OID 99977)
+-- Name: ofertas_vendidas ofertas_vendidas_id_oferta_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.ofertas_vendidas
@@ -2524,8 +2455,8 @@ ALTER TABLE ONLY ventas.ofertas_vendidas
 
 
 --
--- TOC entry 5109 (class 2606 OID 99987)
--- Name: ofertas_vendidas ofertas_vendidas_id_venta_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5119 (class 2606 OID 99987)
+-- Name: ofertas_vendidas ofertas_vendidas_id_venta_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.ofertas_vendidas
@@ -2533,8 +2464,8 @@ ALTER TABLE ONLY ventas.ofertas_vendidas
 
 
 --
--- TOC entry 5112 (class 2606 OID 99957)
--- Name: pago_detalles pago_detalles_id_venta_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5122 (class 2606 OID 99957)
+-- Name: pago_detalles pago_detalles_id_venta_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.pago_detalles
@@ -2542,8 +2473,8 @@ ALTER TABLE ONLY ventas.pago_detalles
 
 
 --
--- TOC entry 5106 (class 2606 OID 99997)
--- Name: productos_vendidos productos_vendidos_id_producto_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5116 (class 2606 OID 99997)
+-- Name: productos_vendidos productos_vendidos_id_producto_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.productos_vendidos
@@ -2551,15 +2482,15 @@ ALTER TABLE ONLY ventas.productos_vendidos
 
 
 --
--- TOC entry 5107 (class 2606 OID 99962)
--- Name: productos_vendidos productos_vendidos_id_venta_historial_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: postgres
+-- TOC entry 5117 (class 2606 OID 99962)
+-- Name: productos_vendidos productos_vendidos_id_venta_historial_fkey; Type: FK CONSTRAINT; Schema: ventas; Owner: -
 --
 
 ALTER TABLE ONLY ventas.productos_vendidos
     ADD CONSTRAINT productos_vendidos_id_venta_historial_fkey FOREIGN KEY (id_venta_historial) REFERENCES ventas.historial_ventas(id_venta) DEFERRABLE;
 
 
--- Completed on 2026-10-20 19:41:57
+-- Completed on 2026-11-29 13:08:48
 
 --
 -- PostgreSQL database dump complete
