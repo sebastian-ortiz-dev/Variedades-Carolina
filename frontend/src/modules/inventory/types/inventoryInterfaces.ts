@@ -25,3 +25,21 @@ export interface ListCatalogComplete{
 	more:			boolean;
 }
 
+export interface OneProduct{
+	id_product_visual:		string;
+	product_codigo_barra:	string;
+	nombre:					string;
+	imagen:					string;
+	cantidad:				number;
+	precio_compra:			number;
+	porcentaje_ganancia:	number;
+	descripcion:			string;
+	categoria:				string;
+	medida:					string;
+	ultimo_movimiento:		boolean;
+	iva:					number;
+	cantidad_minima:		number;
+	fecha_creacion:			string;
+	borrado:				boolean;
+}
+

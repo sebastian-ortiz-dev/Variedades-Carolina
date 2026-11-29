@@ -1,10 +1,11 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, redirect} from "react-router";
 import { authMiddleware } from "../middleware/authVerification";
 import { tokenValidation } from "../middleware/validationToken";
 import NavbarNavegation from "../layouts/mainLayout"
 import Login from "../modules/auth/pages/LoginPage";
 import dashboard from "../pages/dashboard";
 import inventory from "../modules/inventory/pages/listInvetory"
+import editProductPage from "../modules/inventory/pages/editProduct";
 import categoriesAndMeasuresPage from "../modules/inventory/pages/categoriesMeasurementUnits";
 import historialMovimientosView from "../modules/inventory/pages/historialMoviments";
 import MovementsPage from "../modules/inventory/pages/movements";
@@ -20,6 +21,15 @@ export const router = createBrowserRouter([
                 path:"inventory", 
                 children:[
                     { index: true, path:"list", Component: inventory},
+                    { path: "edit/:id", Component: editProductPage, 
+                    loader: async({params}) => {
+                        const { id } = params;
+
+                        if(!id){
+                            return redirect("/inventory/list");
+                        }
+                        return {id};
+                    }},
                     { path: "categories-measurement", Component: categoriesAndMeasuresPage},
                     { path: "historial", Component: historialMovimientosView},
                     { path: "moviments", Component: MovementsPage}

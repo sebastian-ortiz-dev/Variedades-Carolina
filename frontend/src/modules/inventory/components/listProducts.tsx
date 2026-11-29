@@ -1,5 +1,5 @@
 import { PackageSearch, Info, Pencil, Trash2 } from "lucide-react"
-import { useOutletContext } from "react-router";
+import { useOutletContext, Link } from "react-router";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useRef, useEffect, useState } from "react";
 import type { userdata } from "../../../types/interfacesUser";
@@ -189,9 +189,9 @@ function ListProducts({listProducts, setListProducts, payload, setPayload}: list
                                 </button>
                                 {rolUsuario.toLowerCase() !== "trabajador" && (
                                     <>
-                                        <button title="Editar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                                        <Link to={"/inventory/edit/" + product.id_product_visual} title="Editar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
                                             <Pencil className="w-4.5 h-4.5" />
-                                        </button>
+                                        </Link>
                                         <button onClick={() => {setProductBorrar(product); setConfiBorrar(true)}} title="Eliminar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
                                             <Trash2 className="w-4.5 h-4.5"/>
                                         </button>

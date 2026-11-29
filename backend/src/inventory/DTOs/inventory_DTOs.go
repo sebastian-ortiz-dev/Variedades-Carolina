@@ -14,6 +14,7 @@ type ListInventory struct{
 	Categoria    	string     	`json:"categoria"`
 	Medida       	string     	`json:"medida"`
 	UltimoMovi     	bool    	`json:"ultimo_movimiento"`
+	Iva 			int			`json:"iva"`
 	CantidadMinima 	int     	`json:"cantidad_minima"`
 	FechaCreacion  	time.Time	`json:"fecha_creacion"`
 	Borrado			bool		`json:"borrado"`

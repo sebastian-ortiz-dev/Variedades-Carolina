@@ -78,14 +78,15 @@ func GetCatalogProduct(ctx context.Context, categoria string, LowStock bool, cur
 func GetProductById(ctx context.Context, id string) (*models.Inventory, error){
 	db := config.Poolglobal
 	pool := db.Getpool()
-	sql := `SELECT p.id_product_visual, p.product_codigo_barra,p.nombre, p.imagen, p.cantidad, p.precio_compra, p.porcentaje_ganancia, p.descripcion, c.nombre, m.nombre,
+	sql := `SELECT p.id_product_visual, p.product_codigo_barra, p.nombre, p.imagen, p.cantidad, p.precio_compra, p.porcentaje_ganancia, p.descripcion, c.nombre, m.nombre, a.iva,
 	p.ultimo_movimiento, p.cantidad_minima, p.fecha_creacion, p.borrado
 	FROM inventario.productos p LEFT JOIN inventario.categorias c ON p.id_categoria=c.id_categoria 
 	LEFT JOIN inventario.medidas m ON p.id_medida=m.id_medida
+	INNER JOIN inventario.alicuota a ON p.iva=a.id
 	WHERE p.id_product_visual = $1`
 
 	var product models.Inventory
-	err := pool.QueryRow(ctx, sql, id).Scan(&product.IdVisual, &product.CodeBearer, &product.Nombre, &product.Imagen, &product.Cantidad, &product.Precio_Com, &product.Porcentaje_Gan, &product.Descripcion, &product.Categoria, &product.Medida, &product.UltimoMovi, &product.CantidadMinima, &product.FechaCreacion, &product.Borrado)
+	err := pool.QueryRow(ctx, sql, id).Scan(&product.IdVisual, &product.CodeBearer, &product.Nombre, &product.Imagen, &product.Cantidad, &product.Precio_Com, &product.Porcentaje_Gan, &product.Descripcion, &product.Categoria, &product.Medida, &product.Iva, &product.UltimoMovi, &product.CantidadMinima, &product.FechaCreacion, &product.Borrado)
 
 	if err != nil{
 		return nil, err
