@@ -1,5 +1,8 @@
 import { Pencil, Banknote, AlertCircle } from 'lucide-react';
 import { useQuery, useMutation } from '@tanstack/react-query';
+import { useOutletContext } from 'react-router';
+import type { UseQueryResult } from '@tanstack/react-query';
+import type { userdata } from '../../../types/interfacesUser';
 import React, { useState, useEffect } from 'react';
 import type { listCash, updateCash } from '../types/minimumCash';
 import { GetMinimumCash, PatchMinimumCash } from '../services/minimumCashService';
@@ -20,6 +23,8 @@ function MinimumCash({setNotification, setErrorHeader, setErrorHeaderCash}: prop
     const listCash = useQuery({queryKey: ['cash', cash], queryFn: () => GetMinimumCash()})
     const mutationCash = useMutation({ mutationFn: PatchMinimumCash })
     setErrorHeader(listCash.isError);
+    const userData = useOutletContext<UseQueryResult<userdata, Error>>();
+    const puedeEditar = (userData?.data?.rol ?? "Trabajador").toLowerCase() !== "trabajador";
 
     useEffect(() => {
             setCash(listCash.data);
@@ -79,7 +84,7 @@ function MinimumCash({setNotification, setErrorHeader, setErrorHeaderCash}: prop
                         </div>
                     </div>
 
-                    {!isEditingBill ? (
+                    {puedeEditar && (!isEditingBill ? (
                         <div className="flex items-center gap-4">
                             <div className="text-right">
                                 <span className="block text-xs font-medium text-gray-400 uppercase">Mínimo Actual</span>
@@ -110,7 +115,7 @@ function MinimumCash({setNotification, setErrorHeader, setErrorHeaderCash}: prop
                                 Cancelar
                             </button>
                         </div>
-                        )}
+                        ))}
                 </div>
                 <div className="mt-3 pt-3 border-t border-gray-50 flex items-center gap-2 text-xs text-amber-700 bg-amber-50/50 px-3 py-2 rounded-lg">
                     <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />

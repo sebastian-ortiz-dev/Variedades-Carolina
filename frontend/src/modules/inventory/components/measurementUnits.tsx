@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useQuery, useMutation } from "@tanstack/react-query"
+import { useOutletContext } from 'react-router';
+import type { UseQueryResult } from "@tanstack/react-query";
+import type { userdata } from "../../../types/interfacesUser";
 import { ChevronDown, ChevronUp, Plus, Pencil, Trash2, Ruler, X } from 'lucide-react';
 import type { UnitOfMeasure, CreateunitOfMeasure, DeleteunitOfMeasure, UpdateunitOfMeasure } from '../types/measurementUnits';
 import { GetMeasurements, PostMeasurements, PathcUpdateMeasurements , DeleteMeasurements } from '../services/measurementUnits';
@@ -27,6 +30,8 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
     const mutationUpdateMeasurement = useMutation({ mutationFn: PathcUpdateMeasurements })
     const mutationDeleteMeasurement = useMutation({ mutationFn: DeleteMeasurements })
     setErrorHeader(listMeasurementUnits.isError);
+    const userData = useOutletContext<UseQueryResult<userdata, Error>>();
+    const puedeEditar = (userData?.data?.rol ?? "Trabajador").toLowerCase() !== "trabajador";
     
     useEffect(() => {
         setMeasures(listMeasurementUnits.data ?? []);
@@ -145,10 +150,12 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
                     </div>
 
                     <div className="flex items-center gap-3">
-                        <button onClick={(e) => {e.stopPropagation(); setSelectedMeasurementCreate(true);}} className="cursor-pointer px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1 shadow-sm">
-                            <Plus className="w-4 h-4" />
-                            Nueva Medida
-                        </button>
+                        {puedeEditar && (
+                            <button onClick={(e) => {e.stopPropagation(); setSelectedMeasurementCreate(true);}} className="cursor-pointer px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1 shadow-sm">
+                                <Plus className="w-4 h-4" />
+                                Nueva Medida
+                            </button>
+                        )}
                         <div className="text-gray-400 p-1 rounded-lg hover:bg-gray-100">
                             {isMeasuresOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
                         </div>
@@ -167,14 +174,16 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
                                     </span>
                                     </div>
 
-                                <div className="flex items-center gap-1">
-                                    <button onClick={() => setSelectedMeasureUpdate(m)} title="Editar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
-                                        <Pencil className="w-3.5 h-3.5" />
-                                    </button>
-                                    <button onClick={() => setSelectedMeasureDelete(m)} title="Eliminar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
-                                        <Trash2 className="w-3.5 h-3.5" />
-                                    </button>
-                                </div>
+                                {puedeEditar && (
+                                    <div className="flex items-center gap-1">
+                                        <button onClick={() => setSelectedMeasureUpdate(m)} title="Editar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                                            <Pencil className="w-3.5 h-3.5" />
+                                        </button>
+                                        <button onClick={() => setSelectedMeasureDelete(m)} title="Eliminar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
+                                            <Trash2 className="w-3.5 h-3.5" />
+                                        </button>
+                                    </div>
+                                )}
                             </div>
                             ))}
                         </div>
@@ -182,7 +191,7 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
                 )}
             </div>
 
-            {selectedMeasurementCreate && (
+            {puedeEditar && selectedMeasurementCreate && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
                     <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
                         <div className="flex justify-between items-center border-b pb-2">
@@ -214,7 +223,7 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
                 </div>
             )}
 
-            {selectedMeasureUpdate && (
+            {puedeEditar && selectedMeasureUpdate && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
                     <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
                         <div className="flex justify-between items-center border-b pb-2">
@@ -248,7 +257,7 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
             )}
 
 
-            {selectedMeasureDelete && (
+            {puedeEditar && selectedMeasureDelete && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
                     <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
                         <div className="flex justify-between items-center border-b pb-2">

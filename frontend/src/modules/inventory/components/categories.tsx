@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useQuery, useMutation } from "@tanstack/react-query"
+import { useOutletContext } from 'react-router';
+import type { UseQueryResult } from "@tanstack/react-query";
+import type { userdata } from "../../../types/interfacesUser";
 import { ChevronDown, ChevronUp, Plus, Pencil, Trash2,  Layers, X } from 'lucide-react';
 import type { ListCategoriesCount, CreateCategorieI, UpdateCategorieI, DeleteCategorieI } from '../types/categories';
 import { GetCategoriesCount, PostCreateCategorie, PathcUpdateCategorie, ADeleteCategorie } from '../services/categories';
@@ -27,6 +30,8 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
     const mutationUpdateCategorie = useMutation({ mutationFn: PathcUpdateCategorie })
     const mutationDeleteCategorie = useMutation({ mutationFn: ADeleteCategorie })
     setErrorHeader(listCategories.isError);
+    const userData = useOutletContext<UseQueryResult<userdata, Error>>();
+    const puedeEditar = (userData?.data?.rol ?? "Trabajador").toLowerCase() !== "trabajador";
 
     useEffect(() => {
         setCategories(listCategories.data ?? []);
@@ -140,10 +145,12 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
                     </div>
 
                     <div className="flex items-center gap-3">
-                        <button onClick={(e) => {e.stopPropagation; setSelectedCategorieCreate(true);}} className="cursor-pointer px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1 shadow-sm">
-                            <Plus className="w-4 h-4" />
-                            Nueva Categoría
-                        </button>
+                        {puedeEditar && (
+                            <button onClick={(e) => {e.stopPropagation; setSelectedCategorieCreate(true);}} className="cursor-pointer px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1 shadow-sm">
+                                <Plus className="w-4 h-4" />
+                                Nueva Categoría
+                            </button>
+                        )}
                         <div className="text-gray-400 p-1 rounded-lg hover:bg-gray-100">
                             {isCategoriesOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
                         </div>
@@ -164,14 +171,16 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
                                     </div>
                                 </div>
 
-                                <div className="flex items-center gap-1">
-                                    <button onClick={() => setSelectedCategorieUpdate(cat)} title="Editar Categoría" className="cursor-pointer p-1.5 text-gray-400 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors">
-                                        <Pencil className="w-4 h-4" />
-                                    </button>
-                                    <button onClick={() => setSelectedCategorieDelete(cat)} title="Eliminar Categoría" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
-                                        <Trash2 className="w-4 h-4" />
-                                    </button>
-                                </div>
+                                {puedeEditar && (
+                                    <div className="flex items-center gap-1">
+                                        <button onClick={() => setSelectedCategorieUpdate(cat)} title="Editar Categoría" className="cursor-pointer p-1.5 text-gray-400 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors">
+                                            <Pencil className="w-4 h-4" />
+                                        </button>
+                                        <button onClick={() => setSelectedCategorieDelete(cat)} title="Eliminar Categoría" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
+                                            <Trash2 className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                )}
                             </div>
                             ))}
                         </div>
@@ -179,7 +188,7 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
                 )}
             </div>
 
-            {selectedCategorieCreate && (
+            {puedeEditar && selectedCategorieCreate && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
                     <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
                         <div className="flex justify-between items-center border-b pb-2">
@@ -203,7 +212,7 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
                 </div>
             )}
 
-            {selectedCategorieUpdate && (
+            {puedeEditar && selectedCategorieUpdate && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-40">
                     <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
                         <div className="flex justify-between items-center border-b pb-2">
@@ -228,7 +237,7 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
                 </div>
             )}
 
-            {selectedCategorieDelete && (
+            {puedeEditar && selectedCategorieDelete && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-40">
                     <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
                         <div className="flex justify-between items-center border-b pb-2">
