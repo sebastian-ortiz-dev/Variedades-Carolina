@@ -131,6 +131,21 @@ func DeleteCategorie(ctx context.Context, id string) error{
 	return nil
 }
 
+func GetUniqueCategorie(ctx context.Context, id string) (*models.Categories, error){
+	db := config.Poolglobal
+	pool := db.Getpool()
+	sql_query := `SELECT id_categoria FROM inventario.categorias WHERE id_categoria_visual = $1 AND borrado=False`
+
+	var categorie models.Categories
+	err := pool.QueryRow(ctx, sql_query, id).Scan(&categorie.ID)
+
+	if err != nil{
+		return nil, err
+	}
+
+	return &categorie, nil
+}
+
 func GetOneCategorie(ctx context.Context, id string, pool pgx.Tx) (*models.Categories, error){
 	sql_query := `SELECT id_categoria FROM inventario.categorias WHERE id_categoria_visual = $1 AND borrado=False`
 

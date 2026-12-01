@@ -98,6 +98,21 @@ func DeleteteMeasurentUnit(ctx context.Context, id string) error{
 	return nil
 }
 
+func GetUniqueMeasurentUnit(ctx context.Context, id string) (*models.Measurementunits, error){
+	db := config.Poolglobal
+	pool := db.Getpool()
+	sql_query := `SELECT id_medida FROM inventario.medidas WHERE id_medida_visual = $1 AND borrado=False`
+
+	var measurenmentUnit models.Measurementunits
+	err := pool.QueryRow(ctx, sql_query, id).Scan(&measurenmentUnit.ID)
+
+	if err != nil{
+		return nil, err
+	}
+
+	return &measurenmentUnit, nil
+}
+
 func GetOneMeasurentUnit(ctx context.Context, id string, pool pgx.Tx) (*models.Measurementunits, error){
 	sql_query := `SELECT id_medida FROM inventario.medidas WHERE id_medida_visual = $1 AND borrado=False`
 
