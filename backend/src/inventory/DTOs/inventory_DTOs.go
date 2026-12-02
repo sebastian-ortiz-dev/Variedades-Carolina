@@ -57,9 +57,9 @@ type UpdateProduct struct {
 	Precio_Com     *float64              `json:"precio_compra"`
 	Porcentaje_Gan *float64              `json:"porcentaje_ganancia"`
 	Descripcion    *string               `json:"descripcion"`
-	Categoria      *string               `json:"categoria" binding:"required"`
-	Medida         *string               `json:"medida" binding:"required"`
-	Iva            *string               `json:"iva" binding:"required"`
+	Categoria      *string               `json:"categoria"`
+	Medida         *string               `json:"medida"`
+	Iva            *string               `json:"iva"`
 	CantidadMinima *int                  `json:"cantidad_minima"`
 }
 

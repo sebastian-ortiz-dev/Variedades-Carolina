@@ -43,3 +43,14 @@ export interface OneProduct{
 	borrado:				boolean;
 }
 
+export interface ProductoForm{
+	nombre: string;
+	product_codigo_barra: string;
+	id_categoria: string;
+	id_medida: string;
+	iva: string;
+	precio_compra: string;
+	porcentaje_ganancia: string;
+	cantidad_minima: string;
+	descripcion: string;
+}

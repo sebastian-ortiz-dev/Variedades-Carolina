@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"variedades_carolina/src/config"
 	"variedades_carolina/src/errors"
@@ -41,7 +42,7 @@ func ProductCatalog(ctx context.Context, categoria string, cursorQ string, lowSt
 
 func GetOneProduct(ctx context.Context, id string) (*DTOs.ListInventory, error) {
 	product, err := repository.GetProductById(ctx, id)
-
+	fmt.Println(err)
 	if err != nil {
 		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No existe el producto.", Codigo: "INTERNAL_SERVER_ERROR"}
 		return nil, error_http
