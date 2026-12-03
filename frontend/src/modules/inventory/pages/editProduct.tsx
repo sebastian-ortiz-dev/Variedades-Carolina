@@ -5,23 +5,15 @@ import { Link, useLoaderData } from "react-router";
 import type { ProductoForm } from "../types/inventoryInterfaces";
 import { ArrowLeft, Info } from "lucide-react";
 import { GetOneProduct } from "../services/inventory";
-import { GetCategories } from "../services/categories";
-import { GetMeasurements } from "../services/measurementUnits";
-import { GetIva } from "../services/iva";
 import FormUpdate from "../components/formUpdateProduct";
 import AsideProduct from "../components/updateProductAside";
 
 export default function EditProductPage() {
   const { id } = useLoaderData();
+  const [image, setImage] = useState('');
   const productData = useQuery({ queryKey: ['product', id], queryFn: () => GetOneProduct(id) });
-  const categorieData = useQuery({ queryKey: ['categories'], queryFn: () => GetCategories() });
-  const measurementData = useQuery({ queryKey: ['measurement'], queryFn: () => GetMeasurements() });
-  const ivaData = useQuery({ queryKey: ['iva'], queryFn: () => GetIva() });
-
   const product = productData.data;
-  const categories = categorieData.data ?? [];
-  const measurement = measurementData.data ?? [];
-  const ivaOptions = ivaData.data ?? [];
+
 
   const [form, setForm] = useState<ProductoForm>({ nombre: "", product_codigo_barra: "", id_categoria: "", id_medida: "", iva: "", precio_compra: "", porcentaje_ganancia: "", cantidad_minima: "", descripcion: "" });
   const [aviso, setAviso] = useState(false);
@@ -30,15 +22,15 @@ export default function EditProductPage() {
     setForm({
       nombre: product?.nombre ?? "",
       product_codigo_barra: product?.product_codigo_barra ?? "",
-      id_categoria: categories.find((item) => item.nombre === product?.categoria)?.id ?? "",
-      id_medida: measurement.find((item) => item.nombre === product?.medida)?.id ?? "",
-      iva: ivaOptions.find((item) => item.iva === product?.iva)?.id ?? "",
+      id_categoria: product?.categoria ?? "",
+      id_medida: product?.medida ?? "",
+      iva: product?.iva ?? "",
       precio_compra: String(product?.precio_compra),
       porcentaje_ganancia: String(product?.porcentaje_ganancia),
       cantidad_minima: String(product?.cantidad_minima),
       descripcion: product?.descripcion ?? "",
     });
-  }, [product, categories, measurement, ivaOptions]);
+  }, [product]);
 
 
   const update = (field: keyof ProductoForm, value: string) => {
@@ -90,7 +82,7 @@ export default function EditProductPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <FormUpdate handleSubmit={handleSubmit} product={product} update={update} />
 
-            <AsideProduct product={product} />
+            <AsideProduct product={product} image={image} setImagen={setImage} />
           </div>
         }        
       </div>

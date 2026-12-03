@@ -25,7 +25,6 @@ type InventoryUpdate struct {
 	IdVisual       string    `db:"id_product_visual" json:"id_product_visual"`
 	CodeBearer     string    `db:"product_codigo_barra" json:"product_codigo_barra"`
 	Nombre         string    `db:"nombre" json:"nombre"`
-	Imagen         string    `db:"imagen" json:"imagen"`
 	Cantidad       int       `db:"cantidad" json:"cantidad"`
 	Precio_Com     float64   `db:"precio_compra" json:"precio_compra"`
 	Porcentaje_Gan float64   `db:"porcentaje_ganancia" json:"porcentaje_ganancia"`

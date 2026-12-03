@@ -59,7 +59,7 @@ func BuildCatalogQuery(query string, queryHas string, categoria string, LowStock
 	return queryNew, has, dataDb, dataHas
 }
 
-func BuildUpdate(sql string, id string, data *DTOs.UpdateProduct, id_categoria int, id_medida int, id_iva int, dataModel *models.InventoryUpdate) (sqlBuild string, dataDbNew []any) {
+func BuildUpdate(sql string, id string, data *DTOs.UpdateProduct, id_categoria int, id_medida int, id_iva int, imagen string, dataModel *models.InventoryUpdate) (sqlBuild string, dataDbNew []any) {
 	amount := 1
 	var values []string
 	var dataDb []any
@@ -76,10 +76,10 @@ func BuildUpdate(sql string, id string, data *DTOs.UpdateProduct, id_categoria i
 		dataDb = append(dataDb, *data.Nombre)
 		amount += 1
 	}
-	if data.Imagen != nil {
+	if imagen != "" {
 		cadena := fmt.Sprintf("imagen = $%d", amount)
 		values = append(values, cadena)
-		dataDb = append(dataDb, *data.Imagen)
+		dataDb = append(dataDb, imagen)
 		amount += 1
 	}
 	if data.Precio_Com != nil && *data.Precio_Com != dataModel.Precio_Com {

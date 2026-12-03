@@ -48,7 +48,7 @@ export interface ProductoForm{
 	product_codigo_barra: string;
 	id_categoria: string;
 	id_medida: string;
-	iva: string;
+	iva: string | number;
 	precio_compra: string;
 	porcentaje_ganancia: string;
 	cantidad_minima: string;

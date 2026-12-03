@@ -52,7 +52,7 @@ function FormUpdate({handleSubmit, product, update}: propsFormUpdate){
                         </div>
 
                         <div>
-                            <label className="text-sm font-semibold text-gray-700 mb-2 flex">Categoría <p className="ml-2 text-slate-400">actual: {product?.categoria ?? "sin categoria"}</p></label>
+                            <label className="text-sm font-semibold text-gray-700 mb-2 flex">Categoría</label>
                             <select onChange={(event) => update("id_categoria", event.target.value)} className={inputClass}>
                                 <option value="">{categorieData.isLoading ? "Cargando..." : "Selecciona una categoría"}</option>
                                 {categories.map((item) => (
@@ -62,7 +62,7 @@ function FormUpdate({handleSubmit, product, update}: propsFormUpdate){
                         </div>
 
                         <div>
-                            <label className="flex text-sm font-semibold text-gray-700 mb-2">Unidad de medida <p className="ml-2 text-slate-400">actual: {product?.medida ?? "sin medida"}</p></label>
+                            <label className="flex text-sm font-semibold text-gray-700 mb-2">Unidad de medida</label>
                             <select onChange={(event) => update("id_medida", event.target.value)} className={inputClass}>
                                 <option value="">{measurementData.isLoading ? "Cargando..." : "Selecciona una medida"}</option>
                                 {measurement.map((item) => (
@@ -72,7 +72,7 @@ function FormUpdate({handleSubmit, product, update}: propsFormUpdate){
                         </div>
 
                         <div>
-                            <label className="flex text-sm font-semibold text-gray-700 mb-2">Alícuota de IVA <p className="ml-2 text-slate-400">actual: {product?.iva ?? "sin iva"}</p></label>
+                            <label className="flex text-sm font-semibold text-gray-700 mb-2">Alícuota de IVA</label>
                             <select onChange={(event) => update("iva", event.target.value)} className={inputClass}>
                                 <option value="">{ivaData.isLoading ? "Cargando..." : "Selecciona la alícuota"}</option>
                                 {ivaOptions.map((item) => (

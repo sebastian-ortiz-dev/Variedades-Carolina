@@ -2,10 +2,10 @@ package services
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 	"variedades_carolina/src/config"
 	"variedades_carolina/src/errors"
+	"variedades_carolina/src/helpers"
 	"variedades_carolina/src/inventory/DTOs"
 	"variedades_carolina/src/inventory/repository"
 	"variedades_carolina/src/secure"
@@ -42,7 +42,7 @@ func ProductCatalog(ctx context.Context, categoria string, cursorQ string, lowSt
 
 func GetOneProduct(ctx context.Context, id string) (*DTOs.ListInventory, error) {
 	product, err := repository.GetProductById(ctx, id)
-	fmt.Println(err)
+	
 	if err != nil {
 		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No existe el producto.", Codigo: "INTERNAL_SERVER_ERROR"}
 		return nil, error_http
@@ -71,6 +71,14 @@ func SearchProducts(ctx context.Context, q string) (*[]DTOs.ListInventory, error
 }
 
 func UpdateProductById(ctx context.Context, id string, data *DTOs.UpdateProduct) error {
+	if data.Imagen != nil{
+		err, message := helpers.ProcessImage(data.Imagen)
+
+		if !err{
+			return &errorHttp.HttpError{Status: http.StatusUnprocessableEntity, Detail: message, Codigo: "UNPROCESSABLE_ENTITY"}
+		}
+	}
+
 	var id_categoria int
 	var id_medida int
 	var id_iva int
@@ -103,7 +111,13 @@ func UpdateProductById(ctx context.Context, id string, data *DTOs.UpdateProduct)
 
 	id_iva = iva.ID
 
-	erro := repository.UpdateProduct(ctx, id, data, id_categoria, id_medida, id_iva)
+	process, imagen, message := helpers.UploadImage(data.Imagen, "../../../uploads/products")
+
+	if !process{
+		return &errorHttp.HttpError{Status: http.StatusUnprocessableEntity, Detail: message, Codigo: "UNPROCESSABLE_ENTITY"}
+	}
+
+	erro := repository.UpdateProduct(ctx, id, data, id_categoria, id_medida, id_iva, imagen)
 
 	if erro != nil {
 		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No existe el producto.", Codigo: "INTERNAL_SERVER_ERROR"}

@@ -95,22 +95,22 @@ func GetProductById(ctx context.Context, id string) (*models.Inventory, error) {
 	return &product, nil
 }
 
-func UpdateProduct(ctx context.Context, id string, data *DTOs.UpdateProduct, id_categoria int, id_medida int, id_iva int) error {
+func UpdateProduct(ctx context.Context, id string, data *DTOs.UpdateProduct, id_categoria int, id_medida int, id_iva int, imagen string) error {
 	db := config.Poolglobal
 	pool := db.Getpool()
-	sqlGet := `SELECT p.id_product_visual, p.product_codigo_barra, p.nombre, p.imagen, p.cantidad, p.precio_compra, p.porcentaje_ganancia, p.descripcion, p.id_categoria, p.id_medida, p.iva,
+	sqlGet := `SELECT p.id_product_visual, p.product_codigo_barra, p.nombre, p.cantidad, p.precio_compra, p.porcentaje_ganancia, p.descripcion, p.id_categoria, p.id_medida, p.iva,
 	p.ultimo_movimiento, p.cantidad_minima, p.fecha_creacion, p.borrado
 	FROM inventario.productos p WHERE p.id_product_visual = $1`
 	sql := "UPDATE inventario.productos SET "
 
 	var product models.InventoryUpdate
-	err := pool.QueryRow(ctx, sqlGet, id).Scan(&product.IdVisual, &product.CodeBearer, &product.Nombre, &product.Imagen, &product.Cantidad, &product.Precio_Com, &product.Porcentaje_Gan, &product.Descripcion, &product.CategoriaID, &product.MedidaID, &product.IvaID, &product.UltimoMovi, &product.CantidadMinima, &product.FechaCreacion, &product.Borrado)
+	err := pool.QueryRow(ctx, sqlGet, id).Scan(&product.IdVisual, &product.CodeBearer, &product.Nombre, &product.Cantidad, &product.Precio_Com, &product.Porcentaje_Gan, &product.Descripcion, &product.CategoriaID, &product.MedidaID, &product.IvaID, &product.UltimoMovi, &product.CantidadMinima, &product.FechaCreacion, &product.Borrado)
 
 	if err != nil {
 		return err
 	}
 
-	query, dataDb := BuildUpdate(sql, id, data, id_categoria, id_medida, id_iva, &product)
+	query, dataDb := BuildUpdate(sql, id, data, id_categoria, id_medida, id_iva, imagen, &product)
 
 	update, err := pool.Exec(ctx, query, dataDb...)
 
