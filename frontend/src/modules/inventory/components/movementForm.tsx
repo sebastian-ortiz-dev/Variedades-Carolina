@@ -42,6 +42,7 @@ function MovementForm({ movement, new_product, setError, setMessage }: MovementF
   const Icon = isNewProduct ? PackagePlus : isSalida ? ArrowUpRight : isEntrada ? ArrowDownLeft : ArrowLeftRight;
 
   const [product, setProduct] = useState<GetInventoryCatalog | null>(null);
+  const [image, setImage] = useState("");
   const [quantity, setQuantity] = useState("1");
   const [description, setDescription] = useState("");
   const [draft, setDraft] = useState<NewProductDraft>({ ...emptyDraft });
@@ -106,6 +107,7 @@ function MovementForm({ movement, new_product, setError, setMessage }: MovementF
       payload.iva = draft.iva;
       payload.descripcion_producto = draft.descripcion_producto.trim() || undefined;
       payload.cantidad_minima = Number(draft.cantidad_minima) || 0;
+      payload.imagen = image;
     }
 
     try {
@@ -150,7 +152,7 @@ function MovementForm({ movement, new_product, setError, setMessage }: MovementF
 
       <form onSubmit={handleSubmit} className="p-5 space-y-5">
         {isNewProduct ? (
-          <NewProductFields draft={draft} updateDraft={updateDraft} quantity={quantity} setQuantity={setQuantity} description={description} setDescription={setDescription} />
+          <NewProductFields draft={draft} updateDraft={updateDraft} quantity={quantity} setQuantity={setQuantity} description={description} setDescription={setDescription} image={image} setImagen={setImage} />
         ) : (
           <ExistingProductFields product={product} setProduct={setProduct} quantity={quantity} setQuantity={setQuantity} description={description} setDescription={setDescription} isSalida={isSalida} currentStock={currentStock} resultingStock={resultingStock} insufficient={insufficient} amount={amount} />
         )}

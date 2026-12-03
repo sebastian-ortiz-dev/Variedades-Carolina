@@ -6,7 +6,7 @@ import type { ListIva } from "../types/iva";
 import { GetCategories } from "../services/categories";
 import { GetMeasurements } from "../services/measurementUnits";
 import { GetIva } from "../services/iva";
-import { Info } from "lucide-react";
+import { Info, ImagePlus } from "lucide-react";
 
 interface NewProductFieldsProps {
   draft: NewProductDraft;
@@ -15,9 +15,11 @@ interface NewProductFieldsProps {
   setQuantity: (value: string) => void;
   description: string;
   setDescription: (value: string) => void;
+  setImagen: React.Dispatch<React.SetStateAction<string>>;
+  image: string;
 }
 
-function NewProductFields({draft, updateDraft, quantity, setQuantity, description, setDescription}: NewProductFieldsProps) {
+function NewProductFields({draft, updateDraft, quantity, setQuantity, description, setDescription, image, setImagen}: NewProductFieldsProps) {
   const listCategories = useQuery({queryKey: ['categories'], queryFn: () => GetCategories()});
   const categorie = listCategories.data ?? [];
   const listMeasurementUnits = useQuery({queryKey: ['measurement'], queryFn: () => GetMeasurements()});
@@ -38,6 +40,24 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
             placeholder="Ej: Harina Mary 1Kg"
             className= "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11"
           />
+        </div>
+
+        <div className="md:col-span-2">
+          <label className="block text-sm font-semibold text-gray-700 mb-2">
+            Imagen del producto
+          </label>
+          <label htmlFor="select-image" className="flex items-center gap-3 w-full h-11 px-3 bg-gray-50 border border-dashed border-gray-200 rounded-xl cursor-pointer hover:bg-gray-100 hover:border-emerald-300 transition-all">
+            <input id="select-image" type='file' accept="image/*" className="hidden" onChange={(event) => setImagen(event.target.value)} placeholder="Cambiar imagen"/>
+            <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-white border border-gray-200 text-gray-400 shrink-0">
+              <ImagePlus className="w-4 h-4" />
+            </span>
+            <span className="text-sm font-medium text-gray-600">
+              {image == '' ? 'Cambiar Imagen' : 'Imagen Cargada'}
+            </span>
+            <span className="ml-auto text-[10px] font-bold uppercase tracking-wide text-gray-400">
+              Opcional
+            </span>
+          </label>
         </div>
 
         <div>
