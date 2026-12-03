@@ -51,16 +51,16 @@ type ListParameters struct {
 }
 
 type UpdateProduct struct {
-	CodeBearer     *string               `json:"product_codigo_barra"`
-	Nombre         *string               `json:"nombre"`
-	Imagen         *multipart.FileHeader `json:"imagen"`
-	Precio_Com     *float64              `json:"precio_compra"`
-	Porcentaje_Gan *float64              `json:"porcentaje_ganancia"`
-	Descripcion    *string               `json:"descripcion"`
-	Categoria      *string               `json:"categoria"`
-	Medida         *string               `json:"medida"`
-	Iva            *string               `json:"iva"`
-	CantidadMinima *int                  `json:"cantidad_minima"`
+	CodeBearer     *string               `json:"product_codigo_barra" form:"product_codigo_barra"`
+	Nombre         *string               `json:"nombre" form:"nombre"`
+	Imagen         *multipart.FileHeader `form:"imagen"`
+	Precio_Com     *float64              `json:"precio_compra" form:"precio_compra"`
+	Porcentaje_Gan *float64              `json:"porcentaje_ganancia" form:"porcentaje_ganancia"`
+	Descripcion    *string               `json:"descripcion" form:"descripcion"`
+	Categoria      *string               `json:"categoria" form:"categoria"`
+	Medida         *string               `json:"medida" form:"medida"`
+	Iva            *string               `json:"iva" form:"iva"`
+	CantidadMinima *int                  `json:"cantidad_minima" form:"cantidad_minima"`
 }
 
 type AlertCount struct {

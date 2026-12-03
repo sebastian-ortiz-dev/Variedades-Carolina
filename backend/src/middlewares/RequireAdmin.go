@@ -13,6 +13,7 @@ func AdminRequire() gin.HandlerFunc{
 	
 		if !exists {
 			c.Error(&errorHttp.HttpError{Status: http.StatusUnauthorized, Detail: "No autenticado", Codigo: "UNAUTHORIZED",})
+			c.Abort()
 			return
 		}
 
@@ -20,11 +21,13 @@ func AdminRequire() gin.HandlerFunc{
 
 		if !err {
 			c.Error(&errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Los datos estan corrompidos", Codigo: "BAD_REQUEST"})
+			c.Abort()
 			return
 		}
 
 		if claim.Rol != "Administrador"{
 			c.Error(&errorHttp.HttpError{Status: http.StatusForbidden, Detail: "Acción no permitida No tienes autorización. Comunícate con tu supervisor si requieres este permiso.", Codigo: "FORBIDDEN"})
+			c.Abort()
 			return
 		}
 
