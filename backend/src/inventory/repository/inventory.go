@@ -221,7 +221,7 @@ func InsertProduct(ctx context.Context, data *DTOs.CreateMovementDTO, categoria 
 	var product models.Inventory
 
 	if imagen == ""{
-		imagen = "usuario_defecto.jpg"
+		imagen = "product_defecto.jpg"
 	}
 
 	err := pool.QueryRow(ctx, sql, uuid.New(), data.ProductCodigoBarra, data.Nombre, imagen, data.Quantity, data.PrecioCompra, data.PorcentajeGanancia, data.DescriptionPro, categoria, medida, data.CantidadMinima, iva, time.Now(), false).Scan(&product.Id)
