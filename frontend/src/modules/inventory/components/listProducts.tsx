@@ -50,8 +50,8 @@ function ListProducts({listProducts, setListProducts, payload, setPayload}: list
     }, 25000)
 
     useEffect(() => {
-        timeoutNotification
-        clearTimeout(timeoutNotification)
+        const id = timeoutNotification
+        clearTimeout(id)
     }, [mensaje])
 
     useEffect(() => {

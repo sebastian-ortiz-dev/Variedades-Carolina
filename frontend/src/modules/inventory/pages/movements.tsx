@@ -22,9 +22,9 @@ export default function MovementsPage() {
   }, 25000)
 
   useEffect(() => {
-    timeoutNotification
-    clearTimeout(timeoutNotification)
-  }, [error, message])
+    const id = timeoutNotification
+    clearTimeout(id)
+  }, [message])
 
   const handleSelect = (movement: ListMoviment) => {
     setSelected(movement);

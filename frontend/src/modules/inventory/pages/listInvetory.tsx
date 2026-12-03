@@ -8,7 +8,7 @@ import ListProducts from "../components/listProducts";
 
 function inventory(){
     const location = useLocation();
-    let { message } = location.state || {};
+    const [message, setMessage] = useState(location.state?.message ?? "");
     const [lowStock, setLowStock] = useState(false)
     const [listProducts, setListProducts] = useState<GetInventoryCatalog[]>([]);
     const [payload, setPayload] = useState<ListParameters>({q: "", cursor: "", limit: 16, categoria: "", lowStock: lowStock});
@@ -16,14 +16,14 @@ function inventory(){
     const categories = listCategories.data;
 
     const timeoutNotification = setTimeout(() => {
-        message = {};
+        setMessage("");
     }, 25000)
 
     useEffect(() => {
-        timeoutNotification;
-        clearTimeout(timeoutNotification);
+        const id = timeoutNotification
+        clearTimeout(id)
     }, [message])
-    
+
     return(
         <>
         <title>Inventario</title>

@@ -13,8 +13,8 @@ function categoriesAndMeasuresPage(){
     }, 25000)
 
     useEffect(() => {
-        timeoutNotification
-        clearTimeout(timeoutNotification)
+        const id = timeoutNotification
+        clearTimeout(id)
     }, [notification])
 
     return (
