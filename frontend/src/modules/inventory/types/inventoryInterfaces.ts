@@ -54,3 +54,17 @@ export interface ProductoForm{
 	cantidad_minima: string;
 	descripcion: string;
 }
+
+export interface UpdateProductI{
+	id: string;
+	nombre?: string;
+	product_codigo_barra?: string;
+	precio_compra?: string | number;
+	porcentaje_ganancia?: string | number;
+	descripcion?: string;
+	categoria?: string;
+	medida?: string;
+	iva?: string | number;
+	cantidad_minima?: string | number;
+	imagen?: File;
+}

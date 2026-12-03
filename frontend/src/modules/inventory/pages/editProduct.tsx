@@ -1,15 +1,20 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { Link, useLoaderData } from "react-router";
-import type { ProductoForm } from "../types/inventoryInterfaces";
+import type { AxiosError } from "axios";
+import type { ApiErrorBody } from "../../../types/errorBody";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { Link, useLoaderData, useNavigate } from "react-router";
+import type { ProductoForm, UpdateProductI } from "../types/inventoryInterfaces";
 import { ArrowLeft, Info } from "lucide-react";
 import { GetOneProduct } from "../services/inventory";
+import { PathcUpdateProduct } from "../services/inventory";
 import FormUpdate from "../components/formUpdateProduct";
 import AsideProduct from "../components/updateProductAside";
 
 export default function EditProductPage() {
+  const navigate = useNavigate()
   const { id } = useLoaderData();
+  const mutationUpdateProduct = useMutation({mutationFn: PathcUpdateProduct})
   const [image, setImage] = useState('');
   const productData = useQuery({ queryKey: ['product', id], queryFn: () => GetOneProduct(id) });
   const product = productData.data;
@@ -17,14 +22,15 @@ export default function EditProductPage() {
 
   const [form, setForm] = useState<ProductoForm>({ nombre: "", product_codigo_barra: "", id_categoria: "", id_medida: "", iva: "", precio_compra: "", porcentaje_ganancia: "", cantidad_minima: "", descripcion: "" });
   const [aviso, setAviso] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     setForm({
       nombre: product?.nombre ?? "",
       product_codigo_barra: product?.product_codigo_barra ?? "",
-      id_categoria: product?.categoria ?? "",
-      id_medida: product?.medida ?? "",
-      iva: product?.iva ?? "",
+      id_categoria: "",
+      id_medida: "",
+      iva: "",
       precio_compra: String(product?.precio_compra),
       porcentaje_ganancia: String(product?.porcentaje_ganancia),
       cantidad_minima: String(product?.cantidad_minima),
@@ -38,9 +44,24 @@ export default function EditProductPage() {
     setAviso(false);
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setAviso(true);
+
+    if(id == ""){
+      return
+    }
+
+    const payload: UpdateProductI = {id: id, nombre: form.nombre, product_codigo_barra: form.product_codigo_barra, precio_compra: form.precio_compra, porcentaje_ganancia: form.porcentaje_ganancia, descripcion: form.descripcion, categoria: form.id_categoria, medida: form.id_medida, iva: form.iva, cantidad_minima: form.cantidad_minima}
+
+    try{
+        await mutationUpdateProduct.mutateAsync(payload);
+        navigate("/inventory/list", { state: {message: `El producto ${product?.nombre} se actualizó correctamente.`}})
+      } catch(error: any){
+        const axiosError = error as AxiosError<ApiErrorBody>;
+        const message = axiosError.response?.data?.detail ?? axiosError.response?.data?.message ?? "No se pudo actualizar el producto.";
+        setError(message);
+      }
   };
 
   return (
@@ -61,6 +82,12 @@ export default function EditProductPage() {
             Datos del inventario
           </span>
         </div>
+
+        {error ? (
+          <div className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-sm">
+            <p className="text-sm text-red-700 font-semibold">Error: {error}</p>
+          </div>
+        ) : null}
 
         {aviso && (
           <div className="bg-amber-50 p-4 rounded-2xl border border-amber-200 shadow-sm">
