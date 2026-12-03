@@ -214,13 +214,17 @@ func GetProductByIdTx(ctx context.Context, id string, pool pgx.Tx) (*models.Inve
 	return &product, nil
 }
 
-func InsertProduct(ctx context.Context, data *DTOs.CreateMovementDTO, categoria int, medida int, iva int, pool pgx.Tx) (*models.Inventory, error) {
+func InsertProduct(ctx context.Context, data *DTOs.CreateMovementDTO, categoria int, medida int, iva int, imagen string, pool pgx.Tx) (*models.Inventory, error) {
 	sql := `INSERT INTO inventario.productos(id_product_visual, product_codigo_barra, nombre, imagen, cantidad, precio_compra, porcentaje_ganancia, descripcion, id_categoria, id_medida, cantidad_minima, iva, fecha_creacion, borrado)
 	VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) returning id_product`
 
 	var product models.Inventory
 
-	err := pool.QueryRow(ctx, sql, uuid.New(), data.ProductCodigoBarra, data.Nombre, data.Imagen, data.Quantity, data.PrecioCompra, data.PorcentajeGanancia, data.DescriptionPro, categoria, medida, data.CantidadMinima, iva, time.Now(), false).Scan(&product.Id)
+	if imagen == ""{
+		imagen = "usuario_defecto.jpg"
+	}
+
+	err := pool.QueryRow(ctx, sql, uuid.New(), data.ProductCodigoBarra, data.Nombre, imagen, data.Quantity, data.PrecioCompra, data.PorcentajeGanancia, data.DescriptionPro, categoria, medida, data.CantidadMinima, iva, time.Now(), false).Scan(&product.Id)
 
 	if err != nil {
 		return nil, err

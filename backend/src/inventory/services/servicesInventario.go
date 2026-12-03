@@ -158,7 +158,14 @@ func CreateProdcut(ctx context.Context, data *DTOs.CreateMovementDTO) error {
 		return error_http
 	}
 
-	imagenAux := "product_defecto.jpg"
+	if data.Imagen != nil{
+		err, message := helpers.ProcessImage(data.Imagen)
+
+		if !err{
+			return &errorHttp.HttpError{Status: http.StatusUnprocessableEntity, Detail: message, Codigo: "UNPROCESSABLE_ENTITY"}
+		}
+	}
+
 	db := config.Poolglobal
 	pool := db.Getpool()
 	tx, err := pool.Begin(ctx)
@@ -197,9 +204,13 @@ func CreateProdcut(ctx context.Context, data *DTOs.CreateMovementDTO) error {
 		return error_http
 	}
 
-	data.Imagen.Filename = imagenAux
+	process, imagen, message := helpers.UploadImage(data.Imagen, "../../../uploads/products")
 
-	product, err := repository.InsertProduct(ctx, data, categorie.ID, unidad.ID, iva.ID, tx)
+	if !process{
+		return &errorHttp.HttpError{Status: http.StatusUnprocessableEntity, Detail: message, Codigo: "UNPROCESSABLE_ENTITY"}
+	}
+
+	product, err := repository.InsertProduct(ctx, data, categorie.ID, unidad.ID, iva.ID, imagen, tx)
 
 	if err != nil {
 		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "Fallo al crear el producto.", Codigo: "INTERNAL_SERVER_ERROR"}
