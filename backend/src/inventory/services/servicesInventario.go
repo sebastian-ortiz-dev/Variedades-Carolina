@@ -111,7 +111,7 @@ func UpdateProductById(ctx context.Context, id string, data *DTOs.UpdateProduct)
 
 	id_iva = iva.ID
 
-	process, imagen, message := helpers.UploadImage(data.Imagen, "../../../uploads/products")
+	process, imagen, message := helpers.UploadImage(data.Imagen, "backend/uploads/products")
 
 	if !process{
 		return &errorHttp.HttpError{Status: http.StatusUnprocessableEntity, Detail: message, Codigo: "UNPROCESSABLE_ENTITY"}
@@ -204,7 +204,7 @@ func CreateProdcut(ctx context.Context, data *DTOs.CreateMovementDTO) error {
 		return error_http
 	}
 
-	process, imagen, message := helpers.UploadImage(data.Imagen, "../../../uploads/products")
+	process, imagen, message := helpers.UploadImage(data.Imagen, "backend/uploads/products")
 
 	if !process{
 		return &errorHttp.HttpError{Status: http.StatusUnprocessableEntity, Detail: message, Codigo: "UNPROCESSABLE_ENTITY"}

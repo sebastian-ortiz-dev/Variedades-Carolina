@@ -47,7 +47,7 @@ func MovimentExec(c *gin.Context){
 	var data *DTOs.CreateMovementDTO
 	const MovementTypeNewProductUUID = "57a0aa74-c5d1-4039-9dcf-ed745c8b975a"
 
-	if err := c.ShouldBindJSON(&data); err != nil{
+	if err := c.ShouldBind(&data); err != nil{
 		c.Error(&errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Los datos enviados son invalidos", Codigo: "BAD_REQUEST"})
 		return
 	}

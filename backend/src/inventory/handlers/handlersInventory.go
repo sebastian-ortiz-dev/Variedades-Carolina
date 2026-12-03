@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"fmt"
 	"net/http"
 	"variedades_carolina/src/errors"
 	"variedades_carolina/src/inventory/DTOs"
@@ -25,7 +24,6 @@ func ListInventory(c * gin.Context){
 	ctx := c.Request.Context()
 	var dataCatalog DTOs.ListParameters
 	if err := c.ShouldBindQuery(&dataCatalog); err != nil{
-		fmt.Println(err)
 		c.Error(&errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Los datos enviados son invalidos", Codigo: "BAD_REQUEST"})
 		return
 	}
@@ -120,7 +118,7 @@ func UpdateProduct(c *gin.Context){
 
 	var productData *DTOs.UpdateProduct
 
-	if err := c.ShouldBindJSON(&productData); err != nil{
+	if err := c.ShouldBind(&productData); err != nil{
 		c.Error(&errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Los datos enviados son invalidos", Codigo: "BAD_REQUEST"})
 		return
 	}
