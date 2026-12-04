@@ -8,6 +8,7 @@ import type { ProductoForm, UpdateProductI } from "../types/inventoryInterfaces"
 import { ArrowLeft, Info } from "lucide-react";
 import { GetOneProduct } from "../services/inventory";
 import { PathcUpdateProduct } from "../services/inventory";
+import { GetIva } from "../services/iva";
 import FormUpdate from "../components/formUpdateProduct";
 import AsideProduct from "../components/updateProductAside";
 
@@ -17,10 +18,11 @@ export default function EditProductPage() {
   const mutationUpdateProduct = useMutation({mutationFn: PathcUpdateProduct})
   const [image, setImage] = useState('');
   const productData = useQuery({ queryKey: ['product', id], queryFn: () => GetOneProduct(id) });
+  const ivaData = useQuery({ queryKey: ['iva'], queryFn: () => GetIva() });
   const product = productData.data;
+  const ivaOptions = ivaData.data ?? [];
 
-
-  const [form, setForm] = useState<ProductoForm>({ nombre: "", product_codigo_barra: "", id_categoria: "", id_medida: "", iva: "", precio_compra: "", porcentaje_ganancia: "", cantidad_minima: "", descripcion: "" });
+  const [form, setForm] = useState<ProductoForm>({ nombre: "", product_codigo_barra: "", id_categoria: "", id_medida: "", iva: "", precio_compra: 0, porcentaje_ganancia: 0, cantidad_minima: 0, descripcion: "" });
   const [aviso, setAviso] = useState(false);
   const [error, setError] = useState("");
 
@@ -31,12 +33,12 @@ export default function EditProductPage() {
       id_categoria: "",
       id_medida: "",
       iva: "",
-      precio_compra: String(product?.precio_compra),
-      porcentaje_ganancia: String(product?.porcentaje_ganancia),
-      cantidad_minima: String(product?.cantidad_minima),
+      precio_compra: product?.precio_compra ?? 0.0,
+      porcentaje_ganancia: product?.porcentaje_ganancia ?? 0.0,
+      cantidad_minima: product?.cantidad_minima ?? 0,
       descripcion: product?.descripcion ?? "",
     });
-  }, [product]);
+  }, [product, ivaOptions]);
 
 
   const update = (field: keyof ProductoForm, value: string) => {
@@ -107,9 +109,9 @@ export default function EditProductPage() {
           </div>
          : 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <FormUpdate handleSubmit={handleSubmit} product={product} update={update} />
+            <FormUpdate handleSubmit={handleSubmit} product={form} cantidad={product.cantidad} ivaData={ivaData} ivaOptions={ivaOptions} update={update} />
 
-            <AsideProduct product={product} image={image} setImagen={setImage} />
+            <AsideProduct product={product} image={image} formData={form} ivaOptions={ivaOptions} setImagen={setImage} />
           </div>
         }        
       </div>

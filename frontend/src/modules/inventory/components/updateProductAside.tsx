@@ -1,18 +1,22 @@
 import { ImagePlus } from "lucide-react";
-import type { OneProduct } from "../types/inventoryInterfaces";
+import type { ListIva } from "../types/iva";
+import type { OneProduct, ProductoForm } from "../types/inventoryInterfaces";
 
 const TASA_BCV = 744.6;
 
 interface propsAside{
     product: OneProduct;
+    formData: ProductoForm;
     image: string;
+    ivaOptions:  ListIva[];
     setImagen: React.Dispatch<React.SetStateAction<string>>;
 }
 
-function AsideProduct({product, image, setImagen}: propsAside){
-    const precioUSD = product?.precio_compra ?? 0 * (1 + (product?.porcentaje_ganancia ?? 0.0 / 100));
+function AsideProduct({product, image, formData, ivaOptions, setImagen}: propsAside){
+    const iva = ivaOptions.find(iv => iv.id == formData.iva)?.iva ?? product.iva
+    const precioUSD = formData.precio_compra ?? 0 * (1 + (formData.porcentaje_ganancia ?? 0.0 / 100));
     const precioVes = precioUSD * TASA_BCV;
-    const ivaMonto = (precioVes * product?.iva) / 100;
+    const ivaMonto = (precioVes * iva) / 100;
 
     function truncarTwoDecimals(numberChose: number){
         return Math.trunc(numberChose * 100) / 100;
@@ -66,8 +70,8 @@ function AsideProduct({product, image, setImagen}: propsAside){
                     </div>
 
                     <div>
-                    <span className="text-[10px] font-bold text-gray-400 uppercase">ID visual</span>
-                    <p className="font-mono text-[11px] text-gray-500 truncate">{product?.id_product_visual}</p>
+                        <span className="text-[10px] font-bold text-gray-400 uppercase">ID visual</span>
+                        <p className="font-mono text-[11px] text-gray-500 truncate">{product?.id_product_visual}</p>
                     </div>
                 </div>
                 </section>
@@ -86,11 +90,11 @@ function AsideProduct({product, image, setImagen}: propsAside){
                 <div className="mt-3 space-y-2 text-sm">
                     <div className="flex justify-between">
                     <span className="text-gray-500">Costo</span>
-                    <span className="font-mono font-semibold text-gray-800">${product?.precio_compra}</span>
+                    <span className="font-mono font-semibold text-gray-800">${formData.precio_compra}</span>
                     </div>
                     <div className="flex justify-between">
                     <span className="text-gray-500">Ganancia</span>
-                    <span className="font-semibold text-emerald-600">{product?.porcentaje_ganancia}%</span>
+                    <span className="font-semibold text-emerald-600">{formData.porcentaje_ganancia}%</span>
                     </div>
                     <div className="flex justify-between">
                     <span className="text-gray-500">Precio en USD</span>
@@ -101,7 +105,7 @@ function AsideProduct({product, image, setImagen}: propsAside){
                     <span className="font-mono font-semibold text-gray-800">{truncarTwoDecimals(precioVes)}</span>
                     </div>
                     <div className="flex justify-between">
-                    <span className="text-gray-500">IVA ({product?.iva}%)</span>
+                    <span className="text-gray-500">IVA ({iva}%)</span>
                     <span className="font-mono font-semibold text-gray-800">{truncarTwoDecimals(ivaMonto)}</span>
                     </div>
                     <div className="flex justify-between border-t border-gray-100 pt-2">

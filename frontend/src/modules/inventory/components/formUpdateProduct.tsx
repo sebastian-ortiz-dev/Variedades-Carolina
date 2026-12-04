@@ -1,30 +1,31 @@
 import { Package, Save, Info, Lock, X } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
-import type { OneProduct } from "../types/inventoryInterfaces";
+import type { UseQueryResult } from "@tanstack/react-query";
+import type { ListIva } from "../types/iva";
 import type { FormEvent } from "react";
 import type { ProductoForm } from "../types/inventoryInterfaces";
 import { GetCategories } from "../services/categories";
 import { GetMeasurements } from "../services/measurementUnits";
-import { GetIva } from "../services/iva";
 
 interface propsFormUpdate{
     handleSubmit: (event: FormEvent<HTMLFormElement>) => void;
-    product: OneProduct | undefined;
+    product: ProductoForm;
+    cantidad: number;
+    ivaData: UseQueryResult<ListIva[], Error>;
+    ivaOptions:  ListIva[];
     update: (field: keyof ProductoForm, value: string) => void;
 }
 
 const inputClass = "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11";
 const monoClass = `${inputClass} font-mono`;
 
-function FormUpdate({handleSubmit, product, update}: propsFormUpdate){
+function FormUpdate({handleSubmit, product, cantidad, ivaData, ivaOptions, update}: propsFormUpdate){
     const categorieData = useQuery({ queryKey: ['categories'], queryFn: () => GetCategories() });
     const measurementData = useQuery({ queryKey: ['measurement'], queryFn: () => GetMeasurements() });
-    const ivaData = useQuery({ queryKey: ['iva'], queryFn: () => GetIva() });
 
     const categories = categorieData.data ?? [];
     const measurement = measurementData.data ?? [];
-    const ivaOptions = ivaData.data ?? [];
 
     return(
         <>
@@ -43,7 +44,7 @@ function FormUpdate({handleSubmit, product, update}: propsFormUpdate){
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="md:col-span-2">
                             <label className="block text-sm font-semibold text-gray-700 mb-2">Nombre del producto</label>
-                            <input value={product?.nombre} onChange={(event) => update("nombre", event.target.value)} placeholder="Ej: Harina Mary 1Kg" className={inputClass} />
+                            <input name="nombre" value={product?.nombre} onChange={(event) => update("nombre", event.target.value)} placeholder="Ej: Harina Mary 1Kg" className={inputClass} />
                         </div>
 
                         <div>
@@ -83,12 +84,12 @@ function FormUpdate({handleSubmit, product, update}: propsFormUpdate){
 
                         <div>
                             <label className="block text-sm font-semibold text-gray-700 mb-2">Precio de compra (USD)</label>
-                            <input type="number" min={0} step="0.01" value={product?.precio_compra} onChange={(event) => update("precio_compra", event.target.value)} placeholder="0.00" className={monoClass} />
+                            <input type="number" min={0} step="1" value={product?.precio_compra} onChange={(event) => update("precio_compra", event.target.value)} placeholder="0.00" className={monoClass} />
                         </div>
 
                         <div>
                             <label className="block text-sm font-semibold text-gray-700 mb-2">Ganancia (%)</label>
-                            <input type="number" min={0} step="0.01" value={product?.porcentaje_ganancia} onChange={(event) => update("porcentaje_ganancia", event.target.value)} placeholder="Ej: 30" className={monoClass} />
+                            <input type="number" min={0} step="0.1" value={product?.porcentaje_ganancia} onChange={(event) => update("porcentaje_ganancia", event.target.value)} placeholder="Ej: 30" className={monoClass} />
                         </div>
 
                         <div>
@@ -100,7 +101,7 @@ function FormUpdate({handleSubmit, product, update}: propsFormUpdate){
                             <label className="block text-sm font-semibold text-gray-700 mb-2">Stock actual</label>
                             <div className="flex items-center gap-2 h-11 px-3 rounded-xl border border-gray-200 bg-gray-100 text-sm text-gray-500">
                                 <Lock className="w-4 h-4" />
-                                <span className="font-mono font-semibold">{product?.cantidad ?? 0}</span>
+                                <span className="font-mono font-semibold">{cantidad}</span>
                                 <span className="ml-auto text-[10px] font-bold uppercase text-gray-400">Solo movimientos</span>
                             </div>
                         </div>
