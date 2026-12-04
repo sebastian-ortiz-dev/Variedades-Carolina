@@ -42,7 +42,7 @@ func ProductCatalog(ctx context.Context, categoria string, cursorQ string, lowSt
 
 func GetOneProduct(ctx context.Context, id string) (*DTOs.ListInventory, error) {
 	product, err := repository.GetProductById(ctx, id)
-	
+
 	if err != nil {
 		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No existe el producto.", Codigo: "INTERNAL_SERVER_ERROR"}
 		return nil, error_http
@@ -71,10 +71,10 @@ func SearchProducts(ctx context.Context, q string) (*[]DTOs.ListInventory, error
 }
 
 func UpdateProductById(ctx context.Context, id string, data *DTOs.UpdateProduct) error {
-	if data.Imagen != nil{
+	if data.Imagen != nil {
 		err, message := helpers.ProcessImage(data.Imagen)
 
-		if !err{
+		if !err {
 			return &errorHttp.HttpError{Status: http.StatusUnprocessableEntity, Detail: message, Codigo: "UNPROCESSABLE_ENTITY"}
 		}
 	}
@@ -91,7 +91,7 @@ func UpdateProductById(ctx context.Context, id string, data *DTOs.UpdateProduct)
 	}
 
 	id_categoria = categorie.ID
-	
+
 	unidad, err := repository.GetUniqueMeasurentUnit(ctx, *data.Medida)
 
 	if err != nil {
@@ -100,7 +100,6 @@ func UpdateProductById(ctx context.Context, id string, data *DTOs.UpdateProduct)
 	}
 
 	id_medida = unidad.ID
-	
 
 	iva, err := repository.GetOneIva(ctx, *data.Iva)
 
@@ -111,9 +110,9 @@ func UpdateProductById(ctx context.Context, id string, data *DTOs.UpdateProduct)
 
 	id_iva = iva.ID
 
-	process, imagen, message := helpers.UploadImage(data.Imagen, "backend/uploads/products")
+	process, imagen, message := helpers.UploadImage(data.Imagen, "uploads/products")
 
-	if !process{
+	if !process {
 		return &errorHttp.HttpError{Status: http.StatusUnprocessableEntity, Detail: message, Codigo: "UNPROCESSABLE_ENTITY"}
 	}
 
@@ -158,10 +157,10 @@ func CreateProdcut(ctx context.Context, data *DTOs.CreateMovementDTO) error {
 		return error_http
 	}
 
-	if data.Imagen != nil{
+	if data.Imagen != nil {
 		err, message := helpers.ProcessImage(data.Imagen)
 
-		if !err{
+		if !err {
 			return &errorHttp.HttpError{Status: http.StatusUnprocessableEntity, Detail: message, Codigo: "UNPROCESSABLE_ENTITY"}
 		}
 	}
@@ -204,9 +203,9 @@ func CreateProdcut(ctx context.Context, data *DTOs.CreateMovementDTO) error {
 		return error_http
 	}
 
-	process, imagen, message := helpers.UploadImage(data.Imagen, "backend/uploads/products")
+	process, imagen, message := helpers.UploadImage(data.Imagen, "uploads/products")
 
-	if !process{
+	if !process {
 		return &errorHttp.HttpError{Status: http.StatusUnprocessableEntity, Detail: message, Codigo: "UNPROCESSABLE_ENTITY"}
 	}
 

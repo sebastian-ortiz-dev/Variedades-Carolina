@@ -1,11 +1,14 @@
 package main
 
 import (
+	"os"
+	"path/filepath"
+
+	"github.com/joho/godotenv"
 	"variedades_carolina/src/auth/routes"
 	"variedades_carolina/src/config"
 	"variedades_carolina/src/inventory/routes"
 	"variedades_carolina/src/middlewares"
-	"github.com/joho/godotenv"
 )
 
 // @title           API de Variedades Carolina
@@ -27,11 +30,26 @@ import (
 // @name Authorization
 // @description Escribe 'Bearer ' seguido de tu token JWT Ejemplo: "Bearer tokenJWT"
 
-func main(){
+func backendRoot() string {
+	for _, dir := range []string{".", ".."} {
+		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
+			return dir
+		}
+	}
+	return "."
+}
+
+func main() {
+	// Run from the backend root so .env and uploads resolve the same way
+	// whether the binary is started from backend/ or backend/src/.
+	if err := os.Chdir(backendRoot()); err != nil {
+		panic("Error al ubicar el directorio del backend")
+	}
+
 	// bring the gin engine and configuration
 	r := config.Config_gin()
 
-	if err := godotenv.Load("../.env"); err != nil{
+	if err := godotenv.Load(".env"); err != nil {
 		panic("Error al cargar los archivos")
 	}
 
@@ -40,7 +58,7 @@ func main(){
 
 	VL := r.Group("/api/v1")
 	routesLogin.RegisterLogin(VL)
-	
+
 	// routes group
 	v1 := r.Group("/api/v1")
 	v1.Use(middlewares.Validatejwt())
@@ -53,7 +71,7 @@ func main(){
 	}
 
 	// expose static files
-	r.Static("/uploads", "../uploads")
+	r.Static("/uploads", "./uploads")
 
 	// run application
 	r.Run(":8082")

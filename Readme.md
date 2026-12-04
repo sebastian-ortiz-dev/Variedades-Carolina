@@ -38,7 +38,7 @@ Operating a retail business in an unstable currency market introduces significan
 
 - **Backend:** **Go** utilizing the **Gin** framework. Implements raw SQL execution and explicit connection pooling via `pgxpool` on **PostgreSQL** for maximum query control, transaction safety, and execution performance. Includes native Swagger/OpenAPI specifications.
 - **Frontend:** **React** with **TypeScript**, **Vite**, **React Router**, **TanStack Query**, and **Tailwind CSS**.
-- **Development Tooling:** Clean monorepo structure managed via `pnpm`.
+- **Development Tooling:** `pnpm` for frontend dependencies. The repository is split into `backend/` and `frontend/`.
 
 ---
 
@@ -46,30 +46,35 @@ Operating a retail business in an unstable currency market introduces significan
 
 ### Prerequisites
 - Node.js & `pnpm`
-- Go (1.21+)
+- Go 1.26+ (the module targets 1.26.3)
 - PostgreSQL instance running locally or via Docker
 
 ### Running the Backend (Go)
 ```bash
-# 1. Navigate to backend directory
+# 1. From the repository root, create the database and load the schema
+createdb variedades_carolina
+psql variedades_carolina < variedades_carolina_db.sql
+
+# 2. Move into the backend and create your environment file
 cd backend
+cp .env.example .env
 
-# 2. Set environment variables in .env
-# DB_URL=postgres://user:password@localhost:5432/variedades_carolina
+# 3. Fill in the values in .env (database, JWT and allowed image types)
 
-# 3. Run application
-go run main.go
+# 4. Run the API
+go run ./src
 ```
 
----
-
-## Running the Frontend (React)
+### Running the Frontend (React)
 
 ```Bash
-# 1. Install dependencies
+# 1. Navigate to the frontend directory
+cd frontend
+
+# 2. Install dependencies
 pnpm install
 
-# 2. Start Vite development server
+# 3. Start Vite development server
 pnpm run dev
 ```
 
@@ -78,3 +83,5 @@ pnpm run dev
 * Backend API: http://localhost:8082/api/v1
 
 * Swagger Docs: http://localhost:8082/swagger/index.html
+
+Uploaded product images are stored in `backend/uploads/products` and served from `http://localhost:8082/uploads/...`.
