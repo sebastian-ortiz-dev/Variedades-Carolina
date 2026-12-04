@@ -4,7 +4,7 @@ import type { AxiosError } from "axios";
 import type { ApiErrorBody } from "../../../types/errorBody";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Link, useLoaderData, useNavigate } from "react-router";
-import type { ProductoForm, UpdateProductI } from "../types/inventoryInterfaces";
+import type { ProductoForm } from "../types/inventoryInterfaces";
 import { ArrowLeft, Info } from "lucide-react";
 import { GetOneProduct } from "../services/inventory";
 import { PathcUpdateProduct } from "../services/inventory";
@@ -16,14 +16,13 @@ export default function EditProductPage() {
   const navigate = useNavigate()
   const { id } = useLoaderData();
   const mutationUpdateProduct = useMutation({mutationFn: PathcUpdateProduct})
-  const [image, setImage] = useState('');
+  const [image, setImage] = useState<File | null>(null);
   const productData = useQuery({ queryKey: ['product', id], queryFn: () => GetOneProduct(id) });
   const ivaData = useQuery({ queryKey: ['iva'], queryFn: () => GetIva() });
   const product = productData.data;
   const ivaOptions = ivaData.data ?? [];
 
   const [form, setForm] = useState<ProductoForm>({ nombre: "", product_codigo_barra: "", id_categoria: "", id_medida: "", iva: "", precio_compra: 0, porcentaje_ganancia: 0, cantidad_minima: 0, descripcion: "" });
-  const [aviso, setAviso] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -43,21 +42,29 @@ export default function EditProductPage() {
 
   const update = (field: keyof ProductoForm, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
-    setAviso(false);
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setAviso(true);
 
     if(id == ""){
       return
     }
 
-    const payload: UpdateProductI = {id: id, nombre: form.nombre, product_codigo_barra: form.product_codigo_barra, precio_compra: form.precio_compra, porcentaje_ganancia: form.porcentaje_ganancia, descripcion: form.descripcion, categoria: form.id_categoria, medida: form.id_medida, iva: form.iva, cantidad_minima: form.cantidad_minima}
+    const formData = new FormData();
+    formData.append("nombre", form.nombre);
+    formData.append("product_codigo_barra", form.product_codigo_barra);
+    formData.append("precio_compra", String(form.precio_compra));
+    formData.append("porcentaje_ganancia", String(form.porcentaje_ganancia));
+    formData.append("descripcion", form.descripcion);
+    formData.append("categoria", form.id_categoria);
+    formData.append("medida", form.id_medida);
+    formData.append("iva", String(form.iva));
+    formData.append("cantidad_minima", String(form.cantidad_minima));
+    if (image) formData.append("imagen", image);
 
     try{
-        await mutationUpdateProduct.mutateAsync(payload);
+        await mutationUpdateProduct.mutateAsync({ id, formData });
         navigate("/inventory/list", { state: {message: `El producto ${product?.nombre} se actualizó correctamente.`}})
       } catch(error: any){
         const axiosError = error as AxiosError<ApiErrorBody>;
@@ -87,15 +94,9 @@ export default function EditProductPage() {
 
         {error ? (
           <div className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-sm">
-            <p className="text-sm text-red-700 font-semibold">Error: {error}</p>
+            <p className="text-sm text-red-700 font-semibold">Error: <span className="ml-0.5">{error}</span></p>
           </div>
         ) : null}
-
-        {aviso && (
-          <div className="bg-amber-50 p-4 rounded-2xl border border-amber-200 shadow-sm">
-            <p className="text-sm text-amber-800 font-semibold">El guardado todavía no está conectado al backend.</p>
-          </div>
-        )}
 
         {productData.isLoading ? 
           <div className="p-6 bg-[#F7F6F3] min-h-screen">

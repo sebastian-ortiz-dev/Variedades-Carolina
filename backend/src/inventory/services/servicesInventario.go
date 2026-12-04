@@ -79,36 +79,42 @@ func UpdateProductById(ctx context.Context, id string, data *DTOs.UpdateProduct)
 		}
 	}
 
-	var id_categoria int
-	var id_medida int
-	var id_iva int
+	id_categoria := 0
+	id_medida := 0
+	id_iva := 0
 
-	categorie, err := repository.GetUniqueCategorie(ctx, *data.Categoria)
+	if *data.Categoria != ""{
+		categorie, err := repository.GetUniqueCategorie(ctx, *data.Categoria)
 
-	if err != nil {
-		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No existe la categoria.", Codigo: "INTERNAL_SERVER_ERROR"}
-		return error_http
+		if err != nil {
+			error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No existe la categoria.", Codigo: "INTERNAL_SERVER_ERROR"}
+			return error_http
+		}
+
+		id_categoria = categorie.ID
 	}
 
-	id_categoria = categorie.ID
+	if *data.Medida != ""{
+		unidad, err := repository.GetUniqueMeasurentUnit(ctx, *data.Medida)
 
-	unidad, err := repository.GetUniqueMeasurentUnit(ctx, *data.Medida)
+		if err != nil {
+			error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No existe la medida.", Codigo: "INTERNAL_SERVER_ERROR"}
+			return error_http
+		}
 
-	if err != nil {
-		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No existe la medida.", Codigo: "INTERNAL_SERVER_ERROR"}
-		return error_http
+		id_medida = unidad.ID	
 	}
 
-	id_medida = unidad.ID
+	if *data.Iva != ""{
+		iva, err := repository.GetOneIva(ctx, *data.Iva)
 
-	iva, err := repository.GetOneIva(ctx, *data.Iva)
+		if err != nil {
+			error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No existe la alicuota.", Codigo: "INTERNAL_SERVER_ERROR"}
+			return error_http
+		}
 
-	if err != nil {
-		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No existe la alicuota.", Codigo: "INTERNAL_SERVER_ERROR"}
-		return error_http
+		id_iva = iva.ID
 	}
-
-	id_iva = iva.ID
 
 	process, imagen, message := helpers.UploadImage(data.Imagen, "uploads/products")
 

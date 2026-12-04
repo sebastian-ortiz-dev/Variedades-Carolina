@@ -125,8 +125,11 @@ func BuildUpdate(sql string, id string, data *DTOs.UpdateProduct, id_categoria i
 		amount += 1
 	}
 
+	if len(values) == 0{
+		return "", nil
+	}
 	cadena := fmt.Sprintf(" WHERE id_product_visual=$%d", amount)
-
+	dataDb = append(dataDb, id)
 	build := strings.Join(values, ", ")
 	queryNew := sql + build + cadena
 

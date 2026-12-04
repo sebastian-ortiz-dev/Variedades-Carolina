@@ -111,6 +111,9 @@ func UpdateProduct(ctx context.Context, id string, data *DTOs.UpdateProduct, id_
 	}
 
 	query, dataDb := BuildUpdate(sql, id, data, id_categoria, id_medida, id_iva, imagen, &product)
+	if dataDb == nil{
+		return fmt.Errorf("Error no se actualizo ningun campo");
+	}
 
 	update, err := pool.Exec(ctx, query, dataDb...)
 
