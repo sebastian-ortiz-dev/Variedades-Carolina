@@ -64,6 +64,10 @@ func BuildUpdate(sql string, id string, data *DTOs.UpdateProduct, id_categoria i
 	var values []string
 	var dataDb []any
 
+	if dataModel.Descripcion == nil{
+		dataModel.Descripcion = new(string)
+	}
+
 	if data.CodeBearer != nil && *data.CodeBearer != dataModel.CodeBearer {
 		cadena := fmt.Sprintf("product_codigo_barra = $%d", amount)
 		values = append(values, cadena)
@@ -94,7 +98,7 @@ func BuildUpdate(sql string, id string, data *DTOs.UpdateProduct, id_categoria i
 		dataDb = append(dataDb, *data.Porcentaje_Gan)
 		amount += 1
 	}
-	if data.Descripcion != nil && *data.Descripcion != dataModel.Descripcion {
+	if data.Descripcion != nil && *data.Descripcion != *dataModel.Descripcion {
 		cadena := fmt.Sprintf("descripcion = $%d", amount)
 		values = append(values, cadena)
 		dataDb = append(dataDb, *data.Descripcion)

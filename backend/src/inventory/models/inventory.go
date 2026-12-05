@@ -12,7 +12,7 @@ type Inventory struct {
 	Precio_Com     float64   `db:"precio_compra" json:"precio_compra"`
 	Porcentaje_Gan float64   `db:"porcentaje_ganancia" json:"porcentaje_ganancia"`
 	Iva            int       `db:"iva" json:"iva"`
-	Descripcion    string    `db:"descripcion" json:"descripcion"`
+	Descripcion    *string    `db:"descripcion" json:"descripcion"`
 	Categoria      string    `db:"id_categoria" json:"categoria"`
 	Medida         string    `db:"id_medida" json:"medida"`
 	UltimoMovi     bool      `db:"ultimo_movimiento" json:"ultimo_movimiento"`
@@ -28,7 +28,7 @@ type InventoryUpdate struct {
 	Cantidad       int       `db:"cantidad" json:"cantidad"`
 	Precio_Com     float64   `db:"precio_compra" json:"precio_compra"`
 	Porcentaje_Gan float64   `db:"porcentaje_ganancia" json:"porcentaje_ganancia"`
-	Descripcion    string    `db:"descripcion" json:"descripcion"`
+	Descripcion    *string    `db:"descripcion" json:"descripcion"`
 	CategoriaID    int       `db:"id_categoria" json:"-"`
 	MedidaID       int       `db:"id_medida" json:"-"`
 	IvaID          int       `db:"iva" json:"-"`

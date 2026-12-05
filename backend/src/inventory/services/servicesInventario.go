@@ -48,7 +48,13 @@ func GetOneProduct(ctx context.Context, id string) (*DTOs.ListInventory, error) 
 		return nil, error_http
 	}
 
-	productDto := &DTOs.ListInventory{IdVisual: product.IdVisual, CodeBearer: product.CodeBearer, Nombre: product.Nombre, Imagen: product.Imagen, Cantidad: product.Cantidad, Precio_Com: product.Precio_Com, Porcentaje_Gan: product.Porcentaje_Gan, Descripcion: product.Descripcion, Categoria: product.Categoria, Medida: product.Medida, Iva: product.Iva, UltimoMovi: product.UltimoMovi, CantidadMinima: product.CantidadMinima, FechaCreacion: product.FechaCreacion, Borrado: product.Borrado}
+	description := ""
+
+	if product.Descripcion != nil{
+		description = *product.Descripcion
+	}
+
+	productDto := &DTOs.ListInventory{IdVisual: product.IdVisual, CodeBearer: product.CodeBearer, Nombre: product.Nombre, Imagen: product.Imagen, Cantidad: product.Cantidad, Precio_Com: product.Precio_Com, Porcentaje_Gan: product.Porcentaje_Gan, Descripcion: description, Categoria: product.Categoria, Medida: product.Medida, Iva: product.Iva, UltimoMovi: product.UltimoMovi, CantidadMinima: product.CantidadMinima, FechaCreacion: product.FechaCreacion, Borrado: product.Borrado}
 
 	return productDto, nil
 }
