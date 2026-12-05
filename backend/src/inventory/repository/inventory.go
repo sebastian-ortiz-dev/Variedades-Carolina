@@ -100,7 +100,7 @@ func UpdateProduct(ctx context.Context, id string, data *DTOs.UpdateProduct, id_
 	pool := db.Getpool()
 	sqlGet := `SELECT p.id_product_visual, p.product_codigo_barra, p.nombre, p.cantidad, p.precio_compra, p.porcentaje_ganancia, p.descripcion, p.id_categoria, p.id_medida, p.iva,
 	p.ultimo_movimiento, p.cantidad_minima, p.fecha_creacion, p.borrado
-	FROM inventario.productos p WHERE p.id_product_visual = $1`
+	FROM inventario.productos p WHERE p.id_product_visual = $1 FOR UPDATE`
 	sql := "UPDATE inventario.productos SET "
 
 	var product models.InventoryUpdate
@@ -220,7 +220,7 @@ func GetProductByIdTx(ctx context.Context, id string, pool pgx.Tx) (*models.Inve
 func InsertProduct(ctx context.Context, data *DTOs.CreateMovementDTO, categoria int, medida int, iva int, imagen string, pool pgx.Tx) (*models.Inventory, error) {
 	sql := `INSERT INTO inventario.productos(id_product_visual, product_codigo_barra, nombre, imagen, cantidad, precio_compra, porcentaje_ganancia, descripcion, id_categoria, id_medida, cantidad_minima, iva, fecha_creacion, borrado)
 	VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) returning id_product`
-
+	
 	var product models.Inventory
 
 	if imagen == ""{
