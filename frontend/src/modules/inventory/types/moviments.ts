@@ -20,7 +20,7 @@ export interface MovementPayload {
   id_producto: string;
   id_usuario: string;
   cantidad: number;
-  descripcion?: string;
+  descripcion: string;
   product_codigo_barra?: string;
   nombre?: string;
   precio_compra?: number;

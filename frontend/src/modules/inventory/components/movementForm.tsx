@@ -74,6 +74,11 @@ function MovementForm({ movement, new_product, setError, setMessage }: MovementF
       return;
     }
 
+    if(description == "" || description.length == 0){
+      setError("El movimiento tiene que tener una descripcion");
+      return;
+    }
+
     if (amount <= 0) {
       setError("La cantidad debe ser mayor que cero.");
       return;
@@ -94,7 +99,7 @@ function MovementForm({ movement, new_product, setError, setMessage }: MovementF
       id_producto: isNewProduct ? "" : product?.id_product_visual ?? "",
       id_usuario: idUsuario,
       cantidad: amount,
-      descripcion: description.trim() || undefined,
+      descripcion: description.trim(),
     };
 
     if (isNewProduct) {

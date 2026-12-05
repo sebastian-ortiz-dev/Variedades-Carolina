@@ -41,8 +41,7 @@ export default function EditProductPage() {
   }, [product, ivaOptions]);
 
   useEffect(() => {
-    if (image) return;
-    setSame(false);
+    if (image) setSame(false);
   }, [image])
 
   const update = (field: keyof ProductoForm, value: string) => {
