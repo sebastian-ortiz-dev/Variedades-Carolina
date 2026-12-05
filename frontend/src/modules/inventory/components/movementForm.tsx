@@ -42,7 +42,7 @@ function MovementForm({ movement, new_product, setError, setMessage }: MovementF
   const Icon = isNewProduct ? PackagePlus : isSalida ? ArrowUpRight : isEntrada ? ArrowDownLeft : ArrowLeftRight;
 
   const [product, setProduct] = useState<GetInventoryCatalog | null>(null);
-  const [image, setImage] = useState("");
+  const [image, setImage] = useState<File | null>(null);
   const [quantity, setQuantity] = useState("1");
   const [description, setDescription] = useState("");
   const [draft, setDraft] = useState<NewProductDraft>({ ...emptyDraft });

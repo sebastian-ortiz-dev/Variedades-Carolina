@@ -15,8 +15,8 @@ interface NewProductFieldsProps {
   setQuantity: (value: string) => void;
   description: string;
   setDescription: (value: string) => void;
-  setImagen: React.Dispatch<React.SetStateAction<string>>;
-  image: string;
+  setImagen: React.Dispatch<React.SetStateAction<File | null>>;
+  image: File | null;
 }
 
 function NewProductFields({draft, updateDraft, quantity, setQuantity, description, setDescription, image, setImagen}: NewProductFieldsProps) {
@@ -47,12 +47,12 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
             Imagen del producto
           </label>
           <label htmlFor="select-image" className="flex items-center gap-3 w-full h-11 px-3 bg-gray-50 border border-dashed border-gray-200 rounded-xl cursor-pointer hover:bg-gray-100 hover:border-emerald-300 transition-all">
-            <input id="select-image" type='file' accept="image/*" className="hidden" onChange={(event) => setImagen(event.target.value)} placeholder="Cambiar imagen"/>
+            <input id="select-image" type='file' accept="image/*" className="hidden" onChange={(event) => setImagen(event.target.files?.[0] ?? null)} placeholder="Cambiar imagen"/>
             <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-white border border-gray-200 text-gray-400 shrink-0">
               <ImagePlus className="w-4 h-4" />
             </span>
             <span className="text-sm font-medium text-gray-600">
-              {image == '' ? 'Cambiar Imagen' : 'Imagen Cargada'}
+              {image ? 'Cambiar Imagen' : 'Imagen Cargada'}
             </span>
             <span className="ml-auto text-[10px] font-bold uppercase tracking-wide text-gray-400">
               Opcional

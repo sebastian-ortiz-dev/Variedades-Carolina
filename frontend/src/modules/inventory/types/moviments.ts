@@ -30,5 +30,5 @@ export interface MovementPayload {
   iva?: string;
   descripcion_producto?: string;
   cantidad_minima?: number;
-  imagen?: string;
+  imagen?: File | null;
 }

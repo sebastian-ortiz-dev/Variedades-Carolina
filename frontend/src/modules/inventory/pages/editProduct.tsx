@@ -40,6 +40,10 @@ export default function EditProductPage() {
     });
   }, [product, ivaOptions]);
 
+  useEffect(() => {
+    if (image) return;
+    setSame(false);
+  }, [image])
 
   const update = (field: keyof ProductoForm, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
