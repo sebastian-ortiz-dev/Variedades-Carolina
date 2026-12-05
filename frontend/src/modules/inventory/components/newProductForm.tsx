@@ -31,21 +31,16 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
     <div className="space-y-5">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="md:col-span-2">
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label htmlFor="producto-nombre" className="block text-sm font-semibold text-gray-700 mb-2">
             Nombre del producto
           </label>
-          <input
-            value={draft.nombre}
-            onChange={(event) => updateDraft("nombre", event.target.value)}
-            placeholder="Ej: Harina Mary 1Kg"
-            className= "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11"
-          />
+          <input id="producto-nombre" value={draft.nombre} onChange={(event) => updateDraft("nombre", event.target.value)} placeholder="Ej: Harina Mary 1Kg" className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11" />
         </div>
 
         <div className="md:col-span-2">
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <span className="block text-sm font-semibold text-gray-700 mb-2">
             Imagen del producto
-          </label>
+          </span>
           <label htmlFor="select-image" className="flex items-center gap-3 w-full h-11 px-3 bg-gray-50 border border-dashed border-gray-200 rounded-xl cursor-pointer hover:bg-gray-100 hover:border-emerald-300 transition-all">
             <input id="select-image" type='file' accept="image/*" className="hidden" onChange={(event) => setImagen(event.target.files?.[0] ?? null)} placeholder="Cambiar imagen"/>
             <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-white border border-gray-200 text-gray-400 shrink-0">
@@ -61,42 +56,24 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label htmlFor="producto-codigo" className="block text-sm font-semibold text-gray-700 mb-2">
             Código de barras
           </label>
-          <input
-            value={draft.codigo}
-            onChange={(event) => updateDraft("codigo", event.target.value)}
-            placeholder="Ej: 7591473005393"
-            className= "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 font-mono"
-          />
+          <input id="producto-codigo" value={draft.codigo} onChange={(event) => updateDraft("codigo", event.target.value)} placeholder="Ej: 7591473005393" className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 font-mono" />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label htmlFor="producto-stock-minimo" className="block text-sm font-semibold text-gray-700 mb-2">
             Stock mínimo
           </label>
-          <input
-            type="number"
-            min={0}
-            value={draft.cantidad_minima}
-            onChange={(event) =>
-              updateDraft("cantidad_minima", event.target.value)
-            }
-            className= "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 font-mono"
-          />
+          <input id="producto-stock-minimo" type="number" min={0} value={draft.cantidad_minima} onChange={(event) => updateDraft("cantidad_minima", event.target.value)} className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 font-mono" />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label htmlFor="producto-categoria" className="block text-sm font-semibold text-gray-700 mb-2">
             Categoría
           </label>
-          <select
-            value={draft.id_categoria}
-            onChange={(event) => updateDraft("id_categoria", event.target.value)}
-            className= "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11"
-            disabled={listCategories.isLoading || listCategories.isError}
-          >
+          <select id="producto-categoria" value={draft.id_categoria} onChange={(event) => updateDraft("id_categoria", event.target.value)} className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11" disabled={listCategories.isLoading || listCategories.isError}>
             <option value="">
               {listCategories.isLoading ? "Cargando..." : "Selecciona una categoría"}
             </option>
@@ -116,15 +93,10 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label htmlFor="producto-medida" className="block text-sm font-semibold text-gray-700 mb-2">
             Unidad de medida
           </label>
-          <select
-            value={draft.id_medida}
-            onChange={(event) => updateDraft("id_medida", event.target.value)}
-            className= "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11"
-            disabled={listMeasurementUnits.isLoading || listMeasurementUnits.isError}
-          >
+          <select id="producto-medida" value={draft.id_medida} onChange={(event) => updateDraft("id_medida", event.target.value)} className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11" disabled={listMeasurementUnits.isLoading || listMeasurementUnits.isError}>
             <option value="">
               {listMeasurementUnits.isLoading ? "Cargando..." : "Selecciona una medida"}
             </option>
@@ -144,50 +116,24 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label htmlFor="producto-precio-compra" className="block text-sm font-semibold text-gray-700 mb-2">
             Precio de compra (USD)
           </label>
-          <input
-            type="number"
-            min={0}
-            step="1"
-            value={draft.precio_compra}
-            onChange={(event) =>
-              updateDraft("precio_compra", event.target.value)
-            }
-            placeholder="0.00"
-            className= "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 font-mono"
-          />
+          <input id="producto-precio-compra" type="number" min={0} step="1" value={draft.precio_compra} onChange={(event) => updateDraft("precio_compra", event.target.value)} placeholder="0.00" className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 font-mono" />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label htmlFor="producto-ganancia" className="block text-sm font-semibold text-gray-700 mb-2">
             Ganancia (%)
           </label>
-          <input
-            type="number"
-            min={0}
-            step="0.01"
-            value={draft.porcentaje_ganancia}
-            onChange={(event) =>
-              updateDraft("porcentaje_ganancia", event.target.value)
-            }
-            placeholder="Ej: 30"
-            className= "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 font-mono"
-          />
+          <input id="producto-ganancia" type="number" min={0} step="0.01" value={draft.porcentaje_ganancia} onChange={(event) => updateDraft("porcentaje_ganancia", event.target.value)} placeholder="Ej: 30" className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 font-mono" />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label htmlFor="producto-iva" className="block text-sm font-semibold text-gray-700 mb-2">
             Alícuota de IVA
           </label>
-          <select
-            value={draft.iva}
-            onChange={(event) => updateDraft("iva", event.target.value)}
-            required
-            className= "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11"
-            disabled={listIva.isLoading || listIva.isError}
-          >
+          <select id="producto-iva" value={draft.iva} onChange={(event) => updateDraft("iva", event.target.value)} required className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11" disabled={listIva.isLoading || listIva.isError}>
             <option value="">
               {listIva.isLoading ? "Cargando..." : "Selecciona la alícuota"}
             </option>
@@ -207,41 +153,24 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label htmlFor="producto-cantidad-inicial" className="block text-sm font-semibold text-gray-700 mb-2">
             Cantidad inicial
           </label>
-          <input
-            type="number"
-            min={1}
-            value={quantity}
-            onChange={(event) => setQuantity(event.target.value)}
-            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 font-mono"
-          />
+          <input id="producto-cantidad-inicial" type="number" min={1} value={quantity} onChange={(event) => setQuantity(event.target.value)} className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 font-mono" />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
-            Motivo del movimiento (opcional)
+          <label htmlFor="producto-motivo" className="block text-sm font-semibold text-gray-700 mb-2">
+            Motivo del movimiento
           </label>
-          <input
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-            placeholder="Si lo dejas vacío se usará: Creación de producto"
-            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11"
-          />
+          <input id="producto-motivo" required value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Si lo dejas vacío se usará: Creación de producto" className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11" />
         </div>
 
         <div className="md:col-span-2">
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label htmlFor="producto-descripcion" className="block text-sm font-semibold text-gray-700 mb-2">
             Descripción del producto (opcional)
           </label>
-          <textarea
-            rows={2}
-            value={draft.descripcion_producto}
-            onChange={(event) => updateDraft("descripcion_producto", event.target.value)}
-            placeholder="Detalles adicionales del producto..."
-            className= "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all resize-none py-2.5"
-          />
+          <textarea id="producto-descripcion" rows={2} value={draft.descripcion_producto} onChange={(event) => updateDraft("descripcion_producto", event.target.value)} placeholder="Detalles adicionales del producto..." className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all resize-none py-2.5" />
         </div>
       </div>
 

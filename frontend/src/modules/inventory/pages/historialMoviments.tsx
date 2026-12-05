@@ -60,42 +60,24 @@ export default function historialMovimientosView() {
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex cursor-pointer items-center space-x-2 bg-slate-50 px-3 py-1.5 rounded-md border-gray-100 text-xs">
             <Calendar className="w-4 h-4 text-slate-400" />
-            <span className="text-slate-500 font-medium">Desde:</span>
-            <input 
-              type="date" 
-              value={fechaDesde} 
-              onChange={(e) => setFechaDesde(e.target.value)}
-              className="bg-transparent text-slate-700 outline-none font-mono"
-            />
+            <label htmlFor="fecha-desde" className="text-slate-500 font-medium">Desde:</label>
+            <input id="fecha-desde" type="date" value={fechaDesde} onChange={(e) => setFechaDesde(e.target.value)} className="bg-transparent text-slate-700 outline-none font-mono" />
           </div>
 
           <div className="flex cursor-pointer items-center space-x-2 bg-slate-50 px-3 py-1.5 rounded-md border-gray-900 text-xs">
             <Calendar className="w-4 h-4 text-slate-400" />
-            <span className="text-slate-500 font-medium">Hasta:</span>
-            <input 
-              type="date" 
-              value={fechaHasta} 
-              onChange={(e) => setFechaHasta(e.target.value)}
-              className="bg-transparent text-slate-700 outline-none font-mono"
-            />
+            <label htmlFor="fecha-hasta" className="text-slate-500 font-medium">Hasta:</label>
+            <input id="fecha-hasta" type="date" value={fechaHasta} onChange={(e) => setFechaHasta(e.target.value)} className="bg-transparent text-slate-700 outline-none font-mono" />
           </div>
 
-          <select 
-            value={moviment} 
-            onChange={(e) =>  { setMoviment(e.target.value); typeMoviment(e.target.value); setCurrentPage(1); }}
-            className="bg-slate-50 border-gray-100 px-3 py-1.5 rounded-md text-xs text-slate-700 font-medium outline-none cursor-pointer"
-          >
+          <select value={moviment} onChange={(e) =>  { setMoviment(e.target.value); typeMoviment(e.target.value); setCurrentPage(1); }} aria-label="Filtrar por tipo de movimiento" className="bg-slate-50 border-gray-100 px-3 py-1.5 rounded-md text-xs text-slate-700 font-medium outline-none cursor-pointer">
             <option value="">Listar por movimento</option>
             {moviments?.map((moviment: ListMoviment) => (
               <option value={moviment.id}>{moviment.nombre}</option>
             ))}
           </select>
 
-          <select 
-            value={limit} 
-            onChange={(e) =>  { setLimit(Number(e.target.value)); limitPerPage(Number(e.target.value)); setCurrentPage(1); }}
-            className="bg-slate-50 border-gray-100 px-3 py-1.5 rounded-md text-xs text-slate-700 font-medium outline-none cursor-pointer"
-          >
+          <select value={limit} onChange={(e) =>  { setLimit(Number(e.target.value)); limitPerPage(Number(e.target.value)); setCurrentPage(1); }} aria-label="Registros por página" className="bg-slate-50 border-gray-100 px-3 py-1.5 rounded-md text-xs text-slate-700 font-medium outline-none cursor-pointer">
             <option value={10}>10 por pág</option>
             <option value={15}>15 por pág</option>
             <option value={25}>25 por pág</option>
@@ -197,8 +179,10 @@ export default function historialMovimientosView() {
 
           <div className="flex items-center space-x-1">
             <button 
+              type="button"
               onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
               disabled={current_page <= 1}
+              aria-label="Página anterior"
               className="cursor-pointer p-2 border rounded-md hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-600"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -222,8 +206,10 @@ export default function historialMovimientosView() {
             })}
 
             <button 
+              type="button"
               onClick={() => setCurrentPage(prev => Math.min(prev + 1, total_pages))}
               disabled={current_page >= total_pages}
+              aria-label="Página siguiente"
               className="cursor-pointer p-2 border rounded-md hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-600"
             >
               <ChevronRight className="w-4 h-4" />

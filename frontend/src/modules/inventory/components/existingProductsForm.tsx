@@ -51,9 +51,9 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
   return (
     <div className="space-y-5">
       <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-2">
+        <span className="block text-sm font-semibold text-gray-700 mb-2">
           Producto
-        </label>
+        </span>
 
         {product ? (
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-gray-100 bg-gray-50/60 p-4">
@@ -87,12 +87,7 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
 
-              <input
-                ref={inputRef}
-                onChange={(event) => {setTimeout(() => temporizatorQ(event.target.value), 2000); }}
-                placeholder="Buscar por nombre o código de barras..."
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 pl-9 pr-9"
-              />
+              <input ref={inputRef} type="search" aria-label="Buscar producto" onChange={(event) => {setTimeout(() => temporizatorQ(event.target.value), 2000); }} placeholder="Buscar por nombre o código de barras..." className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 pl-9 pr-9" />
 
               {ref?.value != "" && (
                 <button type="button" onClick={() => putEmpty()} className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600" aria-label="Limpiar búsqueda">
@@ -154,7 +149,7 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label htmlFor="cantidad-movimiento" className="block text-sm font-semibold text-gray-700 mb-2">
                 Cantidad
               </label>
 
@@ -168,13 +163,7 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
                   <Minus className="w-4 h-4" />
                 </button>
 
-                <input
-                  type="number"
-                  min={1}
-                  value={quantity}
-                  onChange={(event) => setQuantity(event.target.value)}
-                  className="w-24 h-11 text-center text-lg font-extrabold font-mono text-gray-900 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-                />
+                <input id="cantidad-movimiento" type="number" min={1} value={quantity} onChange={(event) => setQuantity(event.target.value)} className="w-24 h-11 text-center text-lg font-extrabold font-mono text-gray-900 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" />
 
                 <button
                   type="button"
@@ -186,7 +175,6 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
                 </button>
               </div>
             </div>
-            {isSalida}
             <div
               
               className={`rounded-xl border p-4 ${
@@ -233,21 +221,11 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="motivo-movimiento" className="block text-sm font-semibold text-gray-700 mb-2">
               Motivo del movimiento
             </label>
 
-            <textarea
-              rows={3}
-              value={description}
-              onChange={(event) => setDescription(event.target.value)}
-              placeholder={
-                isSalida
-                  ? "Ej: venta, producto dañado, vencimiento, conteo físico..."
-                  : "Ej: compra a proveedor, reposición de mercancía..."
-              }
-              className= "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all resize-none py-2.5"
-            />
+            <textarea id="motivo-movimiento" rows={3} value={description} onChange={(event) => setDescription(event.target.value)} placeholder={isSalida ? "Ej: venta, producto dañado, vencimiento, conteo físico..." : "Ej: compra a proveedor, reposición de mercancía..."} className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all resize-none py-2.5" />
 
             <p className="text-[11px] text-gray-400 mt-1">
               Obligatorio. El motivo queda en el historial y es lo que permite

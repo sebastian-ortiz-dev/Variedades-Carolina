@@ -90,7 +90,7 @@ function MinimumCash({setNotification, setErrorHeader, setErrorHeaderCash}: prop
                                 <span className="block text-xs font-medium text-gray-400 uppercase">Mínimo Actual</span>
                                 <span className="text-xl font-extrabold text-gray-900">{cash?.minimum_cash.toFixed(2)} VES</span>
                             </div>
-                            <button onClick={() => { setIsEditingBill(true); }} className="cursor-pointer px-3.5 py-2 bg-gray-50 hover:bg-gray-100 text-gray-700 text-sm font-semibold rounded-xl border border-gray-200 transition-colors flex items-center gap-1.5">
+                            <button type="button" onClick={() => { setIsEditingBill(true); }} className="cursor-pointer px-3.5 py-2 bg-gray-50 hover:bg-gray-100 text-gray-700 text-sm font-semibold rounded-xl border border-gray-200 transition-colors flex items-center gap-1.5">
                                 <Pencil className="w-4 h-4 text-gray-500" />
                                 Modificar
                             </button>
@@ -100,18 +100,18 @@ function MinimumCash({setNotification, setErrorHeader, setErrorHeaderCash}: prop
                             <span className='mx-2 text-gray-900 font-extrabold'>Valor actual: {cash?.minimum_cash}</span>
                             <form onSubmit={updateMinimumCash} method='POST' className="relative flex">
                                 <input type='hidden' name='id' value={cash?.id_billete_visual}/>
-                                <input type="number" name='cash' step="1" min="0" className="w-28 pl-4 pr-3 py-1.5 bg-gray-50 border border-amber-300 rounded-xl font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                                <input type="number" id="billete-minimo" name='cash' step="1" min="0" aria-label="Billete mínimo de aceptación" className="w-28 pl-4 pr-3 py-1.5 bg-gray-50 border border-amber-300 rounded-xl font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
                                 {mutationCash.isPending ? 
-                                    <button className="h-7 mt- ml-2 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition-colors" disabled>
+                                    <button type="submit" className="h-7 mt- ml-2 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition-colors" disabled>
                                         Guardando... 
                                         <div className='text-white animate-spin'></div>
                                     </button> :
-                                    <button className="cursor-pointer h-7 mt-1.5 ml-2 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition-colors">
+                                    <button type="submit" className="cursor-pointer h-7 mt-1.5 ml-2 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition-colors">
                                         Guardar 
                                     </button>
                                 }
                             </form>
-                            <button onClick={() => setIsEditingBill(false)} className="cursor-pointer mt-0.5 px-3 py-1.5 bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-semibold rounded-xl transition-colors">
+                            <button type="button" onClick={() => setIsEditingBill(false)} className="cursor-pointer mt-0.5 px-3 py-1.5 bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-semibold rounded-xl transition-colors">
                                 Cancelar
                             </button>
                         </div>

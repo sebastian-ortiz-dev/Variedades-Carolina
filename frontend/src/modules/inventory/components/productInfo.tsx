@@ -11,14 +11,14 @@ function ProductInfor({selectedProduct, setProduct}: productInfoProps){
         <>
         {selectedProduct && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-                    <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
+                    <div role="dialog" aria-modal="true" aria-label="Información del producto" className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
                         <div className="flex justify-between items-center border-b pb-2">
                             <div>
                                 <h3 className="font-mono font-bold text-lg text-slate-800">Informacion del producto</h3>
                             </div>
-                            <span onClick={() => setProduct(undefined)} className="text-slate-400 cursor-pointer hover:text-slate-600 font-bold">
+                            <button type="button" onClick={() => setProduct(undefined)} aria-label="Cerrar" className="text-slate-400 cursor-pointer hover:text-slate-600 font-bold">
                                 <X />
-                            </span>
+                            </button>
                         </div>
                         <div className="space-y-3 text-sm">
                        

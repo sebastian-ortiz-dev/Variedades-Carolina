@@ -184,15 +184,15 @@ function ListProducts({listProducts, setListProducts, payload, setPayload}: list
                                 <span className="text-lg font-extrabold text-gray-900">744.60 <span className="text-xs text-gray-500 font-bold">VES</span></span>
                             </div>
                             <div className="flex items-center gap-1">
-                                <button onClick={() => setProduct(product)} title="Editar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-50 rounded-lg transition-colors">
+                                <button type="button" onClick={() => setProduct(product)} title="Información del producto" aria-label="Ver información del producto" className="cursor-pointer p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-50 rounded-lg transition-colors">
                                     <Info className="w-4.5 h-4.5" />
                                 </button>
                                 {rolUsuario.toLowerCase() !== "trabajador" && (
                                     <>
-                                        <Link to={"/inventory/edit/" + product.id_product_visual} title="Editar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                                        <Link to={"/inventory/edit/" + product.id_product_visual} title="Editar producto" aria-label="Editar producto" className="cursor-pointer p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
                                             <Pencil className="w-4.5 h-4.5" />
                                         </Link>
-                                        <button onClick={() => {setProductBorrar(product); setConfiBorrar(true)}} title="Eliminar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
+                                        <button type="button" onClick={() => {setProductBorrar(product); setConfiBorrar(true)}} title="Eliminar producto" aria-label="Eliminar producto" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
                                             <Trash2 className="w-4.5 h-4.5"/>
                                         </button>
                                     </>
@@ -212,7 +212,7 @@ function ListProducts({listProducts, setListProducts, payload, setPayload}: list
         }
 
         <div ref={elementoRef} className="py-4 flex justify-center">
-            <button className="px-5 py-2.5 bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 font-bold text-xs rounded-xl shadow-xs transition-all flex items-center gap-2">
+            <button type="button" className="px-5 py-2.5 bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 font-bold text-xs rounded-xl shadow-xs transition-all flex items-center gap-2">
                 <div className="w-3.5 h-3.5 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
                 <span>Cargando más productos...</span>
             </button>

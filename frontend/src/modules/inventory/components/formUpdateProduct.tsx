@@ -44,18 +44,18 @@ function FormUpdate({handleSubmit, product, cantidad, ivaData, ivaOptions, updat
                 <form onSubmit={handleSubmit} className="p-5 space-y-5">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="md:col-span-2">
-                            <label className="block text-sm font-semibold text-gray-700 mb-2">Nombre del producto</label>
-                            <input name="nombre" value={product?.nombre} onChange={(event) => update("nombre", event.target.value)} placeholder="Ej: Harina Mary 1Kg" className={inputClass} />
+                            <label htmlFor="editar-nombre" className="block text-sm font-semibold text-gray-700 mb-2">Nombre del producto</label>
+                            <input id="editar-nombre" name="nombre" value={product?.nombre} onChange={(event) => update("nombre", event.target.value)} placeholder="Ej: Harina Mary 1Kg" className={inputClass} />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-2">Código de barras</label>
-                            <input value={product?.product_codigo_barra} onChange={(event) => update("product_codigo_barra", event.target.value)} placeholder="Ej: 7591473005393" className={monoClass} />
+                            <label htmlFor="editar-codigo" className="block text-sm font-semibold text-gray-700 mb-2">Código de barras</label>
+                            <input id="editar-codigo" value={product?.product_codigo_barra} onChange={(event) => update("product_codigo_barra", event.target.value)} placeholder="Ej: 7591473005393" className={monoClass} />
                         </div>
 
                         <div>
-                            <label className="text-sm font-semibold text-gray-700 mb-2 flex">Categoría</label>
-                            <select onChange={(event) => update("id_categoria", event.target.value)} className={inputClass}>
+                            <label htmlFor="editar-categoria" className="text-sm font-semibold text-gray-700 mb-2 flex">Categoría</label>
+                            <select id="editar-categoria" onChange={(event) => update("id_categoria", event.target.value)} className={inputClass}>
                                 <option value="">{categorieData.isLoading ? "Cargando..." : "Selecciona una categoría"}</option>
                                 {categories.map((item) => (
                                     <option key={item.id} value={item.id}>{item.nombre}</option>
@@ -64,8 +64,8 @@ function FormUpdate({handleSubmit, product, cantidad, ivaData, ivaOptions, updat
                         </div>
 
                         <div>
-                            <label className="flex text-sm font-semibold text-gray-700 mb-2">Unidad de medida</label>
-                            <select onChange={(event) => update("id_medida", event.target.value)} className={inputClass}>
+                            <label htmlFor="editar-medida" className="flex text-sm font-semibold text-gray-700 mb-2">Unidad de medida</label>
+                            <select id="editar-medida" onChange={(event) => update("id_medida", event.target.value)} className={inputClass}>
                                 <option value="">{measurementData.isLoading ? "Cargando..." : "Selecciona una medida"}</option>
                                 {measurement.map((item) => (
                                     <option key={item.id} value={item.id}>{item.nombre} ({item.abreviatura})</option>
@@ -74,8 +74,8 @@ function FormUpdate({handleSubmit, product, cantidad, ivaData, ivaOptions, updat
                         </div>
 
                         <div>
-                            <label className="flex text-sm font-semibold text-gray-700 mb-2">Alícuota de IVA</label>
-                            <select onChange={(event) => update("iva", event.target.value)} className={inputClass}>
+                            <label htmlFor="editar-iva" className="flex text-sm font-semibold text-gray-700 mb-2">Alícuota de IVA</label>
+                            <select id="editar-iva" onChange={(event) => update("iva", event.target.value)} className={inputClass}>
                                 <option value="">{ivaData.isLoading ? "Cargando..." : "Selecciona la alícuota"}</option>
                                 {ivaOptions.map((item) => (
                                     <option key={item.id} value={item.id}>{item.iva > 0 ? `${item.iva}%` : "Exento (0%)"}</option>
@@ -84,22 +84,22 @@ function FormUpdate({handleSubmit, product, cantidad, ivaData, ivaOptions, updat
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-2">Precio de compra (USD)</label>
-                            <input type="number" min={0} step="1" value={product?.precio_compra} onChange={(event) => update("precio_compra", event.target.value)} placeholder="0.00" className={monoClass} />
+                            <label htmlFor="editar-precio-compra" className="block text-sm font-semibold text-gray-700 mb-2">Precio de compra (USD)</label>
+                            <input id="editar-precio-compra" type="number" min={0} step="1" value={product?.precio_compra} onChange={(event) => update("precio_compra", event.target.value)} placeholder="0.00" className={monoClass} />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-2">Ganancia (%)</label>
-                            <input type="number" min={0} step="0.1" value={product?.porcentaje_ganancia} onChange={(event) => update("porcentaje_ganancia", event.target.value)} placeholder="Ej: 30" className={monoClass} />
+                            <label htmlFor="editar-ganancia" className="block text-sm font-semibold text-gray-700 mb-2">Ganancia (%)</label>
+                            <input id="editar-ganancia" type="number" min={0} step="0.1" value={product?.porcentaje_ganancia} onChange={(event) => update("porcentaje_ganancia", event.target.value)} placeholder="Ej: 30" className={monoClass} />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-2">Stock mínimo</label>
-                            <input type="number" min={0} value={product?.cantidad_minima} onChange={(event) => update("cantidad_minima", event.target.value)} className={monoClass} />
+                            <label htmlFor="editar-stock-minimo" className="block text-sm font-semibold text-gray-700 mb-2">Stock mínimo</label>
+                            <input id="editar-stock-minimo" type="number" min={0} value={product?.cantidad_minima} onChange={(event) => update("cantidad_minima", event.target.value)} className={monoClass} />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-2">Stock actual</label>
+                            <span className="block text-sm font-semibold text-gray-700 mb-2">Stock actual</span>
                             <div className="flex items-center gap-2 h-11 px-3 rounded-xl border border-gray-200 bg-gray-100 text-sm text-gray-500">
                                 <Lock className="w-4 h-4" />
                                 <span className="font-mono font-semibold">{cantidad}</span>
@@ -108,8 +108,8 @@ function FormUpdate({handleSubmit, product, cantidad, ivaData, ivaOptions, updat
                         </div>
 
                         <div className="md:col-span-2">
-                            <label className="block text-sm font-semibold text-gray-700 mb-2">Descripción del producto (opcional)</label>
-                            <textarea rows={3} value={product?.descripcion} onChange={(event) => update("descripcion", event.target.value)} placeholder="Detalles adicionales del producto..." className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all resize-none py-2.5" />
+                            <label htmlFor="editar-descripcion" className="block text-sm font-semibold text-gray-700 mb-2">Descripción del producto (opcional)</label>
+                            <textarea id="editar-descripcion" rows={3} value={product?.descripcion} onChange={(event) => update("descripcion", event.target.value)} placeholder="Detalles adicionales del producto..." className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all resize-none py-2.5" />
                         </div>
                     </div>
 
