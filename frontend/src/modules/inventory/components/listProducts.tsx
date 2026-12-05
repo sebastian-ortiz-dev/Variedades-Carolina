@@ -153,7 +153,7 @@ function ListProducts({listProducts, setListProducts, payload, setPayload}: list
                                 </span>
                             </div>
 
-                            <img  src={product.imagen != "product_defecto.jpg" ? import.meta.env.VITE_IMAGES + "/products/" + product.imagen : import.meta.env.VITE_IMAGES + '/' + product.imagen } alt={"imagen_" + product.nombre.toLocaleLowerCase().replaceAll(" ", "_").trim()} className="w-full h-28 bg-gray-50 rounded-xl mb-3 flex items-center justify-center text-xl text-center border border-dashed border-gray-200" />
+                            <img  src={product.imagen != "product_defecto.jpg" ? import.meta.env.VITE_IMAGES + "/products/" + product.imagen : import.meta.env.VITE_IMAGES + '/' + product.imagen } alt={"imagen_" + product.nombre.toLocaleLowerCase().replaceAll(" ", "_").trim()} className="w-full h-45 bg-gray-50 rounded-xl mb-3 flex items-center justify-center text-xl text-center border border-dashed border-gray-200" />
 
                             <h3 className="font-bold text-gray-800 text-base leading-snug">
                                 {product.nombre}

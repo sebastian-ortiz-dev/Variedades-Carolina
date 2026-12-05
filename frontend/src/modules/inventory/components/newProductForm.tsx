@@ -47,7 +47,7 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
               <ImagePlus className="w-4 h-4" />
             </span>
             <span className="text-sm font-medium text-gray-600">
-              {image ? 'Cambiar Imagen' : 'Imagen Cargada'}
+              {image ? 'Imagen Cargada' : 'Cambiar Imagen'}
             </span>
             <span className="ml-auto text-[10px] font-bold uppercase tracking-wide text-gray-400">
               Opcional
