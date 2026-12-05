@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query"
 import type { ListParameters, GetInventoryCatalog }  from "../types/inventoryInterfaces";
 import { GetCategories } from "../services/categories";
@@ -8,6 +8,7 @@ import ListProducts from "../components/listProducts";
 
 function inventory(){
     const location = useLocation();
+    const navigate = useNavigate();
     const [message, setMessage] = useState(location.state?.message ?? "");
     const [lowStock, setLowStock] = useState(false)
     const [listProducts, setListProducts] = useState<GetInventoryCatalog[]>([]);
@@ -20,9 +21,12 @@ function inventory(){
     }, 25000)
 
     useEffect(() => {
-        const id = timeoutNotification
-        clearTimeout(id)
-    }, [message])
+        if (message == "") return;
+        const id = timeoutNotification;
+        clearTimeout(id);
+        setListProducts([]);
+        navigate(location.pathname, {replace: true, state: null});
+    }, [])
 
     return(
         <>

@@ -17,6 +17,7 @@ export default function EditProductPage() {
   const { id } = useLoaderData();
   const mutationUpdateProduct = useMutation({mutationFn: PathcUpdateProduct})
   const [image, setImage] = useState<File | null>(null);
+  const [same, setSame] = useState<boolean>(true);
   const productData = useQuery({ queryKey: ['product', id], queryFn: () => GetOneProduct(id) });
   const ivaData = useQuery({ queryKey: ['iva'], queryFn: () => GetIva() });
   const product = productData.data;
@@ -42,6 +43,7 @@ export default function EditProductPage() {
 
   const update = (field: keyof ProductoForm, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
+    setSame(false);
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -110,7 +112,7 @@ export default function EditProductPage() {
           </div>
          : 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <FormUpdate handleSubmit={handleSubmit} product={form} cantidad={product.cantidad} ivaData={ivaData} ivaOptions={ivaOptions} update={update} />
+            <FormUpdate handleSubmit={handleSubmit} product={form} cantidad={product.cantidad} ivaData={ivaData} ivaOptions={ivaOptions} update={update} same={same} />
 
             <AsideProduct product={product} image={image} formData={form} ivaOptions={ivaOptions} setImagen={setImage} />
           </div>

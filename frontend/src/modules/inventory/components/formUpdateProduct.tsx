@@ -15,12 +15,13 @@ interface propsFormUpdate{
     ivaData: UseQueryResult<ListIva[], Error>;
     ivaOptions:  ListIva[];
     update: (field: keyof ProductoForm, value: string) => void;
+    same: boolean;
 }
 
 const inputClass = "w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11";
 const monoClass = `${inputClass} font-mono`;
 
-function FormUpdate({handleSubmit, product, cantidad, ivaData, ivaOptions, update}: propsFormUpdate){
+function FormUpdate({handleSubmit, product, cantidad, ivaData, ivaOptions, update, same}: propsFormUpdate){
     const categorieData = useQuery({ queryKey: ['categories'], queryFn: () => GetCategories() });
     const measurementData = useQuery({ queryKey: ['measurement'], queryFn: () => GetMeasurements() });
 
@@ -118,7 +119,7 @@ function FormUpdate({handleSubmit, product, cantidad, ivaData, ivaOptions, updat
                     </div>
 
                     <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row gap-3">
-                        <button type="submit" className="cursor-pointer flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white rounded-xl transition-colors bg-emerald-700 hover:bg-emerald-800">
+                        <button disabled={same} type="submit" className="cursor-pointer flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white rounded-xl transition-colors bg-emerald-700 hover:bg-emerald-800">
                             <Save className="w-4 h-4" />
                             Guardar cambios
                         </button>
