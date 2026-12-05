@@ -8,6 +8,6 @@ export const GetMoviments = async (): Promise<ListMoviment[]> => {
 }
 
 export const PostMoviments = async(payload: MovementPayload) => {
-    const data = await ApiClient.post("inventory/moviments", payload);
+    const data = await ApiClient.post("inventory/moviments", payload, {headers: {"Content-Type": "multipart/form-data"}});
     return data.data;
 }
