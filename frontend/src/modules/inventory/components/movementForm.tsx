@@ -74,7 +74,7 @@ function MovementForm({ movement, new_product, setError, setMessage }: MovementF
       return;
     }
 
-    if(description == "" || description.length == 0){
+    if(description.trim() == "" || description.length == 0){
       setError("El movimiento tiene que tener una descripcion");
       return;
     }
