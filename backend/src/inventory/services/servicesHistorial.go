@@ -18,7 +18,6 @@ func GetHistorial(ctx context.Context, data *DTOs.HistoryQueryFilterDTO) (*DTOs.
 	total, err := repository.GetItemsHistorial(ctx, data)
 
 	if err != nil{
-		fmt.Println(err)
 		return nil, fmt.Errorf("Error con calcular las paginas")
 	}
 	
@@ -34,7 +33,6 @@ func GetHistorial(ctx context.Context, data *DTOs.HistoryQueryFilterDTO) (*DTOs.
 	historial, err := repository.ListHistoryalMoviments(ctx, data, offset)
 
 	if err != nil{
-		fmt.Println(err)
 		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No existen los registros.", Codigo:"INTERNAL_SERVER_ERROR"}
 		return nil, error_http
 	}

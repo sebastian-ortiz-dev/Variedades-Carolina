@@ -59,7 +59,6 @@ func GetItemsHistorial(ctx context.Context, data *DTOs.HistoryQueryFilterDTO) (i
 
 	var total int
 	err := pool.QueryRow(ctx, query, dataDb...).Scan(&total)
-	fmt.Println(total)
 	if err != nil{
 		return 0, err
 	}
