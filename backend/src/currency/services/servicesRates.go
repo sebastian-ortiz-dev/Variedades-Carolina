@@ -2,18 +2,25 @@ package services
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/http"
 	"variedades_carolina/src/currency/DTOs"
 	"variedades_carolina/src/currency/repository"
 	"variedades_carolina/src/errors"
+
+	"github.com/jackc/pgx/v5"
 )
 
 func GetLatestRate(ctx context.Context) (*DTOs.LatestRateDTO, error) {
 	rate, err := repository.GetLatestRate(ctx)
-
-	if err != nil {
+	
+	if errors.Is(err, pgx.ErrNoRows) {
 		error_http := errorHttp.HttpError{Status: http.StatusNotFound, Detail: "No hay registros de tasas.", Codigo: "NOT_FOUND"}
+		return nil, &error_http
+	} 
+	if err != nil{
+		error_http := errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "Ocurrio un error al leer las tasas.", Codigo: "INTERNAL_SERVER_ERROR"}
 		return nil, &error_http
 	}
 
@@ -50,7 +57,7 @@ func GetRatesHistory(ctx context.Context, data *DTOs.RatesQueryFilterDTO) (*DTOs
 
 	offset := (data.Page - 1) * data.Limit
 
-	records, err := repository.ListRates(ctx, data, data.Page, offset)
+	records, err := repository.ListRates(ctx, data, offset)
 
 	if err != nil{
 		error_http := &errorHttp.HttpError{Status: http.StatusNotFound, Detail: "No hay registros.", Codigo:"NOT_FOUND"}
@@ -63,7 +70,7 @@ func GetRatesHistory(ctx context.Context, data *DTOs.RatesQueryFilterDTO) (*DTOs
 		listRecord = append(listRecord, *currentRecord)
 	}
 
-	dataPages := &DTOs.RatesPaginationMeta{TotalItems: total, TotalPages: totalPages, CurrentPage: data.Page, Limit: data.Limit, PageItemsCount: total}
+	dataPages := &DTOs.RatesPaginationMeta{TotalItems: total, TotalPages: totalPages, CurrentPage: data.Page, Limit: data.Limit, PageItemsCount: len(listRecord)}
 
 	list := &DTOs.PaginatedRatesResponseDTO{Data: listRecord, Meta: *dataPages}
 

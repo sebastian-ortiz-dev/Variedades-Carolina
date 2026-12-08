@@ -35,7 +35,7 @@ func GetRatesCount(ctx context.Context, data *DTOs.RatesQueryFilterDTO) (int, er
 	queries = append(queries, fmt.Sprintf("fecha_tasa BETWEEN $%d AND $%d ", amount, amount + 1))
 	dataDb = append(dataDb, data.FromDate)
 	dataDb = append(dataDb, data.ToDate)
-	amount += 1
+	amount += 2
 
 	if data.Moneda != ""{
 		queries = append(queries, fmt.Sprintf("moneda = $%d", amount))
@@ -63,7 +63,7 @@ func GetRatesCount(ctx context.Context, data *DTOs.RatesQueryFilterDTO) (int, er
 	return count, nil
 }
 
-func ListRates(ctx context.Context, data *DTOs.RatesQueryFilterDTO, pagina int, offset int) (*[]models.HistorialTasas, error) {
+func ListRates(ctx context.Context, data *DTOs.RatesQueryFilterDTO, pagina int) (*[]models.HistorialTasas, error) {
 	db := config.Poolglobal
 	pool := db.Getpool()
 	sql := "SELECT id_tasas_visual, fecha_tasa, moneda, promedio, fuente, ultima_actualizacion FROM currency.historial_tasas WHERE "
@@ -90,7 +90,7 @@ func ListRates(ctx context.Context, data *DTOs.RatesQueryFilterDTO, pagina int, 
 	}
 
 	build := strings.Join(queries, " AND ")
-	off := fmt.Sprintf(" ORDER BY id_tasas DESC limit $%d OFFSET $%d", amount, amount + 1)
+	off := fmt.Sprintf(" ORDER BY id_tasa DESC limit $%d OFFSET $%d", amount, amount + 1)
 	dataDb = append(dataDb, data.Limit)
 	dataDb = append(dataDb, pagina)
 	query := sql + build + off
