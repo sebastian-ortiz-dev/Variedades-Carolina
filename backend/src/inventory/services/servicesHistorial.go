@@ -37,7 +37,7 @@ func GetHistorial(ctx context.Context, data *DTOs.HistoryQueryFilterDTO) (*DTOs.
 		return nil, error_http
 	}
 
-	dataPages := &DTOs.HistoryPaginationMeta{TotalItems: total, TotalPages: totalPages, CurrentPage: data.Page, Limit: data.Limit, PageItemsCount: total}
+	dataPages := &DTOs.HistoryPaginationMeta{TotalItems: total, TotalPages: totalPages, CurrentPage: data.Page, Limit: data.Limit, PageItemsCount: len(*historial)}
 
 	list := DTOs.PaginatedHistoryResponseDTO{Data: *historial, Meta: *dataPages}
 
