@@ -12,8 +12,10 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
+const defaultRateCurrency = "USD"
+
 func GetLatestRate(ctx context.Context) (*DTOs.LatestRateDTO, error) {
-	rate, err := repository.GetLatestRate(ctx)
+	rate, err := repository.GetLatestRate(ctx, defaultRateCurrency)
 	
 	if errors.Is(err, pgx.ErrNoRows) {
 		error_http := errorHttp.HttpError{Status: http.StatusNotFound, Detail: "No hay registros de tasas.", Codigo: "NOT_FOUND"}

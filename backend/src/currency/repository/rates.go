@@ -9,19 +9,19 @@ import (
 	"variedades_carolina/src/currency/models"
 )
 
-func GetLatestRate(ctx context.Context) (*models.HistorialTasas, error) {
+func GetLatestRate(ctx context.Context, moneda string) (*models.HistorialTasas, error) {
 	db := config.Poolglobal
 	pool := db.Getpool()
-	sql := "SELECT id_tasas_visual, fecha_tasa, moneda, promedio, fuente, ultima_actualizacion FROM currency.historial_tasas ORDER BY fecha_tasa DESC LIMIT 1"
+	sql := "SELECT id_tasas_visual, fecha_tasa, moneda, promedio, fuente, ultima_actualizacion FROM currency.historial_tasas WHERE moneda = $1 ORDER BY fecha_tasa DESC, id_tasa DESC LIMIT 1"
 
 	var rate models.HistorialTasas
-	err := pool.QueryRow(ctx, sql).Scan(rate.IdTasasVisual, rate.FechaTasa, rate.Moneda, rate.Promedio, rate.Fuente, rate.UltimaActualizacion)
+	err := pool.QueryRow(ctx, sql, moneda).Scan(&rate.IdTasasVisual, &rate.FechaTasa, &rate.Moneda, &rate.Promedio, &rate.Fuente, &rate.UltimaActualizacion)
 
 	if err != nil {
 		return nil, err
 	}
 
-	return &rate, err
+	return &rate, nil
 }
 
 func GetRatesCount(ctx context.Context, data *DTOs.RatesQueryFilterDTO) (int, error) {
@@ -63,7 +63,7 @@ func GetRatesCount(ctx context.Context, data *DTOs.RatesQueryFilterDTO) (int, er
 	return count, nil
 }
 
-func ListRates(ctx context.Context, data *DTOs.RatesQueryFilterDTO, pagina int) (*[]models.HistorialTasas, error) {
+func ListRates(ctx context.Context, data *DTOs.RatesQueryFilterDTO, offset int) (*[]models.HistorialTasas, error) {
 	db := config.Poolglobal
 	pool := db.Getpool()
 	sql := "SELECT id_tasas_visual, fecha_tasa, moneda, promedio, fuente, ultima_actualizacion FROM currency.historial_tasas WHERE "
@@ -92,7 +92,7 @@ func ListRates(ctx context.Context, data *DTOs.RatesQueryFilterDTO, pagina int) 
 	build := strings.Join(queries, " AND ")
 	off := fmt.Sprintf(" ORDER BY id_tasa DESC limit $%d OFFSET $%d", amount, amount + 1)
 	dataDb = append(dataDb, data.Limit)
-	dataDb = append(dataDb, pagina)
+	dataDb = append(dataDb, offset)
 	query := sql + build + off
 
 	var records []models.HistorialTasas
