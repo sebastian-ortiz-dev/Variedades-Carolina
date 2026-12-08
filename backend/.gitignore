@@ -1,6 +1,7 @@
 /.env
 
 uploads/products/*
+uploads/users/*
 
 /db/variedades_carolina.exe
 /src/src.exe
