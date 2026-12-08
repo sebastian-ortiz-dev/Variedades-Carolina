@@ -74,7 +74,7 @@ func ListRates(ctx context.Context, data *DTOs.RatesQueryFilterDTO, pagina int, 
 	queries = append(queries, fmt.Sprintf("fecha_tasa BETWEEN $%d AND $%d ", amount, amount + 1))
 	dataDb = append(dataDb, data.FromDate)
 	dataDb = append(dataDb, data.ToDate)
-	amount += 1
+	amount += 2
 
 	if data.Moneda != ""{
 		queries = append(queries, fmt.Sprintf("moneda = $%d", amount))
