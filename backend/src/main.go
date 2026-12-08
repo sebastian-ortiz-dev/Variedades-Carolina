@@ -8,6 +8,7 @@ import (
 	"variedades_carolina/src/auth/routes"
 	"variedades_carolina/src/config"
 	"variedades_carolina/src/inventory/routes"
+	"variedades_carolina/src/currency/routes"
 	"variedades_carolina/src/middlewares"
 )
 
@@ -65,6 +66,9 @@ func main() {
 	{
 		// routes of inventory module
 		routes.Registerinventory(v1)
+		
+		// routes of currency module
+		routesCurrency.RegisterCurrency(v1)
 
 		// routes of auth module
 		routesLogin.RegisterMe(v1)
