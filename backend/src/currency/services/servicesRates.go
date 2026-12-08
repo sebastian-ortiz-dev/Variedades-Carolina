@@ -13,7 +13,7 @@ func GetLatestRate(ctx context.Context) (*DTOs.LatestRateDTO, error) {
 	rate, err := repository.GetLatestRate(ctx)
 
 	if err != nil {
-		error_http := errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "Ha ocurrido un error al obtener la tasa, no existe o ocurrio un error.", Codigo: "INTERNAL_SERVER_ERROR"}
+		error_http := errorHttp.HttpError{Status: http.StatusNotFound, Detail: "No hay registros de tasas.", Codigo: "NOT_FOUND"}
 		return nil, &error_http
 	}
 
