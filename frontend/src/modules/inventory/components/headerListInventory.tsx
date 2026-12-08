@@ -1,39 +1,41 @@
 import { Search, TriangleAlert, ArrowLeft } from "lucide-react"
 import { useState } from "react";
 import type { ListCategories } from "../types/categories";
+import type { ListParameters } from "../types/inventoryInterfaces";
+import type { GetInventoryCatalog } from "../types/inventoryInterfaces";
 
-function HeaderListInventory({lowStock, setLowStock, categories, setListProducts, setPayload, payload}: any){
+interface propsHeaderListInventory{
+    lowStock: boolean;
+    setLowStock: React.Dispatch<React.SetStateAction<boolean>>;
+    categories: ListCategories[] | undefined;
+    setListProducts: React.Dispatch<React.SetStateAction<GetInventoryCatalog[]>>;
+    payload: ListParameters;
+    changePayload: (field: keyof ListParameters, value: string | boolean) => void;
+}
+
+function HeaderListInventory({lowStock, setLowStock, categories, setListProducts, payload, changePayload}: propsHeaderListInventory){
     const [categorie, setCategorie] = useState(false)
     const [q, setQ] = useState("");
 
     const ChangeSearch = (q: string) => {
         setListProducts([]);
-        setPayload((prev: any) => ({
-            ...prev,
-            q: q,
-            cursor: ""
-        }));
+        changePayload("q", q);
+        changePayload("cursor", "");
     }
 
     const ChangeCategorie = (selectCategorie: string) => {
         if(selectCategorie != payload.categoria){
             setListProducts([]);
-            setPayload((prev: any) => ({
-                ...prev,
-                categoria: selectCategorie,
-                cursor: ""
-            }));
+            changePayload("categoria", selectCategorie);
+            changePayload("cursor", "");
         }
     }
 
     const ChangeLowStock = () => {
         setListProducts([]);
         setLowStock(!lowStock);
-        setPayload((prev: any) => ({
-            ...prev,
-            lowStock: !lowStock,
-            cursor: ""
-        }));
+        changePayload("lowStock", !lowStock);
+        changePayload("cursor", "");
     }
     
     return(

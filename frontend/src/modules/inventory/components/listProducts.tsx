@@ -17,10 +17,10 @@ interface listProductsProps{
     listProducts: GetInventoryCatalog[]; 
     setListProducts: React.Dispatch<React.SetStateAction<GetInventoryCatalog[]>>;
     payload: ListParameters;
-    setPayload: React.Dispatch<React.SetStateAction<ListParameters>>;
+    changePayload: (field: keyof ListParameters, value: string) => void;
 }
 
-function ListProducts({listProducts, setListProducts, payload, setPayload}: listProductsProps){
+function ListProducts({listProducts, setListProducts, payload, changePayload}: listProductsProps){
     const queryClient = useQueryClient();
     const location = useLocation();
     const eliminarProducto = useMutation({mutationFn: DeleteProduct});
@@ -41,7 +41,7 @@ function ListProducts({listProducts, setListProducts, payload, setPayload}: list
     useEffect(() => {
         return () => {
             setListProducts([]);
-            setPayload(prev => ({ ...prev, cursor: "" }));
+            changePayload("cursor", "");
         };
     }, []);
 
@@ -75,16 +75,9 @@ function ListProducts({listProducts, setListProducts, payload, setPayload}: list
     
     useEffect(() => {
         if(estaVisible){
-            ChangeCursor(nextCursor ?? "") 
+            changePayload("cursor", nextCursor ?? "")
         }
     }, [estaVisible]);
-
-    const ChangeCursor = (cursor: string) =>{
-        setPayload((prev: ListParameters) => ({
-            ...prev,
-            cursor: cursor ?? ""
-        }));
-    }
 
      const DeleteProducto = async () => {
             setConfiBorrar(false);
@@ -101,7 +94,7 @@ function ListProducts({listProducts, setListProducts, payload, setPayload}: list
                 await eliminarProducto.mutateAsync(id);
                 setProductBorrar(undefined);
                 setMensaje("El producto se ha eliminado de forma correcta.");
-                ChangeCursor("");
+                changePayload("cursor", "")
                 setListProducts([]);
                 await queryClient.invalidateQueries({queryKey: ["productsList"]});
             } catch(error: any){

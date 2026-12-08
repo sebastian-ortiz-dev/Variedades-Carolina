@@ -24,7 +24,6 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
   const [q, setQ] = useState("");
   const productsData = useQuery({queryKey: ["products", q], queryFn: () => GetProducts(q)})
   const productsList = productsData.data ?? [];
-  console.log(productsList)
 
   const putEmpty = () => {
     const reference = inputRef.current;

@@ -28,18 +28,22 @@ function inventory(){
         navigate(location.pathname, {replace: true, state: null});
     }, [])
 
+    const changePayload = (field: keyof ListParameters, value: string | boolean) => {
+        setPayload((prev) => ({ ...prev, [field]: value }));
+    };
+
     return(
         <>
         <title>Inventario</title>
         <div className="space-y-6">
-            <HeaderListInventory lowStock={lowStock} setLowStock={setLowStock} categories={categories} setListProducts={setListProducts} setPayload={setPayload} payload={payload} />
+            <HeaderListInventory lowStock={lowStock} setLowStock={setLowStock} categories={categories} setListProducts={setListProducts} payload={payload} changePayload={changePayload} />
             {message && 
                 <div className="bg-green-50 p-4 rounded-2xl border border-green-200 shadow-md flex flex-col md:flex-row items-center mb-5">
                     <p className="text-md text-green-700 font-semibold flex">{message}</p>
                 </div>
             }
 
-            <ListProducts listProducts={listProducts} setListProducts={setListProducts} payload={payload} setPayload={setPayload} />
+            <ListProducts listProducts={listProducts} setListProducts={setListProducts} payload={payload} changePayload={changePayload} />
         </div>
         </>
     )
