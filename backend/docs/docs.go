@@ -130,6 +130,180 @@ const docTemplate = `{
                 }
             }
         },
+        "/currency/rates": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Get a paginated list of currency rates filtered by date range.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Get the currency rate history.",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "name": "from",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer",
+                        "name": "limit",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "moneda",
+                        "in": "query"
+                    },
+                    {
+                        "minimum": 1,
+                        "type": "integer",
+                        "name": "page",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "q",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "name": "to",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ok",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.PaginatedRatesResponseDTO"
+                        }
+                    },
+                    "400": {
+                        "description": "bad request",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Insert a rate for a date or update it when the date already exists.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Create or update a currency rate.",
+                "parameters": [
+                    {
+                        "description": "Datos de la tasa",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.CreateRateDTO"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "tasa actualizada",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.RateItemDTO"
+                        }
+                    },
+                    "201": {
+                        "description": "tasa creada",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.RateItemDTO"
+                        }
+                    },
+                    "400": {
+                        "description": "bad request",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Content",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
+        },
+        "/currency/rates/latest": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Get the latest USD and EUR rates with the previous values and their variation.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Get the latest currency rates.",
+                "responses": {
+                    "200": {
+                        "description": "ok",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.LatestRateDTO"
+                        }
+                    },
+                    "404": {
+                        "description": "No hay tasas registradas",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
+        },
         "/inventory/categories": {
             "get": {
                 "security": [
@@ -1050,6 +1224,30 @@ const docTemplate = `{
         }
     },
     "definitions": {
+        "multipart.FileHeader": {
+            "type": "object",
+            "properties": {
+                "filename": {
+                    "type": "string"
+                },
+                "header": {
+                    "$ref": "#/definitions/textproto.MIMEHeader"
+                },
+                "size": {
+                    "type": "integer",
+                    "format": "int64"
+                }
+            }
+        },
+        "textproto.MIMEHeader": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                }
+            }
+        },
         "variedades_carolina_src_auth_DTOs.LoginResponseUser": {
             "type": "object",
             "properties": {
@@ -1102,6 +1300,108 @@ const docTemplate = `{
                 }
             }
         },
+        "variedades_carolina_src_currency_DTOs.CreateRateDTO": {
+            "type": "object",
+            "required": [
+                "fecha",
+                "moneda",
+                "promedio"
+            ],
+            "properties": {
+                "fecha": {
+                    "type": "string"
+                },
+                "fuente": {
+                    "type": "string"
+                },
+                "moneda": {
+                    "type": "string"
+                },
+                "promedio": {
+                    "type": "number"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.LatestRateDTO": {
+            "type": "object",
+            "properties": {
+                "actualizada": {
+                    "type": "string"
+                },
+                "fecha": {
+                    "type": "string"
+                },
+                "fuente": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "moneda": {
+                    "type": "string"
+                },
+                "promedio": {
+                    "type": "number"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.PaginatedRatesResponseDTO": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.RateItemDTO"
+                    }
+                },
+                "meta": {
+                    "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.RatesPaginationMeta"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.RateItemDTO": {
+            "type": "object",
+            "properties": {
+                "actualizada": {
+                    "type": "string"
+                },
+                "fecha": {
+                    "type": "string"
+                },
+                "fuente": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "moneda": {
+                    "type": "string"
+                },
+                "promedio": {
+                    "type": "number"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.RatesPaginationMeta": {
+            "type": "object",
+            "properties": {
+                "current_page": {
+                    "type": "integer"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "page_items_count": {
+                    "type": "integer"
+                },
+                "total_items": {
+                    "type": "integer"
+                },
+                "total_pages": {
+                    "type": "integer"
+                }
+            }
+        },
         "variedades_carolina_src_errors.HttpError": {
             "type": "object",
             "properties": {
@@ -1116,7 +1416,7 @@ const docTemplate = `{
         "variedades_carolina_src_inventory_DTOs.AlertCount": {
             "type": "object",
             "properties": {
-                "Alert_count": {
+                "alert": {
                     "type": "integer"
                 }
             }
@@ -1198,6 +1498,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "imagen": {
+                    "$ref": "#/definitions/multipart.FileHeader"
+                },
+                "iva": {
                     "type": "string"
                 },
                 "nombre": {
@@ -1380,6 +1683,9 @@ const docTemplate = `{
                 "imagen": {
                     "type": "string"
                 },
+                "iva": {
+                    "type": "integer"
+                },
                 "medida": {
                     "type": "string"
                 },
@@ -1488,6 +1794,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "imagen": {
+                    "$ref": "#/definitions/multipart.FileHeader"
+                },
+                "iva": {
                     "type": "string"
                 },
                 "medida": {

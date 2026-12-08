@@ -35,7 +35,7 @@ func GetLatestRate(c *gin.Context) {
 // @Description  Get a paginated list of currency rates filtered by date range.
 // @Tags         currency
 // @Produce      json
-// @Param        data  query  DTOs.RatesQueryFilterDTO  true  	 "Datos del listado"
+// @Param        data  query  	 DTOs.RatesQueryFilterDTO  		 true  	 "Datos del listado"
 // @Success      200   {object}  DTOs.PaginatedRatesResponseDTO  "ok"
 // @Failure      400   {object}  errorHttp.HttpError  			 "bad request"
 // @Failure      500   {object}  errorHttp.HttpError  			 "Internal server error"

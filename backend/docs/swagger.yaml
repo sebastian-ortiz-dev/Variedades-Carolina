@@ -1,5 +1,21 @@
 basePath: /api/v1
 definitions:
+  multipart.FileHeader:
+    properties:
+      filename:
+        type: string
+      header:
+        $ref: '#/definitions/textproto.MIMEHeader'
+      size:
+        format: int64
+        type: integer
+    type: object
+  textproto.MIMEHeader:
+    additionalProperties:
+      items:
+        type: string
+      type: array
+    type: object
   variedades_carolina_src_auth_DTOs.LoginResponseUser:
     properties:
       expireIn:
@@ -34,6 +50,73 @@ definitions:
       rol:
         type: string
     type: object
+  variedades_carolina_src_currency_DTOs.CreateRateDTO:
+    properties:
+      fecha:
+        type: string
+      fuente:
+        type: string
+      moneda:
+        type: string
+      promedio:
+        type: number
+    required:
+    - fecha
+    - moneda
+    - promedio
+    type: object
+  variedades_carolina_src_currency_DTOs.LatestRateDTO:
+    properties:
+      actualizada:
+        type: string
+      fecha:
+        type: string
+      fuente:
+        type: string
+      id:
+        type: string
+      moneda:
+        type: string
+      promedio:
+        type: number
+    type: object
+  variedades_carolina_src_currency_DTOs.PaginatedRatesResponseDTO:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/variedades_carolina_src_currency_DTOs.RateItemDTO'
+        type: array
+      meta:
+        $ref: '#/definitions/variedades_carolina_src_currency_DTOs.RatesPaginationMeta'
+    type: object
+  variedades_carolina_src_currency_DTOs.RateItemDTO:
+    properties:
+      actualizada:
+        type: string
+      fecha:
+        type: string
+      fuente:
+        type: string
+      id:
+        type: string
+      moneda:
+        type: string
+      promedio:
+        type: number
+    type: object
+  variedades_carolina_src_currency_DTOs.RatesPaginationMeta:
+    properties:
+      current_page:
+        type: integer
+      limit:
+        type: integer
+      page_items_count:
+        type: integer
+      total_items:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
   variedades_carolina_src_errors.HttpError:
     properties:
       codigo:
@@ -43,7 +126,7 @@ definitions:
     type: object
   variedades_carolina_src_inventory_DTOs.AlertCount:
     properties:
-      Alert_count:
+      alert:
         type: integer
     type: object
   variedades_carolina_src_inventory_DTOs.AllMovimients:
@@ -94,6 +177,8 @@ definitions:
       id_usuario:
         type: string
       imagen:
+        $ref: '#/definitions/multipart.FileHeader'
+      iva:
         type: string
       nombre:
         type: string
@@ -216,6 +301,8 @@ definitions:
         type: string
       imagen:
         type: string
+      iva:
+        type: integer
       medida:
         type: string
       nombre:
@@ -286,6 +373,8 @@ definitions:
       descripcion:
         type: string
       imagen:
+        $ref: '#/definitions/multipart.FileHeader'
+      iva:
         type: string
       medida:
         type: string
@@ -380,6 +469,118 @@ paths:
       summary: Get the authenticated user
       tags:
       - auth
+  /currency/rates:
+    get:
+      description: Get a paginated list of currency rates filtered by date range.
+      parameters:
+      - in: query
+        name: from
+        required: true
+        type: string
+      - in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        required: true
+        type: integer
+      - in: query
+        name: moneda
+        type: string
+      - in: query
+        minimum: 1
+        name: page
+        required: true
+        type: integer
+      - in: query
+        name: q
+        type: string
+      - in: query
+        name: to
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_currency_DTOs.PaginatedRatesResponseDTO'
+        "400":
+          description: bad request
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: Get the currency rate history.
+      tags:
+      - currency
+    post:
+      consumes:
+      - application/json
+      description: Insert a rate for a date or update it when the date already exists.
+      parameters:
+      - description: Datos de la tasa
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/variedades_carolina_src_currency_DTOs.CreateRateDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: tasa actualizada
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_currency_DTOs.RateItemDTO'
+        "201":
+          description: tasa creada
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_currency_DTOs.RateItemDTO'
+        "400":
+          description: bad request
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "422":
+          description: Unprocessable Content
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: Create or update a currency rate.
+      tags:
+      - currency
+  /currency/rates/latest:
+    get:
+      description: Get the latest USD and EUR rates with the previous values and their
+        variation.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_currency_DTOs.LatestRateDTO'
+        "404":
+          description: No hay tasas registradas
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: Get the latest currency rates.
+      tags:
+      - currency
   /inventory/categories:
     get:
       description: List categories.
