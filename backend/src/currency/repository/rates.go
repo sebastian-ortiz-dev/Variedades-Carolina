@@ -8,7 +8,6 @@ import (
 	"variedades_carolina/src/config"
 	"variedades_carolina/src/currency/DTOs"
 	"variedades_carolina/src/currency/models"
-
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 )

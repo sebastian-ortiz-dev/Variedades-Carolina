@@ -1,25 +1,134 @@
 basePath: /api/v1
 definitions:
-  DTOs.AlertCount:
+  multipart.FileHeader:
+    properties:
+      filename:
+        type: string
+      header:
+        $ref: '#/definitions/textproto.MIMEHeader'
+      size:
+        format: int64
+        type: integer
+    type: object
+  textproto.MIMEHeader:
+    additionalProperties:
+      items:
+        type: string
+      type: array
+    type: object
+  variedades_carolina_src_auth_DTOs.LoginResponseUser:
+    properties:
+      expireIn:
+        type: string
+      token:
+        type: string
+      tokentype:
+        type: string
+      user:
+        $ref: '#/definitions/variedades_carolina_src_auth_DTOs.Userdata'
+    type: object
+  variedades_carolina_src_auth_DTOs.LoginUserEntrydata:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  variedades_carolina_src_auth_DTOs.Userdata:
+    properties:
+      email:
+        type: string
+      id:
+        type: string
+      imagen:
+        type: string
+      name:
+        type: string
+      rol:
+        type: string
+    type: object
+  variedades_carolina_src_currency_DTOs.LatestRateDTO:
+    properties:
+      actualizada:
+        type: string
+      fecha:
+        type: string
+      fuente:
+        type: string
+      id:
+        type: string
+      moneda:
+        type: string
+      promedio:
+        type: number
+    type: object
+  variedades_carolina_src_currency_DTOs.PaginatedRatesResponseDTO:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/variedades_carolina_src_currency_DTOs.RateItemDTO'
+        type: array
+      meta:
+        $ref: '#/definitions/variedades_carolina_src_currency_DTOs.RatesPaginationMeta'
+    type: object
+  variedades_carolina_src_currency_DTOs.RateItemDTO:
+    properties:
+      actualizada:
+        type: string
+      fecha:
+        type: string
+      fuente:
+        type: string
+      id:
+        type: string
+      moneda:
+        type: string
+      promedio:
+        type: number
+    type: object
+  variedades_carolina_src_currency_DTOs.RatesPaginationMeta:
+    properties:
+      current_page:
+        type: integer
+      limit:
+        type: integer
+      page_items_count:
+        type: integer
+      total_items:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  variedades_carolina_src_errors.HttpError:
+    properties:
+      codigo:
+        type: string
+      detail:
+        type: string
+    type: object
+  variedades_carolina_src_inventory_DTOs.AlertCount:
     properties:
       alert:
         type: integer
     type: object
-  DTOs.AllMovimients:
+  variedades_carolina_src_inventory_DTOs.AllMovimients:
     properties:
       id:
         type: string
       nombre:
         type: string
     type: object
-  DTOs.CreateCategories:
+  variedades_carolina_src_inventory_DTOs.CreateCategories:
     properties:
       nombre:
         type: string
     required:
     - nombre
     type: object
-  DTOs.CreateMeasurentUnit:
+  variedades_carolina_src_inventory_DTOs.CreateMeasurentUnit:
     properties:
       abreviatura:
         type: string
@@ -32,9 +141,44 @@ definitions:
     - codigo
     - nombre
     type: object
-  DTOs.CreateMovementDTO:
+  variedades_carolina_src_inventory_DTOs.CreateMovementDTO:
+    properties:
+      cantidad:
+        type: integer
+      cantidad_minima:
+        type: integer
+      descripcion:
+        type: string
+      descripcion_producto:
+        type: string
+      id_categoria:
+        type: string
+      id_medida:
+        type: string
+      id_producto:
+        type: string
+      id_tipo_movimiento:
+        type: string
+      id_usuario:
+        type: string
+      imagen:
+        $ref: '#/definitions/multipart.FileHeader'
+      iva:
+        type: string
+      nombre:
+        type: string
+      porcentaje_ganancia:
+        type: number
+      precio_compra:
+        type: number
+      product_codigo_barra:
+        type: string
+    required:
+    - cantidad
+    - id_tipo_movimiento
+    - id_usuario
     type: object
-  DTOs.GetInventoryCatalog:
+  variedades_carolina_src_inventory_DTOs.GetInventoryCatalog:
     properties:
       cantidad:
         type: integer
@@ -57,7 +201,7 @@ definitions:
       product_codigo_barra:
         type: string
     type: object
-  DTOs.HistoryItemDTO:
+  variedades_carolina_src_inventory_DTOs.HistoryItemDTO:
     properties:
       cantidad:
         type: integer
@@ -84,7 +228,7 @@ definitions:
             type: string
         type: object
     type: object
-  DTOs.HistoryPaginationMeta:
+  variedades_carolina_src_inventory_DTOs.HistoryPaginationMeta:
     properties:
       current_page:
         type: integer
@@ -97,22 +241,7 @@ definitions:
       total_pages:
         type: integer
     type: object
-  DTOs.LatestRateDTO:
-    properties:
-      actualizada:
-        type: string
-      fecha:
-        type: string
-      fuente:
-        type: string
-      id:
-        type: string
-      moneda:
-        type: string
-      promedio:
-        type: number
-    type: object
-  DTOs.ListCatalogComplete:
+  variedades_carolina_src_inventory_DTOs.ListCatalogComplete:
     properties:
       more:
         type: boolean
@@ -120,17 +249,17 @@ definitions:
         type: string
       products:
         items:
-          $ref: '#/definitions/DTOs.GetInventoryCatalog'
+          $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.GetInventoryCatalog'
         type: array
     type: object
-  DTOs.ListCategories:
+  variedades_carolina_src_inventory_DTOs.ListCategories:
     properties:
       id:
         type: string
       nombre:
         type: string
     type: object
-  DTOs.ListCategoriesCount:
+  variedades_carolina_src_inventory_DTOs.ListCategoriesCount:
     properties:
       cantidad:
         type: integer
@@ -139,7 +268,7 @@ definitions:
       nombre:
         type: string
     type: object
-  DTOs.ListInventory:
+  variedades_carolina_src_inventory_DTOs.ListInventory:
     properties:
       borrado:
         type: boolean
@@ -172,14 +301,14 @@ definitions:
       ultimo_movimiento:
         type: boolean
     type: object
-  DTOs.ListIva:
+  variedades_carolina_src_inventory_DTOs.ListIva:
     properties:
       id:
         type: string
       iva:
         type: integer
     type: object
-  DTOs.ListMeasurentUnit:
+  variedades_carolina_src_inventory_DTOs.ListMeasurentUnit:
     properties:
       abreviatura:
         type: string
@@ -188,81 +317,23 @@ definitions:
       nombre:
         type: string
     type: object
-  DTOs.LoginResponseUser:
-    properties:
-      expireIn:
-        type: string
-      token:
-        type: string
-      tokentype:
-        type: string
-      user:
-        $ref: '#/definitions/DTOs.Userdata'
-    type: object
-  DTOs.LoginUserEntrydata:
-    properties:
-      email:
-        type: string
-      password:
-        type: string
-    required:
-    - email
-    - password
-    type: object
-  DTOs.PaginatedHistoryResponseDTO:
+  variedades_carolina_src_inventory_DTOs.PaginatedHistoryResponseDTO:
     properties:
       data:
         items:
-          $ref: '#/definitions/DTOs.HistoryItemDTO'
+          $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.HistoryItemDTO'
         type: array
       meta:
-        $ref: '#/definitions/DTOs.HistoryPaginationMeta'
+        $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.HistoryPaginationMeta'
     type: object
-  DTOs.PaginatedRatesResponseDTO:
-    properties:
-      data:
-        items:
-          $ref: '#/definitions/DTOs.RateItemDTO'
-        type: array
-      meta:
-        $ref: '#/definitions/DTOs.RatesPaginationMeta'
-    type: object
-  DTOs.RateItemDTO:
-    properties:
-      actualizada:
-        type: string
-      fecha:
-        type: string
-      fuente:
-        type: string
-      id:
-        type: string
-      moneda:
-        type: string
-      promedio:
-        type: number
-    type: object
-  DTOs.RatesPaginationMeta:
-    properties:
-      current_page:
-        type: integer
-      limit:
-        type: integer
-      page_items_count:
-        type: integer
-      total_items:
-        type: integer
-      total_pages:
-        type: integer
-    type: object
-  DTOs.UpdateCategories:
+  variedades_carolina_src_inventory_DTOs.UpdateCategories:
     properties:
       nombre:
         type: string
     required:
     - nombre
     type: object
-  DTOs.UpdateMeasurentUnit:
+  variedades_carolina_src_inventory_DTOs.UpdateMeasurentUnit:
     properties:
       abreviatura:
         type: string
@@ -271,33 +342,34 @@ definitions:
       nombre:
         type: string
     type: object
-  DTOs.UpdateMinimum:
+  variedades_carolina_src_inventory_DTOs.UpdateMinimum:
     properties:
       minimum_cash:
         type: number
     required:
     - minimum_cash
     type: object
-  DTOs.UpdateProduct:
-    type: object
-  DTOs.Userdata:
+  variedades_carolina_src_inventory_DTOs.UpdateProduct:
     properties:
-      email:
+      cantidad_minima:
+        type: integer
+      categoria:
         type: string
-      id:
+      descripcion:
         type: string
       imagen:
+        $ref: '#/definitions/multipart.FileHeader'
+      iva:
         type: string
-      name:
+      medida:
         type: string
-      rol:
+      nombre:
         type: string
-    type: object
-  errorHttp.HttpError:
-    properties:
-      codigo:
-        type: string
-      detail:
+      porcentaje_ganancia:
+        type: number
+      precio_compra:
+        type: number
+      product_codigo_barra:
         type: string
     type: object
 info:
@@ -324,22 +396,22 @@ paths:
         name: userdata
         required: true
         schema:
-          $ref: '#/definitions/DTOs.LoginUserEntrydata'
+          $ref: '#/definitions/variedades_carolina_src_auth_DTOs.LoginUserEntrydata'
       produces:
       - application/json
       responses:
         "200":
           description: ok
           schema:
-            $ref: '#/definitions/DTOs.LoginResponseUser'
+            $ref: '#/definitions/variedades_carolina_src_auth_DTOs.LoginResponseUser'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       summary: Login users get the JWT token
       tags:
       - auth
@@ -354,7 +426,7 @@ paths:
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       summary: Logout user
       tags:
       - auth
@@ -368,15 +440,15 @@ paths:
         "200":
           description: ok
           schema:
-            $ref: '#/definitions/DTOs.Userdata'
+            $ref: '#/definitions/variedades_carolina_src_auth_DTOs.Userdata'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Get the authenticated user
@@ -417,15 +489,15 @@ paths:
         "200":
           description: ok
           schema:
-            $ref: '#/definitions/DTOs.PaginatedRatesResponseDTO'
+            $ref: '#/definitions/variedades_carolina_src_currency_DTOs.PaginatedRatesResponseDTO'
         "400":
           description: bad request
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Get the currency rate history.
@@ -438,7 +510,7 @@ paths:
         "200":
           description: La tasa no sufrió cambios
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "201":
           description: Tasa creada
         "204":
@@ -446,11 +518,11 @@ paths:
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "502":
           description: API de tasas no disponible
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Create or update the official currency rate.
@@ -466,15 +538,15 @@ paths:
         "200":
           description: ok
           schema:
-            $ref: '#/definitions/DTOs.LatestRateDTO'
+            $ref: '#/definitions/variedades_carolina_src_currency_DTOs.LatestRateDTO'
         "404":
           description: No hay tasas registradas
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Get the latest currency rates.
@@ -490,12 +562,12 @@ paths:
           description: ok
           schema:
             items:
-              $ref: '#/definitions/DTOs.ListCategories'
+              $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.ListCategories'
             type: array
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Categories
@@ -511,18 +583,18 @@ paths:
         name: dataCategorie
         required: true
         schema:
-          $ref: '#/definitions/DTOs.CreateCategories'
+          $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.CreateCategories'
       produces:
       - application/json
       responses:
         "201":
           description: created
           schema:
-            $ref: '#/definitions/DTOs.ListCategories'
+            $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.ListCategories'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       tags:
@@ -537,12 +609,12 @@ paths:
           description: ok
           schema:
             items:
-              $ref: '#/definitions/DTOs.ListCategoriesCount'
+              $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.ListCategoriesCount'
             type: array
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Categories Count
@@ -565,7 +637,7 @@ paths:
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       tags:
@@ -585,14 +657,14 @@ paths:
         name: dataCategorie
         required: true
         schema:
-          $ref: '#/definitions/DTOs.UpdateCategories'
+          $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.UpdateCategories'
       responses:
         "204":
           description: no content
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       tags:
@@ -631,19 +703,19 @@ paths:
         "200":
           description: ok
           schema:
-            $ref: '#/definitions/DTOs.PaginatedHistoryResponseDTO'
+            $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.PaginatedHistoryResponseDTO'
         "400":
           description: bad request
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "422":
           description: Unprocessable Content
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Get historial records.
@@ -659,12 +731,12 @@ paths:
           description: ok
           schema:
             items:
-              $ref: '#/definitions/DTOs.ListIva'
+              $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.ListIva'
             type: array
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: IVA rates
@@ -680,12 +752,12 @@ paths:
           description: ok
           schema:
             items:
-              $ref: '#/definitions/DTOs.ListMeasurentUnit'
+              $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.ListMeasurentUnit'
             type: array
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Measurement units
@@ -701,18 +773,18 @@ paths:
         name: dataMeasurent
         required: true
         schema:
-          $ref: '#/definitions/DTOs.CreateMeasurentUnit'
+          $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.CreateMeasurentUnit'
       produces:
       - application/json
       responses:
         "201":
           description: created
           schema:
-            $ref: '#/definitions/DTOs.ListMeasurentUnit'
+            $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.ListMeasurentUnit'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Measurement units
@@ -735,7 +807,7 @@ paths:
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       tags:
@@ -755,14 +827,14 @@ paths:
         name: dataCategorie
         required: true
         schema:
-          $ref: '#/definitions/DTOs.UpdateMeasurentUnit'
+          $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.UpdateMeasurentUnit'
       responses:
         "204":
           description: no content
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       tags:
@@ -776,11 +848,11 @@ paths:
         "200":
           description: ok
           schema:
-            $ref: '#/definitions/DTOs.AllMovimients'
+            $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.AllMovimients'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Get moviments.
@@ -796,7 +868,7 @@ paths:
         name: data
         required: true
         schema:
-          $ref: '#/definitions/DTOs.CreateMovementDTO'
+          $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.CreateMovementDTO'
       produces:
       - application/json
       responses:
@@ -805,19 +877,19 @@ paths:
         "400":
           description: bad request
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "404":
           description: not found
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "422":
           description: Unprocessable Content
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Execute moviments.
@@ -852,15 +924,15 @@ paths:
         "200":
           description: ok
           schema:
-            $ref: '#/definitions/DTOs.ListCatalogComplete'
+            $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.ListCatalogComplete'
         "400":
           description: bad request
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Get a products.
@@ -883,11 +955,11 @@ paths:
         "400":
           description: bad request
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Delete a product by ID.
@@ -907,15 +979,15 @@ paths:
         "200":
           description: ok
           schema:
-            $ref: '#/definitions/DTOs.ListInventory'
+            $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.ListInventory'
         "400":
           description: bad request
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Get a product by ID.
@@ -936,7 +1008,7 @@ paths:
         name: productData
         required: true
         schema:
-          $ref: '#/definitions/DTOs.UpdateProduct'
+          $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.UpdateProduct'
       produces:
       - application/json
       responses:
@@ -945,11 +1017,11 @@ paths:
         "400":
           description: bad request
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Update a product by ID.
@@ -964,11 +1036,11 @@ paths:
         "200":
           description: ok
           schema:
-            $ref: '#/definitions/DTOs.AlertCount'
+            $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.AlertCount'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Get products minimum.
@@ -989,12 +1061,12 @@ paths:
           description: ok
           schema:
             items:
-              $ref: '#/definitions/DTOs.ListInventory'
+              $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.ListInventory'
             type: array
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Search a product by ID.
@@ -1009,11 +1081,11 @@ paths:
         "200":
           description: ok
           schema:
-            $ref: '#/definitions/DTOs.ListMeasurentUnit'
+            $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.ListMeasurentUnit'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Minimum cash.
@@ -1035,7 +1107,7 @@ paths:
         name: dataCash
         required: true
         schema:
-          $ref: '#/definitions/DTOs.UpdateMinimum'
+          $ref: '#/definitions/variedades_carolina_src_inventory_DTOs.UpdateMinimum'
       produces:
       - application/json
       responses:
@@ -1044,11 +1116,11 @@ paths:
         "400":
           description: bad request
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
         "500":
           description: Internal server error
           schema:
-            $ref: '#/definitions/errorHttp.HttpError'
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
       security:
       - BearerAuth: []
       summary: Minimum cash.

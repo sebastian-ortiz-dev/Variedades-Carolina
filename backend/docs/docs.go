@@ -44,7 +44,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/DTOs.LoginUserEntrydata"
+                            "$ref": "#/definitions/variedades_carolina_src_auth_DTOs.LoginUserEntrydata"
                         }
                     }
                 ],
@@ -52,19 +52,19 @@ const docTemplate = `{
                     "200": {
                         "description": "ok",
                         "schema": {
-                            "$ref": "#/definitions/DTOs.LoginResponseUser"
+                            "$ref": "#/definitions/variedades_carolina_src_auth_DTOs.LoginResponseUser"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -87,7 +87,7 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -112,19 +112,19 @@ const docTemplate = `{
                     "200": {
                         "description": "ok",
                         "schema": {
-                            "$ref": "#/definitions/DTOs.Userdata"
+                            "$ref": "#/definitions/variedades_carolina_src_auth_DTOs.Userdata"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -188,19 +188,19 @@ const docTemplate = `{
                     "200": {
                         "description": "ok",
                         "schema": {
-                            "$ref": "#/definitions/DTOs.PaginatedRatesResponseDTO"
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.PaginatedRatesResponseDTO"
                         }
                     },
                     "400": {
                         "description": "bad request",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -220,7 +220,7 @@ const docTemplate = `{
                     "200": {
                         "description": "La tasa no sufrió cambios",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "201": {
@@ -232,13 +232,13 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "502": {
                         "description": "API de tasas no disponible",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -263,19 +263,19 @@ const docTemplate = `{
                     "200": {
                         "description": "ok",
                         "schema": {
-                            "$ref": "#/definitions/DTOs.LatestRateDTO"
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.LatestRateDTO"
                         }
                     },
                     "404": {
                         "description": "No hay tasas registradas",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -302,14 +302,14 @@ const docTemplate = `{
                         "schema": {
                             "type": "array",
                             "items": {
-                                "$ref": "#/definitions/DTOs.ListCategories"
+                                "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.ListCategories"
                             }
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -337,7 +337,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/DTOs.CreateCategories"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.CreateCategories"
                         }
                     }
                 ],
@@ -345,13 +345,13 @@ const docTemplate = `{
                     "201": {
                         "description": "created",
                         "schema": {
-                            "$ref": "#/definitions/DTOs.ListCategories"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.ListCategories"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -378,14 +378,14 @@ const docTemplate = `{
                         "schema": {
                             "type": "array",
                             "items": {
-                                "$ref": "#/definitions/DTOs.ListCategoriesCount"
+                                "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.ListCategoriesCount"
                             }
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -421,7 +421,7 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -453,7 +453,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/DTOs.UpdateCategories"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.UpdateCategories"
                         }
                     }
                 ],
@@ -464,7 +464,7 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -528,25 +528,25 @@ const docTemplate = `{
                     "200": {
                         "description": "ok",
                         "schema": {
-                            "$ref": "#/definitions/DTOs.PaginatedHistoryResponseDTO"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.PaginatedHistoryResponseDTO"
                         }
                     },
                     "400": {
                         "description": "bad request",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "422": {
                         "description": "Unprocessable Content",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -573,14 +573,14 @@ const docTemplate = `{
                         "schema": {
                             "type": "array",
                             "items": {
-                                "$ref": "#/definitions/DTOs.ListIva"
+                                "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.ListIva"
                             }
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -607,14 +607,14 @@ const docTemplate = `{
                         "schema": {
                             "type": "array",
                             "items": {
-                                "$ref": "#/definitions/DTOs.ListMeasurentUnit"
+                                "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.ListMeasurentUnit"
                             }
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -643,7 +643,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/DTOs.CreateMeasurentUnit"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.CreateMeasurentUnit"
                         }
                     }
                 ],
@@ -651,13 +651,13 @@ const docTemplate = `{
                     "201": {
                         "description": "created",
                         "schema": {
-                            "$ref": "#/definitions/DTOs.ListMeasurentUnit"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.ListMeasurentUnit"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -693,7 +693,7 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -725,7 +725,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/DTOs.UpdateMeasurentUnit"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.UpdateMeasurentUnit"
                         }
                     }
                 ],
@@ -736,7 +736,7 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -761,13 +761,13 @@ const docTemplate = `{
                     "200": {
                         "description": "ok",
                         "schema": {
-                            "$ref": "#/definitions/DTOs.AllMovimients"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.AllMovimients"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -796,7 +796,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/DTOs.CreateMovementDTO"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.CreateMovementDTO"
                         }
                     }
                 ],
@@ -807,25 +807,25 @@ const docTemplate = `{
                     "400": {
                         "description": "bad request",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "404": {
                         "description": "not found",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "422": {
                         "description": "Unprocessable Content",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -882,19 +882,19 @@ const docTemplate = `{
                     "200": {
                         "description": "ok",
                         "schema": {
-                            "$ref": "#/definitions/DTOs.ListCatalogComplete"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.ListCatalogComplete"
                         }
                     },
                     "400": {
                         "description": "bad request",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -919,13 +919,13 @@ const docTemplate = `{
                     "200": {
                         "description": "ok",
                         "schema": {
-                            "$ref": "#/definitions/DTOs.AlertCount"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.AlertCount"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -960,14 +960,14 @@ const docTemplate = `{
                         "schema": {
                             "type": "array",
                             "items": {
-                                "$ref": "#/definitions/DTOs.ListInventory"
+                                "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.ListInventory"
                             }
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -1001,19 +1001,19 @@ const docTemplate = `{
                     "200": {
                         "description": "ok",
                         "schema": {
-                            "$ref": "#/definitions/DTOs.ListInventory"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.ListInventory"
                         }
                     },
                     "400": {
                         "description": "bad request",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -1048,13 +1048,13 @@ const docTemplate = `{
                     "400": {
                         "description": "bad request",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -1090,7 +1090,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/DTOs.UpdateProduct"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.UpdateProduct"
                         }
                     }
                 ],
@@ -1101,13 +1101,13 @@ const docTemplate = `{
                     "400": {
                         "description": "bad request",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -1132,13 +1132,13 @@ const docTemplate = `{
                     "200": {
                         "description": "ok",
                         "schema": {
-                            "$ref": "#/definitions/DTOs.ListMeasurentUnit"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.ListMeasurentUnit"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -1176,7 +1176,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/DTOs.UpdateMinimum"
+                            "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.UpdateMinimum"
                         }
                     }
                 ],
@@ -1187,13 +1187,13 @@ const docTemplate = `{
                     "400": {
                         "description": "bad request",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "$ref": "#/definitions/errorHttp.HttpError"
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
                     }
                 }
@@ -1201,7 +1201,174 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "DTOs.AlertCount": {
+        "multipart.FileHeader": {
+            "type": "object",
+            "properties": {
+                "filename": {
+                    "type": "string"
+                },
+                "header": {
+                    "$ref": "#/definitions/textproto.MIMEHeader"
+                },
+                "size": {
+                    "type": "integer",
+                    "format": "int64"
+                }
+            }
+        },
+        "textproto.MIMEHeader": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                }
+            }
+        },
+        "variedades_carolina_src_auth_DTOs.LoginResponseUser": {
+            "type": "object",
+            "properties": {
+                "expireIn": {
+                    "type": "string"
+                },
+                "token": {
+                    "type": "string"
+                },
+                "tokentype": {
+                    "type": "string"
+                },
+                "user": {
+                    "$ref": "#/definitions/variedades_carolina_src_auth_DTOs.Userdata"
+                }
+            }
+        },
+        "variedades_carolina_src_auth_DTOs.LoginUserEntrydata": {
+            "type": "object",
+            "required": [
+                "email",
+                "password"
+            ],
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "variedades_carolina_src_auth_DTOs.Userdata": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "imagen": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "rol": {
+                    "type": "string"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.LatestRateDTO": {
+            "type": "object",
+            "properties": {
+                "actualizada": {
+                    "type": "string"
+                },
+                "fecha": {
+                    "type": "string"
+                },
+                "fuente": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "moneda": {
+                    "type": "string"
+                },
+                "promedio": {
+                    "type": "number"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.PaginatedRatesResponseDTO": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.RateItemDTO"
+                    }
+                },
+                "meta": {
+                    "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.RatesPaginationMeta"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.RateItemDTO": {
+            "type": "object",
+            "properties": {
+                "actualizada": {
+                    "type": "string"
+                },
+                "fecha": {
+                    "type": "string"
+                },
+                "fuente": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "moneda": {
+                    "type": "string"
+                },
+                "promedio": {
+                    "type": "number"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.RatesPaginationMeta": {
+            "type": "object",
+            "properties": {
+                "current_page": {
+                    "type": "integer"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "page_items_count": {
+                    "type": "integer"
+                },
+                "total_items": {
+                    "type": "integer"
+                },
+                "total_pages": {
+                    "type": "integer"
+                }
+            }
+        },
+        "variedades_carolina_src_errors.HttpError": {
+            "type": "object",
+            "properties": {
+                "codigo": {
+                    "type": "string"
+                },
+                "detail": {
+                    "type": "string"
+                }
+            }
+        },
+        "variedades_carolina_src_inventory_DTOs.AlertCount": {
             "type": "object",
             "properties": {
                 "alert": {
@@ -1209,7 +1376,7 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.AllMovimients": {
+        "variedades_carolina_src_inventory_DTOs.AllMovimients": {
             "type": "object",
             "properties": {
                 "id": {
@@ -1220,7 +1387,7 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.CreateCategories": {
+        "variedades_carolina_src_inventory_DTOs.CreateCategories": {
             "type": "object",
             "required": [
                 "nombre"
@@ -1231,7 +1398,7 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.CreateMeasurentUnit": {
+        "variedades_carolina_src_inventory_DTOs.CreateMeasurentUnit": {
             "type": "object",
             "required": [
                 "abreviatura",
@@ -1250,10 +1417,62 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.CreateMovementDTO": {
-            "type": "object"
+        "variedades_carolina_src_inventory_DTOs.CreateMovementDTO": {
+            "type": "object",
+            "required": [
+                "cantidad",
+                "id_tipo_movimiento",
+                "id_usuario"
+            ],
+            "properties": {
+                "cantidad": {
+                    "type": "integer"
+                },
+                "cantidad_minima": {
+                    "type": "integer"
+                },
+                "descripcion": {
+                    "type": "string"
+                },
+                "descripcion_producto": {
+                    "type": "string"
+                },
+                "id_categoria": {
+                    "type": "string"
+                },
+                "id_medida": {
+                    "type": "string"
+                },
+                "id_producto": {
+                    "type": "string"
+                },
+                "id_tipo_movimiento": {
+                    "type": "string"
+                },
+                "id_usuario": {
+                    "type": "string"
+                },
+                "imagen": {
+                    "$ref": "#/definitions/multipart.FileHeader"
+                },
+                "iva": {
+                    "type": "string"
+                },
+                "nombre": {
+                    "type": "string"
+                },
+                "porcentaje_ganancia": {
+                    "type": "number"
+                },
+                "precio_compra": {
+                    "type": "number"
+                },
+                "product_codigo_barra": {
+                    "type": "string"
+                }
+            }
         },
-        "DTOs.GetInventoryCatalog": {
+        "variedades_carolina_src_inventory_DTOs.GetInventoryCatalog": {
             "type": "object",
             "properties": {
                 "cantidad": {
@@ -1288,7 +1507,7 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.HistoryItemDTO": {
+        "variedades_carolina_src_inventory_DTOs.HistoryItemDTO": {
             "type": "object",
             "properties": {
                 "cantidad": {
@@ -1330,7 +1549,7 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.HistoryPaginationMeta": {
+        "variedades_carolina_src_inventory_DTOs.HistoryPaginationMeta": {
             "type": "object",
             "properties": {
                 "current_page": {
@@ -1350,30 +1569,7 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.LatestRateDTO": {
-            "type": "object",
-            "properties": {
-                "actualizada": {
-                    "type": "string"
-                },
-                "fecha": {
-                    "type": "string"
-                },
-                "fuente": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "moneda": {
-                    "type": "string"
-                },
-                "promedio": {
-                    "type": "number"
-                }
-            }
-        },
-        "DTOs.ListCatalogComplete": {
+        "variedades_carolina_src_inventory_DTOs.ListCatalogComplete": {
             "type": "object",
             "properties": {
                 "more": {
@@ -1385,12 +1581,12 @@ const docTemplate = `{
                 "products": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/DTOs.GetInventoryCatalog"
+                        "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.GetInventoryCatalog"
                     }
                 }
             }
         },
-        "DTOs.ListCategories": {
+        "variedades_carolina_src_inventory_DTOs.ListCategories": {
             "type": "object",
             "properties": {
                 "id": {
@@ -1401,7 +1597,7 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.ListCategoriesCount": {
+        "variedades_carolina_src_inventory_DTOs.ListCategoriesCount": {
             "type": "object",
             "properties": {
                 "cantidad": {
@@ -1415,7 +1611,7 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.ListInventory": {
+        "variedades_carolina_src_inventory_DTOs.ListInventory": {
             "type": "object",
             "properties": {
                 "borrado": {
@@ -1465,7 +1661,7 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.ListIva": {
+        "variedades_carolina_src_inventory_DTOs.ListIva": {
             "type": "object",
             "properties": {
                 "id": {
@@ -1476,7 +1672,7 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.ListMeasurentUnit": {
+        "variedades_carolina_src_inventory_DTOs.ListMeasurentUnit": {
             "type": "object",
             "properties": {
                 "abreviatura": {
@@ -1490,110 +1686,21 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.LoginResponseUser": {
-            "type": "object",
-            "properties": {
-                "expireIn": {
-                    "type": "string"
-                },
-                "token": {
-                    "type": "string"
-                },
-                "tokentype": {
-                    "type": "string"
-                },
-                "user": {
-                    "$ref": "#/definitions/DTOs.Userdata"
-                }
-            }
-        },
-        "DTOs.LoginUserEntrydata": {
-            "type": "object",
-            "required": [
-                "email",
-                "password"
-            ],
-            "properties": {
-                "email": {
-                    "type": "string"
-                },
-                "password": {
-                    "type": "string"
-                }
-            }
-        },
-        "DTOs.PaginatedHistoryResponseDTO": {
+        "variedades_carolina_src_inventory_DTOs.PaginatedHistoryResponseDTO": {
             "type": "object",
             "properties": {
                 "data": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/DTOs.HistoryItemDTO"
+                        "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.HistoryItemDTO"
                     }
                 },
                 "meta": {
-                    "$ref": "#/definitions/DTOs.HistoryPaginationMeta"
+                    "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.HistoryPaginationMeta"
                 }
             }
         },
-        "DTOs.PaginatedRatesResponseDTO": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/DTOs.RateItemDTO"
-                    }
-                },
-                "meta": {
-                    "$ref": "#/definitions/DTOs.RatesPaginationMeta"
-                }
-            }
-        },
-        "DTOs.RateItemDTO": {
-            "type": "object",
-            "properties": {
-                "actualizada": {
-                    "type": "string"
-                },
-                "fecha": {
-                    "type": "string"
-                },
-                "fuente": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "moneda": {
-                    "type": "string"
-                },
-                "promedio": {
-                    "type": "number"
-                }
-            }
-        },
-        "DTOs.RatesPaginationMeta": {
-            "type": "object",
-            "properties": {
-                "current_page": {
-                    "type": "integer"
-                },
-                "limit": {
-                    "type": "integer"
-                },
-                "page_items_count": {
-                    "type": "integer"
-                },
-                "total_items": {
-                    "type": "integer"
-                },
-                "total_pages": {
-                    "type": "integer"
-                }
-            }
-        },
-        "DTOs.UpdateCategories": {
+        "variedades_carolina_src_inventory_DTOs.UpdateCategories": {
             "type": "object",
             "required": [
                 "nombre"
@@ -1604,7 +1711,7 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.UpdateMeasurentUnit": {
+        "variedades_carolina_src_inventory_DTOs.UpdateMeasurentUnit": {
             "type": "object",
             "properties": {
                 "abreviatura": {
@@ -1618,7 +1725,7 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.UpdateMinimum": {
+        "variedades_carolina_src_inventory_DTOs.UpdateMinimum": {
             "type": "object",
             "required": [
                 "minimum_cash"
@@ -1629,36 +1736,37 @@ const docTemplate = `{
                 }
             }
         },
-        "DTOs.UpdateProduct": {
-            "type": "object"
-        },
-        "DTOs.Userdata": {
+        "variedades_carolina_src_inventory_DTOs.UpdateProduct": {
             "type": "object",
             "properties": {
-                "email": {
+                "cantidad_minima": {
+                    "type": "integer"
+                },
+                "categoria": {
                     "type": "string"
                 },
-                "id": {
+                "descripcion": {
                     "type": "string"
                 },
                 "imagen": {
+                    "$ref": "#/definitions/multipart.FileHeader"
+                },
+                "iva": {
                     "type": "string"
                 },
-                "name": {
+                "medida": {
                     "type": "string"
                 },
-                "rol": {
-                    "type": "string"
-                }
-            }
-        },
-        "errorHttp.HttpError": {
-            "type": "object",
-            "properties": {
-                "codigo": {
+                "nombre": {
                     "type": "string"
                 },
-                "detail": {
+                "porcentaje_ganancia": {
+                    "type": "number"
+                },
+                "precio_compra": {
+                    "type": "number"
+                },
+                "product_codigo_barra": {
                     "type": "string"
                 }
             }

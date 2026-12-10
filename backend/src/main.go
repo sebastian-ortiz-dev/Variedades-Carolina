@@ -1,15 +1,16 @@
 package main
 
 import (
+	"log"
 	"os"
 	"path/filepath"
-
-	"github.com/joho/godotenv"
 	"variedades_carolina/src/auth/routes"
 	"variedades_carolina/src/config"
-	"variedades_carolina/src/inventory/routes"
+	"variedades_carolina/src/cron"
 	"variedades_carolina/src/currency/routes"
+	"variedades_carolina/src/inventory/routes"
 	"variedades_carolina/src/middlewares"
+	"github.com/joho/godotenv"
 )
 
 // @title           API de Variedades Carolina
@@ -74,10 +75,16 @@ func main() {
 		routesLogin.RegisterMe(v1)
 	}
 
+	cron, err := cron.JobRate()
+	if err != nil{
+		log.Fatalf("Error iniciando el cron %v", err)
+	}
+
 	// expose static files
 	r.Static("/uploads", "./uploads")
 
 	// run application
 	r.Run(":8082")
+	defer cron.Shutdown()
 	defer config.Poolglobal.Getpool().Close()
 }
