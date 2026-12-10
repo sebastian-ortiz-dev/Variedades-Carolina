@@ -9,4 +9,5 @@ import (
 func RegisterRates(groupRates *gin.RouterGroup){
 	groupRates.GET("/rates/latest", handlers.GetLatestRate)
 	groupRates.GET("/rates", handlers.GetRatesHistory)
+	groupRates.POST("/rates", handlers.CreateRate)
 }

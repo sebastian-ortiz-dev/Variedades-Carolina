@@ -2,11 +2,15 @@ package repository
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 	"variedades_carolina/src/config"
 	"variedades_carolina/src/currency/DTOs"
 	"variedades_carolina/src/currency/models"
+
+	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
 )
 
 func GetLatestRate(ctx context.Context, moneda string) (*models.HistorialTasas, error) {
@@ -127,7 +131,101 @@ func ListRates(ctx context.Context, data *DTOs.RatesQueryFilterDTO, offset int) 
 	return &records, nil
 }
 
-func UpsertRate(ctx context.Context, data *DTOs.CreateRateDTO) (*models.HistorialTasas, error) {
-	// TODO: implementar
-	panic("not implemented")
+type RateUpsertResult int
+
+const (
+	RateCreated RateUpsertResult = iota
+	RateUpdated
+	RateUnchanged
+)
+
+func UpsertRate(ctx context.Context, data *DTOs.RateGetDTO) (*models.HistorialTasas, RateUpsertResult, error) {
+	db := config.Poolglobal
+	pool := db.Getpool()
+
+	tx, err := pool.Begin(ctx)
+	if err != nil {
+		return nil, 0, err
+	}
+	defer tx.Rollback(ctx)
+
+	sqlSelect := `SELECT id_tasa, id_tasas_visual, moneda, promedio, fuente, fecha_tasa, ultima_actualizacion
+	FROM currency.historial_tasas
+	WHERE fecha_tasa = $1 AND moneda = $2 AND fuente = $3
+	FOR UPDATE`
+
+	var tasa models.HistorialTasas
+	err = tx.QueryRow(ctx, sqlSelect, data.FechaActualizacion, data.Moneda, data.Fuente).Scan(
+		&tasa.Id,
+		&tasa.IdTasasVisual,
+		&tasa.Moneda,
+		&tasa.Promedio,
+		&tasa.Fuente,
+		&tasa.FechaTasa,
+		&tasa.UltimaActualizacion,
+	)
+
+	if errors.Is(err, pgx.ErrNoRows) {
+		sqlCreate := `INSERT INTO currency.historial_tasas (id_tasas_visual, moneda, promedio, fuente, fecha_tasa, ultima_actualizacion)
+		VALUES ($1, $2, $3, $4, $5, $6)
+		RETURNING id_tasa, id_tasas_visual, moneda, promedio, fuente, fecha_tasa, ultima_actualizacion`
+
+		err = tx.QueryRow(ctx, sqlCreate, uuid.New().String(), data.Moneda, data.Promedio, data.Fuente, data.FechaActualizacion, data.FechaActualizacion).Scan(
+			&tasa.Id,
+			&tasa.IdTasasVisual,
+			&tasa.Moneda,
+			&tasa.Promedio,
+			&tasa.Fuente,
+			&tasa.FechaTasa,
+			&tasa.UltimaActualizacion,
+		)
+
+		if err != nil {
+			return nil, 0, err
+		}
+
+		if err := tx.Commit(ctx); err != nil {
+			return nil, 0, err
+		}
+
+		return &tasa, RateCreated, nil
+	}
+
+	if err != nil {
+		return nil, 0, err
+	}
+
+	if tasa.Promedio == data.Promedio {
+		if err := tx.Commit(ctx); err != nil {
+			return nil, 0, err
+		}
+
+		return &tasa, RateUnchanged, nil
+	}
+
+	sqlUpdate := `UPDATE currency.historial_tasas SET promedio = $1, ultima_actualizacion = $2
+	WHERE id_tasa = $3
+	RETURNING id_tasa, id_tasas_visual, moneda, promedio, fuente, fecha_tasa, ultima_actualizacion`
+
+	err = tx.QueryRow(ctx, sqlUpdate, data.Promedio, data.FechaActualizacion, tasa.Id).Scan(
+		&tasa.Id,
+		&tasa.IdTasasVisual,
+		&tasa.Moneda,
+		&tasa.Promedio,
+		&tasa.Fuente,
+		&tasa.FechaTasa,
+		&tasa.UltimaActualizacion,
+	)
+
+	if err != nil {
+		return nil, 0, err
+	}
+
+	if err := tx.Commit(ctx); err != nil {
+		return nil, 0, err
+	}
+
+	return &tasa, RateUpdated, nil
 }
+
+

@@ -1,6 +1,8 @@
 package DTOs
 
-import "time"
+import (
+	"time"
+)
 
 type RatesQueryFilterDTO struct {
 	Page     	 int    `form:"page" binding:"required,min=1"`
@@ -9,13 +11,6 @@ type RatesQueryFilterDTO struct {
 	ToDate       string `form:"to" binding:"required"`
 	Q 			 string `form:"q"`
 	Moneda   	 string `form:"moneda"`
-}
-
-type CreateRateDTO struct {
-	Fecha    string  `json:"fecha" binding:"required"`
-	Moneda   string  `json:"moneda" binding:"required"`
-	Fuente   string  `json:"fuente"`
-	Promedio float64 `json:"promedio" binding:"required"`
 }
 
 type LatestRateDTO struct {
@@ -34,6 +29,21 @@ type RateItemDTO struct {
 	Promedio    float64   `json:"promedio"`
 	Fecha       time.Time `json:"fecha"`
 	Actualizada time.Time `json:"actualizada"`
+}
+
+type RateGetStatusDTO struct {
+	Estado      string    		 `json:"estado"`
+	Aleatorio	int64			 `json:"aleatorio"`
+}
+
+type RateGetDTO struct {
+	Moneda      string    		 `json:"moneda"`
+	Fuente      string    		 `json:"fuente"`
+	Promedio    float64   		 `json:"promedio"`
+	Nombre		string			 `json:"nombre"`
+	Venta		*float64		 `json:"venta"`
+	Compra  	*float64		 `json:"compra"`
+	FechaActualizacion time.Time `json:"fechaActualizacion"`
 }
 
 type RatesPaginationMeta struct {

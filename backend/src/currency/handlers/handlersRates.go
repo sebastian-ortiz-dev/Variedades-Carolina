@@ -2,11 +2,21 @@ package handlers
 
 import (
 	"net/http"
+	"time"
 	"variedades_carolina/src/currency/DTOs"
 	"variedades_carolina/src/currency/services"
 	"variedades_carolina/src/errors"
+
 	"github.com/gin-gonic/gin"
 )
+
+// client http
+func client() *http.Client {
+	httpClient := &http.Client{
+		Timeout: 10 * time.Second,
+	}
+	return httpClient
+}
 
 // @Security     BearerAuth
 // @Summary      Get the latest currency rates.
@@ -60,19 +70,31 @@ func GetRatesHistory(c *gin.Context) {
 }
 
 // @Security     BearerAuth
-// @Summary      Create or update a currency rate.
-// @Description  Insert a rate for a date or update it when the date already exists.
+// @Summary      Create or update the official currency rate.
+// @Description  Fetch the official USD rate and insert or update it by date, currency and source.
 // @Tags         currency
-// @Accept       json
-// @Produce      json
-// @Param        data  body  DTOs.CreateRateDTO  true  "Datos de la tasa"
-// @Success      200   {object}  DTOs.RateItemDTO  	  "tasa actualizada"
-// @Success      201   {object}  DTOs.RateItemDTO  	  "tasa creada"
-// @Failure      400   {object}  errorHttp.HttpError  "bad request"
-// @Failure      422   {object}  errorHttp.HttpError  "Unprocessable Content"
-// @Failure      500   {object}  errorHttp.HttpError  "Internal server error"
+// @Success      201  "Tasa creada"
+// @Success      204  "Tasa actualizada"
+// @Success      200  {object}  errorHttp.HttpError  "La tasa no sufrió cambios"
+// @Failure      502  {object}  errorHttp.HttpError  "API de tasas no disponible"
+// @Failure      500  {object}  errorHttp.HttpError  "Internal server error"
 // @router       /currency/rates  [POST]
 func CreateRate(c *gin.Context) {
-	// TODO: implementar
-	panic("not implemented")
+	ctx := c.Request.Context()
+	
+	status, err := services.CreateRate(ctx, client())
+
+	if err != nil{
+		c.Error(err)
+		return
+	}
+
+	switch status{
+		case http.StatusCreated:
+			c.Status(http.StatusCreated)
+		case http.StatusNoContent:
+			c.Status(http.StatusNoContent)
+		default:
+			c.JSON(http.StatusOK, errorHttp.HttpError{Detail: "La tasa no sufrió cambios.", Codigo: "NO_CHANGES"})
+	}
 }
