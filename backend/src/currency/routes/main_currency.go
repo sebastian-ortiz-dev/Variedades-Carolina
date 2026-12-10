@@ -10,6 +10,7 @@ func RegisterCurrency(currencyGroup *gin.RouterGroup){
 	groups := currencyGroup.Group("/currency")
 	{
 		RegisterRates(groups)
+		RegisterBanks(groups)
 	}
 
 }
