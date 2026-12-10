@@ -50,6 +50,24 @@ definitions:
       rol:
         type: string
     type: object
+  variedades_carolina_src_currency_DTOs.BankItemDTO:
+    properties:
+      codigo_banco:
+        type: string
+      id:
+        type: string
+      nombre:
+        type: string
+    type: object
+  variedades_carolina_src_currency_DTOs.CreateBankDTO:
+    properties:
+      codigo_banco:
+        type: string
+      nombre:
+        type: string
+    required:
+    - nombre
+    type: object
   variedades_carolina_src_currency_DTOs.LatestRateDTO:
     properties:
       actualizada:
@@ -101,6 +119,13 @@ definitions:
         type: integer
       total_pages:
         type: integer
+    type: object
+  variedades_carolina_src_currency_DTOs.UpdateBankDTO:
+    properties:
+      codigo_banco:
+        type: string
+      nombre:
+        type: string
     type: object
   variedades_carolina_src_errors.HttpError:
     properties:
@@ -454,6 +479,97 @@ paths:
       summary: Get the authenticated user
       tags:
       - auth
+  /currency/banks:
+    get:
+      description: List all active banks ordered by id.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            items:
+              $ref: '#/definitions/variedades_carolina_src_currency_DTOs.BankItemDTO'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: List the banks.
+      tags:
+      - currency
+    post:
+      consumes:
+      - application/json
+      description: Create a new bank.
+      parameters:
+      - description: Datos del banco
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/variedades_carolina_src_currency_DTOs.CreateBankDTO'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: banco creado
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_currency_DTOs.BankItemDTO'
+        "400":
+          description: bad request
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: Create a bank.
+      tags:
+      - currency
+  /currency/banks/{id}:
+    patch:
+      consumes:
+      - application/json
+      description: Update the name or code of a bank.
+      parameters:
+      - description: ID visual del banco
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Datos del banco
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/variedades_carolina_src_currency_DTOs.UpdateBankDTO'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Banco actualizado
+        "400":
+          description: bad request
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "404":
+          description: banco no encontrado
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: Update a bank.
+      tags:
+      - currency
   /currency/rates:
     get:
       description: Get a paginated list of currency rates filtered by date range.

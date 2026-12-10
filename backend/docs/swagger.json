@@ -123,6 +123,150 @@
                 }
             }
         },
+        "/currency/banks": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "List all active banks ordered by id.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "List the banks.",
+                "responses": {
+                    "200": {
+                        "description": "ok",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.BankItemDTO"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Create a new bank.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Create a bank.",
+                "parameters": [
+                    {
+                        "description": "Datos del banco",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.CreateBankDTO"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "banco creado",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.BankItemDTO"
+                        }
+                    },
+                    "400": {
+                        "description": "bad request",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
+        },
+        "/currency/banks/{id}": {
+            "patch": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Update the name or code of a bank.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Update a bank.",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "ID visual del banco",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Datos del banco",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.UpdateBankDTO"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Banco actualizado"
+                    },
+                    "400": {
+                        "description": "bad request",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "404": {
+                        "description": "banco no encontrado",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
+        },
         "/currency/rates": {
             "get": {
                 "security": [
@@ -1270,6 +1414,34 @@
                 }
             }
         },
+        "variedades_carolina_src_currency_DTOs.BankItemDTO": {
+            "type": "object",
+            "properties": {
+                "codigo_banco": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "nombre": {
+                    "type": "string"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.CreateBankDTO": {
+            "type": "object",
+            "required": [
+                "nombre"
+            ],
+            "properties": {
+                "codigo_banco": {
+                    "type": "string"
+                },
+                "nombre": {
+                    "type": "string"
+                }
+            }
+        },
         "variedades_carolina_src_currency_DTOs.LatestRateDTO": {
             "type": "object",
             "properties": {
@@ -1347,6 +1519,17 @@
                 },
                 "total_pages": {
                     "type": "integer"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.UpdateBankDTO": {
+            "type": "object",
+            "properties": {
+                "codigo_banco": {
+                    "type": "string"
+                },
+                "nombre": {
+                    "type": "string"
                 }
             }
         },
