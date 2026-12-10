@@ -247,7 +247,5 @@ func CreateProdcut(ctx context.Context, data *DTOs.CreateMovementDTO) error {
 		return error_http
 	}
 
-	defer tx.Rollback(ctx)
-
 	return nil
 }
