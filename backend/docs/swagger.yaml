@@ -68,6 +68,24 @@ definitions:
     required:
     - nombre
     type: object
+  variedades_carolina_src_currency_DTOs.CreateMobilePaymentDTO:
+    properties:
+      cedula_rif:
+        type: string
+      id_banco:
+        type: string
+      id_user:
+        type: string
+      telefono:
+        type: string
+      tipo:
+        type: string
+    required:
+    - cedula_rif
+    - id_banco
+    - telefono
+    - tipo
+    type: object
   variedades_carolina_src_currency_DTOs.LatestRateDTO:
     properties:
       actualizada:
@@ -83,6 +101,32 @@ definitions:
       promedio:
         type: number
     type: object
+  variedades_carolina_src_currency_DTOs.MobileOnePaymentItemDTO:
+    properties:
+      cedula_rif:
+        type: string
+      id:
+        type: integer
+      telefono:
+        type: string
+    type: object
+  variedades_carolina_src_currency_DTOs.MobilePaymentItemDTO:
+    properties:
+      cedula_rif:
+        type: string
+      codigo_banco:
+        type: string
+      id:
+        type: integer
+      nombre_banco:
+        type: string
+      nombre_usuario:
+        type: string
+      telefono:
+        type: string
+      tipo:
+        type: string
+    type: object
   variedades_carolina_src_currency_DTOs.PaginatedRatesResponseDTO:
     properties:
       data:
@@ -91,6 +135,13 @@ definitions:
         type: array
       meta:
         $ref: '#/definitions/variedades_carolina_src_currency_DTOs.RatesPaginationMeta'
+    type: object
+  variedades_carolina_src_currency_DTOs.PaymentTypeItemDTO:
+    properties:
+      id:
+        type: string
+      nombre:
+        type: string
     type: object
   variedades_carolina_src_currency_DTOs.RateItemDTO:
     properties:
@@ -125,6 +176,19 @@ definitions:
       codigo_banco:
         type: string
       nombre:
+        type: string
+    type: object
+  variedades_carolina_src_currency_DTOs.UpdateMobilePaymentDTO:
+    properties:
+      cedula_rif:
+        type: string
+      id_banco:
+        type: string
+      id_user:
+        type: string
+      telefono:
+        type: string
+      tipo:
         type: string
     type: object
   variedades_carolina_src_errors.HttpError:
@@ -568,6 +632,155 @@ paths:
       security:
       - BearerAuth: []
       summary: Update a bank.
+      tags:
+      - currency
+  /currency/mobile-payments:
+    get:
+      description: List the mobile payment accounts, optionally filtered by active
+        status.
+      parameters:
+      - description: Filtrar por estado activo
+        in: query
+        name: activo
+        required: true
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            items:
+              $ref: '#/definitions/variedades_carolina_src_currency_DTOs.MobilePaymentItemDTO'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: List the mobile payments.
+      tags:
+      - currency
+    post:
+      consumes:
+      - application/json
+      description: Create a new mobile payment account.
+      parameters:
+      - description: Datos del pago móvil
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/variedades_carolina_src_currency_DTOs.CreateMobilePaymentDTO'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: pago móvil creado
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_currency_DTOs.MobileOnePaymentItemDTO'
+        "400":
+          description: bad request
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: Create a mobile payment.
+      tags:
+      - currency
+  /currency/mobile-payments/{id}:
+    delete:
+      description: Deactivate a mobile payment account by its visual id.
+      parameters:
+      - description: ID visual del pago móvil
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Pago móvil desactivado
+        "400":
+          description: bad request
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "404":
+          description: pago móvil no encontrado
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: Delete a mobile payment.
+      tags:
+      - currency
+    patch:
+      consumes:
+      - application/json
+      description: Update the fields or the active status of a mobile payment account.
+      parameters:
+      - description: ID visual del pago móvil
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Datos del pago móvil
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/variedades_carolina_src_currency_DTOs.UpdateMobilePaymentDTO'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Pago móvil actualizado
+        "400":
+          description: bad request
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "404":
+          description: pago móvil no encontrado
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: Update a mobile payment.
+      tags:
+      - currency
+  /currency/payment-types:
+    get:
+      description: List the payment types ordered by id.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            items:
+              $ref: '#/definitions/variedades_carolina_src_currency_DTOs.PaymentTypeItemDTO'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: List the payment types.
       tags:
       - currency
   /currency/rates:

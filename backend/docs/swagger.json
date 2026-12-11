@@ -267,6 +267,240 @@
                 }
             }
         },
+        "/currency/mobile-payments": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "List the mobile payment accounts, optionally filtered by active status.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "List the mobile payments.",
+                "parameters": [
+                    {
+                        "type": "boolean",
+                        "description": "Filtrar por estado activo",
+                        "name": "activo",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ok",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.MobilePaymentItemDTO"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Create a new mobile payment account.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Create a mobile payment.",
+                "parameters": [
+                    {
+                        "description": "Datos del pago móvil",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.CreateMobilePaymentDTO"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "pago móvil creado",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.MobileOnePaymentItemDTO"
+                        }
+                    },
+                    "400": {
+                        "description": "bad request",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
+        },
+        "/currency/mobile-payments/{id}": {
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Deactivate a mobile payment account by its visual id.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Delete a mobile payment.",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID visual del pago móvil",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Pago móvil desactivado"
+                    },
+                    "400": {
+                        "description": "bad request",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "404": {
+                        "description": "pago móvil no encontrado",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Update the fields or the active status of a mobile payment account.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Update a mobile payment.",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID visual del pago móvil",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Datos del pago móvil",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.UpdateMobilePaymentDTO"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Pago móvil actualizado"
+                    },
+                    "400": {
+                        "description": "bad request",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "404": {
+                        "description": "pago móvil no encontrado",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
+        },
+        "/currency/payment-types": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "List the payment types ordered by id.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "List the payment types.",
+                "responses": {
+                    "200": {
+                        "description": "ok",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.PaymentTypeItemDTO"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
+        },
         "/currency/rates": {
             "get": {
                 "security": [
@@ -1442,6 +1676,32 @@
                 }
             }
         },
+        "variedades_carolina_src_currency_DTOs.CreateMobilePaymentDTO": {
+            "type": "object",
+            "required": [
+                "cedula_rif",
+                "id_banco",
+                "telefono",
+                "tipo"
+            ],
+            "properties": {
+                "cedula_rif": {
+                    "type": "string"
+                },
+                "id_banco": {
+                    "type": "string"
+                },
+                "id_user": {
+                    "type": "string"
+                },
+                "telefono": {
+                    "type": "string"
+                },
+                "tipo": {
+                    "type": "string"
+                }
+            }
+        },
         "variedades_carolina_src_currency_DTOs.LatestRateDTO": {
             "type": "object",
             "properties": {
@@ -1465,6 +1725,46 @@
                 }
             }
         },
+        "variedades_carolina_src_currency_DTOs.MobileOnePaymentItemDTO": {
+            "type": "object",
+            "properties": {
+                "cedula_rif": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "telefono": {
+                    "type": "string"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.MobilePaymentItemDTO": {
+            "type": "object",
+            "properties": {
+                "cedula_rif": {
+                    "type": "string"
+                },
+                "codigo_banco": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "nombre_banco": {
+                    "type": "string"
+                },
+                "nombre_usuario": {
+                    "type": "string"
+                },
+                "telefono": {
+                    "type": "string"
+                },
+                "tipo": {
+                    "type": "string"
+                }
+            }
+        },
         "variedades_carolina_src_currency_DTOs.PaginatedRatesResponseDTO": {
             "type": "object",
             "properties": {
@@ -1476,6 +1776,17 @@
                 },
                 "meta": {
                     "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.RatesPaginationMeta"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.PaymentTypeItemDTO": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "nombre": {
+                    "type": "string"
                 }
             }
         },
@@ -1529,6 +1840,26 @@
                     "type": "string"
                 },
                 "nombre": {
+                    "type": "string"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.UpdateMobilePaymentDTO": {
+            "type": "object",
+            "properties": {
+                "cedula_rif": {
+                    "type": "string"
+                },
+                "id_banco": {
+                    "type": "string"
+                },
+                "id_user": {
+                    "type": "string"
+                },
+                "telefono": {
+                    "type": "string"
+                },
+                "tipo": {
                     "type": "string"
                 }
             }
