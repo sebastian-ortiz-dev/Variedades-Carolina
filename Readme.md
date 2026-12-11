@@ -47,7 +47,7 @@ Operating a retail business in an unstable currency market introduces significan
 ### Prerequisites
 - Node.js & `pnpm`
 - Go 1.26+ (the module targets 1.26.3)
-- PostgreSQL instance running locally or via Docker
+- PostgreSQL 17 or newer (the included dump uses `transaction_timeout`, available from PostgreSQL 17)
 
 ### Running the Backend (Go)
 ```bash
@@ -64,6 +64,8 @@ cp .env.example .env
 # 4. Run the API
 go run ./src
 ```
+
+> The dump creates all schemas, tables, constraints and the base catalogs (roles, payment types, tax rates, categories, units and stock movements). It is safe to run more than once: `IF NOT EXISTS` and existence checks prevent failures and duplicated seed rows.
 
 ### Running the Frontend (React)
 
