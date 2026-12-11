@@ -5,12 +5,14 @@ import (
 )
 
 // @Tag currency
-func RegisterCurrency(currencyGroup *gin.RouterGroup){
+func RegisterCurrency(currencyGroup *gin.RouterGroup) {
 	// Group currency
 	groups := currencyGroup.Group("/currency")
 	{
 		RegisterRates(groups)
 		RegisterBanks(groups)
+		RegisterMobilePayments(groups)
+		RegisterPaymentTypes(groups)
 	}
 
 }
