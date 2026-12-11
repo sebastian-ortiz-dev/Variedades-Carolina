@@ -44,7 +44,7 @@ func ListBanks(ctx context.Context) (*[]models.Bancos, error) {
 	return &banks, nil
 }
 
-func CreateNewBank(ctx context.Context, data *DTOs.CreateBankDTO) (*models.Bancos, error){
+func CreateNewBank(ctx context.Context, data *DTOs.CreateBankDTO) (*models.Bancos, error) {
 	db := config.Poolglobal
 	pool := db.Getpool()
 	sql := "INSERT INTO currency.bancos(id_visible_banco, nombre, codigo_banco, borrado) VALUES ($1, $2, $3, false) returning id_visible_banco, nombre, codigo_banco, borrado"
@@ -52,33 +52,48 @@ func CreateNewBank(ctx context.Context, data *DTOs.CreateBankDTO) (*models.Banco
 	var bank models.Bancos
 	err := pool.QueryRow(ctx, sql, uuid.New(), data.Nombre, data.CodigoBanco).Scan(&bank.IdVisibleBanco, &bank.Nombre, &bank.CodigoBanco, &bank.Borrado)
 
-	if err != nil{
+	if err != nil {
 		return nil, err
 	}
 
-	return &bank, nil 
+	return &bank, nil
 }
 
-func UpdateBank(ctx context.Context, id string,  data *DTOs.UpdateBankDTO) error{
+func UpdateBank(ctx context.Context, id string, data *DTOs.UpdateBankDTO) error {
 	db := config.Poolglobal
 	pool := db.Getpool()
 	sql := "UPDATE currency.bancos "
 
 	query, dataDb := BuildUpdateBank(sql, id, *data.Nombre, *data.CodigoBanco)
 
-	if dataDb == nil{
+	if dataDb == nil {
 		return fmt.Errorf("No hay nada que actualizar.")
 	}
 
 	update, err := pool.Exec(ctx, query, dataDb...)
 
-	if err != nil{
+	if err != nil {
 		return err
 	}
 
-	if update.RowsAffected() == 0{
+	if update.RowsAffected() == 0 {
 		return fmt.Errorf("Ningun recurso fue actualizado.")
 	}
 
 	return nil
+}
+
+func GetUniqueBank(ctx context.Context, id string) (*models.Bancos, error) {
+	db := config.Poolglobal
+	pool := db.Getpool()
+	sql := "SELECT id_banco FROM currency.bancos WHERE id_visible_banco = $1 AND borrado=false"
+
+	var bank models.Bancos
+	err := pool.QueryRow(ctx, sql, id).Scan(&bank.Id)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return &bank, nil
 }
