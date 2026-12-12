@@ -22,7 +22,7 @@ func ListOperatorTariffs(ctx context.Context) (*[]DTOs.OperatorTariffItemDTO, er
 
 	var tariffsList []DTOs.OperatorTariffItemDTO
 	for _, current := range *tariffs {
-		if current.UltimaActua != nil{
+		if current.UltimaActua != nil {
 			date = *current.UltimaActua
 		}
 		tariffsList = append(tariffsList, DTOs.OperatorTariffItemDTO{
@@ -38,18 +38,17 @@ func ListOperatorTariffs(ctx context.Context) (*[]DTOs.OperatorTariffItemDTO, er
 func CreateOperatorTariff(ctx context.Context, data *DTOs.CreateOperatorTariffDTO) (*DTOs.OperatorTariffItemDTO, error) {
 	trim := bytes.TrimSpace([]byte(data.Tarifas))
 
-	if len(trim) == 0 || bytes.Equal(trim, []byte("null")){
+	if len(trim) == 0 || bytes.Equal(trim, []byte("null")) {
 		return nil, fmt.Errorf("Datos de las tarifas corrupto")
 	}
 
-	if !json.Valid(trim){
+	if !json.Valid(trim) {
 		return nil, fmt.Errorf("La tarifa no es valida")
 	}
 
 	tariff, err := repository.CreateOperatorTariff(ctx, data)
 
-	if err != nil{
-		fmt.Println(err)
+	if err != nil {
 		http_error := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No se pudo crear la nueva tarifa.", Codigo: "INTERNAL_SERVER_ERROR"}
 		return nil, http_error
 	}
@@ -62,17 +61,17 @@ func CreateOperatorTariff(ctx context.Context, data *DTOs.CreateOperatorTariffDT
 func UpdateOperatorTariff(ctx context.Context, operadora string, data *DTOs.UpdateOperatorTariffDTO) error {
 	trim := bytes.TrimSpace([]byte(data.Tarifas))
 
-	if len(trim) == 0 || bytes.Equal(trim, []byte("null")){
+	if len(trim) == 0 || bytes.Equal(trim, []byte("null")) {
 		return fmt.Errorf("Datos de las tarifas corrupto")
 	}
 
-	if !json.Valid(trim){
+	if !json.Valid(trim) {
 		return fmt.Errorf("La tarifa no es valida")
 	}
 
 	err := repository.UpdateOperatorTariff(ctx, operadora, data)
 
-	if err != nil{
+	if err != nil {
 		return err
 	}
 

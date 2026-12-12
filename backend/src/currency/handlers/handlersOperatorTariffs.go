@@ -1,13 +1,12 @@
 package handlers
 
 import (
-	"fmt"
+	"github.com/gin-gonic/gin"
 	"net/http"
 	"variedades_carolina/src/currency/DTOs"
 	"variedades_carolina/src/currency/services"
 	"variedades_carolina/src/errors"
 	"variedades_carolina/src/helpers"
-	"github.com/gin-gonic/gin"
 )
 
 // @Security     BearerAuth
@@ -47,7 +46,7 @@ func CreateOperatorTariff(c *gin.Context) {
 	ctx := c.Request.Context()
 
 	var data DTOs.CreateOperatorTariffDTO
-	if err := c.ShouldBindJSON(&data); err != nil{
+	if err := c.ShouldBindJSON(&data); err != nil {
 		c.Error(&errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Los datos enviados son invalidos", Codigo: "BAD_REQUEST"})
 		return
 	}
@@ -55,7 +54,7 @@ func CreateOperatorTariff(c *gin.Context) {
 
 	tariff, err := services.CreateOperatorTariff(ctx, &data)
 
-	if err != nil{
+	if err != nil {
 		c.Error(err)
 		return
 	}
@@ -80,16 +79,15 @@ func UpdateOperatorTariff(c *gin.Context) {
 	ctx := c.Request.Context()
 	operadora := helpers.FirtsLetterUpper(c.Param("operadora"))
 
-	var data DTOs.UpdateOperatorTariffDTO 
-	if err := c.ShouldBindJSON(&data); err != nil || operadora == ""{
-		fmt.Println(err)
+	var data DTOs.UpdateOperatorTariffDTO
+	if err := c.ShouldBindJSON(&data); err != nil || operadora == "" {
 		c.Error(&errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Los datos enviados son invalidos", Codigo: "BAD_REQUEST"})
 		return
 	}
 
 	err := services.UpdateOperatorTariff(ctx, operadora, &data)
 
-	if err != nil{
+	if err != nil {
 		c.Error(err)
 		return
 	}
