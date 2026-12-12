@@ -86,6 +86,18 @@ definitions:
     - telefono
     - tipo
     type: object
+  variedades_carolina_src_currency_DTOs.CreateOperatorTariffDTO:
+    properties:
+      operadora:
+        type: string
+      tarifas:
+        items:
+          type: integer
+        type: array
+    required:
+    - operadora
+    - tarifas
+    type: object
   variedades_carolina_src_currency_DTOs.LatestRateDTO:
     properties:
       actualizada:
@@ -125,6 +137,17 @@ definitions:
       telefono:
         type: string
       tipo:
+        type: string
+    type: object
+  variedades_carolina_src_currency_DTOs.OperatorTariffItemDTO:
+    properties:
+      operadora:
+        type: string
+      tarifas:
+        items:
+          type: integer
+        type: array
+      ultima_actua:
         type: string
     type: object
   variedades_carolina_src_currency_DTOs.PaginatedRatesResponseDTO:
@@ -190,6 +213,15 @@ definitions:
         type: string
       tipo:
         type: string
+    type: object
+  variedades_carolina_src_currency_DTOs.UpdateOperatorTariffDTO:
+    properties:
+      tarifas:
+        items:
+          type: integer
+        type: array
+    required:
+    - tarifas
     type: object
   variedades_carolina_src_errors.HttpError:
     properties:
@@ -760,6 +792,101 @@ paths:
       security:
       - BearerAuth: []
       summary: Update a mobile payment.
+      tags:
+      - currency
+  /currency/operator-tariffs:
+    get:
+      description: List the operators and their current tariffs.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            items:
+              $ref: '#/definitions/variedades_carolina_src_currency_DTOs.OperatorTariffItemDTO'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: List the operator tariffs.
+      tags:
+      - currency
+    post:
+      consumes:
+      - application/json
+      description: Create a new operator with its tariffs.
+      parameters:
+      - description: Datos de la operadora
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/variedades_carolina_src_currency_DTOs.CreateOperatorTariffDTO'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: operadora creada
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_currency_DTOs.OperatorTariffItemDTO'
+        "400":
+          description: bad request
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "409":
+          description: operadora ya existe
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: Create an operator tariff.
+      tags:
+      - currency
+  /currency/operator-tariffs/{operadora}:
+    patch:
+      consumes:
+      - application/json
+      description: Update the tariffs of an operator by its name.
+      parameters:
+      - description: Nombre de la operadora
+        in: path
+        name: operadora
+        required: true
+        type: string
+      - description: Tarifas de la operadora
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/variedades_carolina_src_currency_DTOs.UpdateOperatorTariffDTO'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Tarifas actualizadas
+        "400":
+          description: bad request
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "404":
+          description: operadora no encontrada
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: Update an operator tariff.
       tags:
       - currency
   /currency/payment-types:

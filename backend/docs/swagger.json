@@ -467,6 +467,156 @@
                 }
             }
         },
+        "/currency/operator-tariffs": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "List the operators and their current tariffs.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "List the operator tariffs.",
+                "responses": {
+                    "200": {
+                        "description": "ok",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.OperatorTariffItemDTO"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Create a new operator with its tariffs.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Create an operator tariff.",
+                "parameters": [
+                    {
+                        "description": "Datos de la operadora",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.CreateOperatorTariffDTO"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "operadora creada",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.OperatorTariffItemDTO"
+                        }
+                    },
+                    "400": {
+                        "description": "bad request",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "409": {
+                        "description": "operadora ya existe",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
+        },
+        "/currency/operator-tariffs/{operadora}": {
+            "patch": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Update the tariffs of an operator by its name.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Update an operator tariff.",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Nombre de la operadora",
+                        "name": "operadora",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Tarifas de la operadora",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.UpdateOperatorTariffDTO"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Tarifas actualizadas"
+                    },
+                    "400": {
+                        "description": "bad request",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "404": {
+                        "description": "operadora no encontrada",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
+        },
         "/currency/payment-types": {
             "get": {
                 "security": [
@@ -1702,6 +1852,24 @@
                 }
             }
         },
+        "variedades_carolina_src_currency_DTOs.CreateOperatorTariffDTO": {
+            "type": "object",
+            "required": [
+                "operadora",
+                "tarifas"
+            ],
+            "properties": {
+                "operadora": {
+                    "type": "string"
+                },
+                "tarifas": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
         "variedades_carolina_src_currency_DTOs.LatestRateDTO": {
             "type": "object",
             "properties": {
@@ -1761,6 +1929,23 @@
                     "type": "string"
                 },
                 "tipo": {
+                    "type": "string"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.OperatorTariffItemDTO": {
+            "type": "object",
+            "properties": {
+                "operadora": {
+                    "type": "string"
+                },
+                "tarifas": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "ultima_actua": {
                     "type": "string"
                 }
             }
@@ -1861,6 +2046,20 @@
                 },
                 "tipo": {
                     "type": "string"
+                }
+            }
+        },
+        "variedades_carolina_src_currency_DTOs.UpdateOperatorTariffDTO": {
+            "type": "object",
+            "required": [
+                "tarifas"
+            ],
+            "properties": {
+                "tarifas": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
                 }
             }
         },
