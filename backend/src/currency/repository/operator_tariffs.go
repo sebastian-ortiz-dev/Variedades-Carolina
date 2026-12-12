@@ -65,7 +65,7 @@ func UpdateOperatorTariff(ctx context.Context, operadora string, data *DTOs.Upda
 	db := config.Poolglobal
 	pool := db.Getpool()
 	sql := "UPDATE currency.tarifas_operadoras SET tarifas = $1, ultima_actua = $2 WHERE operadora = $3"
-	actualizacion := time.DateTime
+	actualizacion := time.Now()
 
 	update, err := pool.Exec(ctx, sql, data.Tarifas, actualizacion, operadora)
 
