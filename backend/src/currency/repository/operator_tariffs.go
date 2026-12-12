@@ -49,10 +49,10 @@ func ListOperatorTariffs(ctx context.Context) (*[]models.TarifasOperadoras, erro
 func CreateOperatorTariff(ctx context.Context, data *DTOs.CreateOperatorTariffDTO) (*models.TarifasOperadoras, error) {
 	db := config.Poolglobal
 	pool := db.Getpool()
-	sql := "INSERT INTO currency.tarifas_operadoras(operadora, tarifas, ultima_actua) VALUES ($1, $2, $3) returning operadora, tarifas"
+	sql := "INSERT INTO currency.tarifas_operadoras(operadora, tarifas) VALUES ($1, $2) returning operadora, tarifas"
 
 	var modelTariff models.TarifasOperadoras
-	err := pool.QueryRow(ctx, sql, data).Scan(&modelTariff.Operadora, &modelTariff.Tarifas)
+	err := pool.QueryRow(ctx, sql, data.Operadora, data.Tarifas).Scan(&modelTariff.Operadora, &modelTariff.Tarifas)
 
 	if err != nil{
 		return nil, err
@@ -76,6 +76,6 @@ func UpdateOperatorTariff(ctx context.Context, operadora string, data *DTOs.Upda
 	if update.RowsAffected() == 0 {
 		return fmt.Errorf("No se ha actualizado ningun recurso")
 	}
-	
+
 	return nil
 }

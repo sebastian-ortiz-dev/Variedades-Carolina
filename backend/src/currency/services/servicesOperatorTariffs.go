@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"time"
 	"variedades_carolina/src/currency/DTOs"
 	"variedades_carolina/src/currency/repository"
 	"variedades_carolina/src/errors"
@@ -17,13 +18,17 @@ func ListOperatorTariffs(ctx context.Context) (*[]DTOs.OperatorTariffItemDTO, er
 	if err != nil {
 		return nil, &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No se pudieron obtener las tarifas de operadoras.", Codigo: "INTERNAL_SERVER_ERROR"}
 	}
+	var date time.Time
 
 	var tariffsList []DTOs.OperatorTariffItemDTO
 	for _, current := range *tariffs {
+		if current.UltimaActua != nil{
+			date = *current.UltimaActua
+		}
 		tariffsList = append(tariffsList, DTOs.OperatorTariffItemDTO{
 			Operadora:   current.Operadora,
 			Tarifas:     current.Tarifas,
-			UltimaActua: current.UltimaActua,
+			UltimaActua: date,
 		})
 	}
 
@@ -44,6 +49,7 @@ func CreateOperatorTariff(ctx context.Context, data *DTOs.CreateOperatorTariffDT
 	tariff, err := repository.CreateOperatorTariff(ctx, data)
 
 	if err != nil{
+		fmt.Println(err)
 		http_error := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No se pudo crear la nueva tarifa.", Codigo: "INTERNAL_SERVER_ERROR"}
 		return nil, http_error
 	}
