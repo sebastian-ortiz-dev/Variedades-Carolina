@@ -13,6 +13,7 @@ func RegisterCurrency(currencyGroup *gin.RouterGroup) {
 		RegisterBanks(groups)
 		RegisterMobilePayments(groups)
 		RegisterPaymentTypes(groups)
+		RegisterOperatorTariffs(groups)
 	}
 
 }
