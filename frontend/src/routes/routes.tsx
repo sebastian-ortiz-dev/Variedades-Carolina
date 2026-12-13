@@ -9,6 +9,7 @@ import editProductPage from "../modules/inventory/pages/editProduct";
 import categoriesAndMeasuresPage from "../modules/inventory/pages/categoriesMeasurementUnits";
 import historialMovimientosView from "../modules/inventory/pages/historialMoviments";
 import MovementsPage from "../modules/inventory/pages/movements";
+import RatesPage from "../modules/currency/pages/rates";
 
 export const router = createBrowserRouter([
     {
@@ -34,6 +35,12 @@ export const router = createBrowserRouter([
                     { path: "historial", Component: historialMovimientosView},
                     { path: "moviments", Component: MovementsPage}
                 ] 
+            },
+            {
+                path:"currency",
+                children:[
+                    {index: true, path:"rates", Component: RatesPage},
+                ]
             },
         ]
     },

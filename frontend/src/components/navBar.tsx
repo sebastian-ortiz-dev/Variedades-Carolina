@@ -15,7 +15,8 @@ interface propHidden{
 
 function NavBarComponent({ hidden, setHidden, userData }: propHidden){
     const logoutMutation = useMutation({mutationFn: LogOutSession})
-    const [inventory, setInventory] = useState(false);
+    const [inventory, setInventory] = useState<boolean>(false);
+    const [currency, setCurrency] = useState<boolean>(false);
     const navigate = useNavigate();
     const countData = useQuery({queryKey: ['count'], queryFn: () => GetCountInventory()})
     const count = countData.data?.alert ?? 0;
@@ -68,10 +69,10 @@ function NavBarComponent({ hidden, setHidden, userData }: propHidden){
                         <div className='inline-flex pt-4.5'>
                             <h2 className='mr-5 ml-2'>Inventario</h2>
                             <Package className='mr-2' />
-                            <ArrowLeft className={'' + (inventory ? "-rotate-90 duration-250 ml-45" : "-rotate-0 duration-250 ml-45")} />
+                            <ArrowLeft className={(inventory ? "-rotate-90 duration-250 ml-45" : "-rotate-0 duration-250 ml-45")} />
                         </div>
                     </div>
-                    <div className={'' + (inventory ? "block" : "hidden")}>
+                    <div className={(inventory ? "block" : "hidden")}>
                         <div onClick={() => navigate("/inventory/list")} className='flex justify-between h-10 cursor-pointer pt-2 duration-200 hover:duration-250 hover:bg-amber-300 hover:text-white hover:pl-6'>
                             <h2 className='ml-4'>Listado de productos</h2>
                             <TriangleAlert className={`mr-4 ` + (count > 5 ? 'text-red-500' : count < 5 && count > 0 ? 'text-yellow-500' : 'hidden')} />
@@ -98,10 +99,25 @@ function NavBarComponent({ hidden, setHidden, userData }: propHidden){
                             <UserRoundMinusIcon />
                         </div>
                     </div>
-                    <div className='cursor-pointer w-full h-15 items-center-safe boder-t-2 border-slate-500 duration-200 hover:duration-250 hover:bg-amber-300 hover:text-white hover:pl-2'>
+                    <div onClick={() => setCurrency(!currency)} className='cursor-pointer w-full h-15 items-center-safe boder-t-2 border-slate-500 duration-250 hover:duration-200 hover:bg-amber-300 hover:text-white hover:pl-2'>
                         <div className='inline-flex pt-4.5'>
                             <h2 className='mr-5 ml-2'>Moneda y Tasas</h2>
                             <Coins />
+                            <ArrowLeft className={(currency ? "-rotate-90 duration-250 ml-37.5" : "-rotate-0 duration-250 ml-37.5")} />
+                        </div>
+                    </div>
+                    <div className={(currency ? "block" : "hidden")}>
+                        <div onClick={() => navigate("/currency/rates")} className='h-10 cursor-pointer pt-2 duration-200 hover:duration-250 hover:bg-amber-300 hover:text-white hover:pl-6'>
+                            <h2 className='ml-4'>Tasas</h2>
+                        </div>
+                        <div className='h-10 cursor-pointer pt-2 duration-200 hover:duration-250 hover:bg-amber-300 hover:text-white hover:pl-6'>
+                            <h2 className='ml-4'>Bancos</h2>
+                        </div>
+                        <div className='h-10 cursor-pointer pt-2 duration-200 hover:duration-250 hover:bg-amber-300 hover:text-white hover:pl-6'>
+                            <h2 className='ml-4'>Pago móvil</h2>
+                        </div>
+                        <div className='h-10 cursor-pointer pt-2 duration-200 hover:duration-250 hover:bg-amber-300 hover:text-white hover:pl-6'>
+                            <h2 className='ml-4'>Tarifas de operadoras</h2>
                         </div>
                     </div>
                     {rolUser.toLowerCase() !== 'trabajador' && (
