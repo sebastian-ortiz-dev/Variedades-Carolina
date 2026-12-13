@@ -1,6 +1,10 @@
 import { Store, NotepadText, TriangleAlert } from "lucide-react"
+import { GetLatestRate } from "../modules/currency/services/servicesRates"
+import { useQuery } from "@tanstack/react-query"
 
 function dashboard(){
+    const rateData = useQuery({queryKey:['latestRate'], queryFn: () => GetLatestRate() })
+    const latest = rateData.data
     return(
         <>
             <title>Dashboard</title>
@@ -14,17 +18,20 @@ function dashboard(){
                 </div>
 
 
-                <div className="flex items-center gap-3 bg-amber-50/90 border border-amber-200/80 px-4 py-2.5 rounded-2xl w-fit">
-                    <div className="w-8 h-8 rounded-xl bg-amber-100 flex items-center justify-center font-bold text-amber-800 text-xs shrink-0">
-                    BCV
+                <div className="flex items-center gap-3 bg-white border border-gray-100 shadow-sm px-4 py-2.5 rounded-2xl w-fit">
+                    <div className="w-9 h-9 rounded-xl bg-linear-to-br from-emerald-500 to-emerald-600 text-white flex items-center justify-center font-bold text-[11px] tracking-wide shrink-0 shadow-sm">
+                        BCV
                     </div>
-                    <div>
-                    <span className="text-md uppercase font-bold text-amber-700/90 block leading-tight">
-                        Tasa Oficial del Día
-                    </span>
-                    <span className="text-base font-extrabold text-amber-950">
-                        36.50 VES/USD
-                    </span>
+                    <div className="pr-1">
+                        <span className="text-[11px] uppercase font-semibold tracking-wide text-gray-400 block leading-tight">
+                            Tasa oficial del día
+                        </span>
+                        <span className="text-lg font-extrabold text-gray-900 tabular-nums">
+                            {latest?.promedio ?? 0.00}{" "}
+                            <span className="text-xs font-bold text-emerald-600">
+                                {latest?.moneda ?? "USD"}
+                            </span>
+                        </span>
                     </div>
                 </div>
             </div>
