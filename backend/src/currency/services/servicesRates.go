@@ -8,7 +8,6 @@ import (
 	"variedades_carolina/src/currency/DTOs"
 	"variedades_carolina/src/currency/repository"
 	"variedades_carolina/src/errors"
-
 	"github.com/jackc/pgx/v5"
 )
 
