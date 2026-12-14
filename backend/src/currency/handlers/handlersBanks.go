@@ -1,11 +1,11 @@
 package handlers
 
 import (
+	"github.com/gin-gonic/gin"
 	"net/http"
 	"variedades_carolina/src/currency/DTOs"
 	"variedades_carolina/src/currency/services"
 	"variedades_carolina/src/errors"
-	"github.com/gin-gonic/gin"
 )
 
 // @Security     BearerAuth
@@ -44,14 +44,14 @@ func CreateBank(c *gin.Context) {
 	ctx := c.Request.Context()
 
 	var data DTOs.CreateBankDTO
-	if err := c.ShouldBindJSON(&data); err != nil{
+	if err := c.ShouldBindJSON(&data); err != nil {
 		c.Error(&errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Los datos enviados son invalidos", Codigo: "BAD_REQUEST"})
 		return
 	}
-	
+
 	bank, err := services.CreateBank(ctx, &data)
 
-	if err != nil{
+	if err != nil {
 		c.Error(err)
 		return
 	}
@@ -77,14 +77,39 @@ func UpdateBank(c *gin.Context) {
 	id := c.Param("id")
 
 	var data DTOs.UpdateBankDTO
-	if err := c.ShouldBindJSON(&data); err != nil{
+	if err := c.ShouldBindJSON(&data); err != nil {
 		c.Error(&errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Los datos enviados son invalidos", Codigo: "BAD_REQUEST"})
 		return
 	}
 
 	err := services.UpdateBank(ctx, id, &data)
 
-	if err != nil{
+	if err != nil {
+		c.Error(err)
+		return
+	}
+
+	c.Status(http.StatusNoContent)
+}
+
+// @Security     BearerAuth
+// @Summary      Delete a bank.
+// @Description  Soft delete a bank by its visual id.
+// @Tags         currency
+// @Produce      json
+// @Param        id   path  string  true  "ID visual del banco"
+// @Success      204  "Banco eliminado"
+// @Failure      400  {object}  errorHttp.HttpError  "bad request"
+// @Failure      404  {object}  errorHttp.HttpError  "banco no encontrado"
+// @Failure      500  {object}  errorHttp.HttpError  "Internal server error"
+// @router       /currency/banks/{id}  [DELETE]
+func DeleteBank(c *gin.Context) {
+	ctx := c.Request.Context()
+	id := c.Param("id")
+
+	err := services.DeleteBank(ctx, id)
+
+	if err != nil {
 		c.Error(err)
 		return
 	}

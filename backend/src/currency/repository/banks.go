@@ -83,6 +83,24 @@ func UpdateBank(ctx context.Context, id string, data *DTOs.UpdateBankDTO) error 
 	return nil
 }
 
+func DeleteBank(ctx context.Context, id string) error {
+	db := config.Poolglobal
+	pool := db.Getpool()
+	sql := "UPDATE currency.bancos SET borrado = true WHERE id_visible_banco = $1"
+
+	update, err := pool.Exec(ctx, sql, id)
+
+	if err != nil {
+		return err
+	}
+
+	if update.RowsAffected() == 0 {
+		return fmt.Errorf("No se ha actualizado ningun recurso")
+	}
+
+	return nil
+}
+
 func GetUniqueBank(ctx context.Context, id string) (*models.Bancos, error) {
 	db := config.Poolglobal
 	pool := db.Getpool()

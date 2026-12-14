@@ -27,7 +27,7 @@ func ListBanks(ctx context.Context) (*[]DTOs.BankItemDTO, error) {
 func CreateBank(ctx context.Context, data *DTOs.CreateBankDTO) (*DTOs.BankItemDTO, error) {
 	bankCreated, err := repository.CreateNewBank(ctx, data)
 
-	if err != nil{
+	if err != nil {
 		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No se pudo crear el banco.", Codigo: "INTERNAL_SERVER_ERROR"}
 		return nil, error_http
 	}
@@ -40,8 +40,19 @@ func CreateBank(ctx context.Context, data *DTOs.CreateBankDTO) (*DTOs.BankItemDT
 func UpdateBank(ctx context.Context, id string, data *DTOs.UpdateBankDTO) error {
 	err := repository.UpdateBank(ctx, id, data)
 
-	if err != nil{
+	if err != nil {
 		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No se pudo actualizar el banco.", Codigo: "INTERNAL_SERVER_ERROR"}
+		return error_http
+	}
+
+	return nil
+}
+
+func DeleteBank(ctx context.Context, id string) error {
+	err := repository.DeleteBank(ctx, id)
+
+	if err != nil {
+		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No se pudo eliminar el banco.", Codigo: "INTERNAL_SERVER_ERROR"}
 		return error_http
 	}
 
