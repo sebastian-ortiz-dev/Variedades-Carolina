@@ -40,12 +40,6 @@ func GetRatesCount(ctx context.Context, data *DTOs.RatesQueryFilterDTO) (int, er
 	dataDb = append(dataDb, data.ToDate)
 	amount += 2
 
-	if data.Moneda != ""{
-		queries = append(queries, fmt.Sprintf("moneda = $%d", amount))
-		dataDb = append(dataDb, data.Moneda)
-		amount += 1
-	}
-
 	if data.Q != ""{
 		q := data.Q + "%"
 		queries = append(queries, fmt.Sprintf("(id_tasas_visual ILIKE $%d)", amount))
@@ -78,12 +72,6 @@ func ListRates(ctx context.Context, data *DTOs.RatesQueryFilterDTO, offset int) 
 	dataDb = append(dataDb, data.FromDate)
 	dataDb = append(dataDb, data.ToDate)
 	amount += 2
-
-	if data.Moneda != ""{
-		queries = append(queries, fmt.Sprintf("moneda = $%d", amount))
-		dataDb = append(dataDb, data.Moneda)
-		amount += 1
-	}
 
 	if data.Q != ""{
 		q := data.Q + "%"

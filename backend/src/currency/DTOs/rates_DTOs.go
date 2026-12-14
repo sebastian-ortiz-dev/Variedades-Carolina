@@ -10,7 +10,6 @@ type RatesQueryFilterDTO struct {
 	FromDate     string `form:"from" binding:"required"`
 	ToDate       string `form:"to" binding:"required"`
 	Q 			 string `form:"q"`
-	Moneda   	 string `form:"moneda"`
 }
 
 type LatestRateDTO struct {
