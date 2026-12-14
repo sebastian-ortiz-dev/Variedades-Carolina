@@ -35,5 +35,4 @@ export interface RatesQueryParams {
 	from: string;
 	to: string;
 	q?: string;
-	moneda?: string;
 }
