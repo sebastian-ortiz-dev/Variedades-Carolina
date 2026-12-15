@@ -130,6 +130,40 @@ const docTemplate = `{
                 }
             }
         },
+        "/auth/users": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "List all active users ordered by id.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "auth"
+                ],
+                "summary": "List the users.",
+                "responses": {
+                    "200": {
+                        "description": "ok",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/variedades_carolina_src_auth_DTOs.ListUserItem"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
+        },
         "/currency/banks": {
             "get": {
                 "security": [
@@ -214,6 +248,53 @@ const docTemplate = `{
             }
         },
         "/currency/banks/{id}": {
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Soft delete a bank by its visual id.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Delete a bank.",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "ID visual del banco",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Banco eliminado"
+                    },
+                    "400": {
+                        "description": "bad request",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "404": {
+                        "description": "banco no encontrado",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            },
             "patch": {
                 "security": [
                     {
@@ -1748,6 +1829,20 @@ const docTemplate = `{
                 }
             }
         },
+        "variedades_carolina_src_auth_DTOs.ListUserItem": {
+            "type": "object",
+            "properties": {
+                "correo": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "nombre": {
+                    "type": "string"
+                }
+            }
+        },
         "variedades_carolina_src_auth_DTOs.LoginResponseUser": {
             "type": "object",
             "properties": {
@@ -2024,7 +2119,8 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "codigo_banco": {
-                    "type": "string"
+                    "type": "string",
+                    "maxLength": 4
                 },
                 "nombre": {
                     "type": "string"

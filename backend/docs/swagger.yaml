@@ -16,6 +16,15 @@ definitions:
         type: string
       type: array
     type: object
+  variedades_carolina_src_auth_DTOs.ListUserItem:
+    properties:
+      correo:
+        type: string
+      id:
+        type: string
+      nombre:
+        type: string
+    type: object
   variedades_carolina_src_auth_DTOs.LoginResponseUser:
     properties:
       expireIn:
@@ -197,6 +206,7 @@ definitions:
   variedades_carolina_src_currency_DTOs.UpdateBankDTO:
     properties:
       codigo_banco:
+        maxLength: 4
         type: string
       nombre:
         type: string
@@ -575,6 +585,27 @@ paths:
       summary: Get the authenticated user
       tags:
       - auth
+  /auth/users:
+    get:
+      description: List all active users ordered by id.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            items:
+              $ref: '#/definitions/variedades_carolina_src_auth_DTOs.ListUserItem'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: List the users.
+      tags:
+      - auth
   /currency/banks:
     get:
       description: List all active banks ordered by id.
@@ -628,6 +659,36 @@ paths:
       tags:
       - currency
   /currency/banks/{id}:
+    delete:
+      description: Soft delete a bank by its visual id.
+      parameters:
+      - description: ID visual del banco
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Banco eliminado
+        "400":
+          description: bad request
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "404":
+          description: banco no encontrado
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: Delete a bank.
+      tags:
+      - currency
     patch:
       consumes:
       - application/json

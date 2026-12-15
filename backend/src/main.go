@@ -73,6 +73,7 @@ func main() {
 
 		// routes of auth module
 		routesLogin.RegisterMe(v1)
+		routesLogin.RegisterUsers(v1)
 	}
 
 	cron, err := cron.JobRate()
