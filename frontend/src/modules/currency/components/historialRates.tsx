@@ -24,6 +24,10 @@ function HistorialRates({latest}: propsHistorial){
           [key]: value,
         }));
     }
+    
+    useEffect(() => {
+        changePaylod("page", page);
+    }, [page])
 
     useEffect(() => {
         setFrom(formatOnlyDate(latest?.fecha ?? new Date().toISOString()));
