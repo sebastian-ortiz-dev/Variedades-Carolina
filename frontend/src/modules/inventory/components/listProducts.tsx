@@ -9,7 +9,10 @@ import type { GetInventoryCatalog, ListParameters } from "../types/inventoryInte
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import useIsVisible from "../hooks/itIsVisible";
 import { GetListInventory, DeleteProduct } from "../services/inventory";
+import { GetMinimumCash } from "../services/minimumCashService";
+import { GetLatestRate } from "../../currency/services/servicesRates";
 import { useLocation } from 'react-router';
+import { calculatePrices } from "../helpers/roundPrices";
 import ProductInfor from "./productInfo";
 import Confirmation from "./confirmation";
 
@@ -32,11 +35,14 @@ function ListProducts({listProducts, setListProducts, payload, changePayload}: l
     const [productBorrar, setProductBorrar] = useState<GetInventoryCatalog>();
     const [confiBorrar, setConfiBorrar] = useState<boolean>(false);
     const query = useQuery({ queryKey: ['productsList', payload], queryFn: () => GetListInventory(payload)});
+    const listCash = useQuery({queryKey: ['cash'], queryFn: () => GetMinimumCash()})
     const products = query.data?.products;
     const nextCursor = query.data?.nextCursor;
     const hasMore = query.data?.more;
     const userData = useOutletContext<UseQueryResult<userdata, Error>>();
     const rolUsuario = userData?.data?.rol ?? "Trabajador";
+    const rateData = useQuery({queryKey:['latestRate'], queryFn: () => GetLatestRate() })
+    const latest = rateData.data?.promedio ?? 0
    
     useEffect(() => {
         return () => {
@@ -173,8 +179,8 @@ function ListProducts({listProducts, setListProducts, payload, changePayload}: l
 
                         <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between bg-amber-50/50 -mx-4 -mb-4 p-3 rounded-b-2xl border-t-amber-100/50">
                             <div>
-                                <span className="text-[10px] font-bold text-amber-800 uppercase block leading-tight">Tasa BCV</span>
-                                <span className="text-lg font-extrabold text-gray-900">744.60 <span className="text-xs text-gray-500 font-bold">VES</span></span>
+                                <span className="text-[10px] font-bold text-green-800 uppercase block leading-tight">Precio en base al BCV</span>
+                                <span className="text-lg font-extrabold text-gray-800">{calculatePrices((product.precio_compra * latest) / product.porcentaje_ganancia, listCash.data?.minimum_cash ?? 10)} {" "}<span className="text-xs text-gray-500 font-bold">BS</span></span>
                             </div>
                             <div className="flex items-center gap-1">
                                 <button type="button" onClick={() => setProduct(product)} title="Información del producto" aria-label="Ver información del producto" className="cursor-pointer p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-50 rounded-lg transition-colors">
