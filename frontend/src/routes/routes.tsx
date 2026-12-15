@@ -10,6 +10,7 @@ import categoriesAndMeasuresPage from "../modules/inventory/pages/categoriesMeas
 import historialMovimientosView from "../modules/inventory/pages/historialMoviments";
 import MovementsPage from "../modules/inventory/pages/movements";
 import RatesPage from "../modules/currency/pages/rates";
+import BanksPage from "../modules/currency/pages/banks";
 
 export const router = createBrowserRouter([
     {
@@ -40,6 +41,7 @@ export const router = createBrowserRouter([
                 path:"currency",
                 children:[
                     {index: true, path:"rates", Component: RatesPage},
+                    { path: "banks", Component: BanksPage },
                 ]
             },
         ]
