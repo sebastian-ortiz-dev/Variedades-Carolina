@@ -59,7 +59,7 @@ function FormBank({editing, nombre, codigo, setNombre, setCodigo, onClose, onSub
             Cancelar
           </button>
 
-          <button type="submit" className="cursor-pointer rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors">
+          <button type="submit" disabled={editing ? mutationUpdate.isPending : mutationCreate.isPending} className="cursor-pointer rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors">
             {editing ? (mutationUpdate.isPending ? 
               (<>
                 <div className="h-6 w-6 rounded-full animate-spin mr-2"><LoaderCircle />Guardando cambios..</div>
