@@ -10,6 +10,12 @@ interface UserData{
 	rol:   string; 
 }
 
+export interface UserListResponse{
+    id:   string;   
+	nombre:  string;
+	correo: string;
+}
+
 export interface UserDataResponse{
     token:   string;     
 	type:     string;     
