@@ -3,7 +3,6 @@ package services
 import (
 	"context"
 	"errors"
-	"fmt"
 	"net/http"
 	"variedades_carolina/src/currency/DTOs"
 	"variedades_carolina/src/currency/repository"
@@ -45,7 +44,6 @@ func CreateBank(ctx context.Context, data *DTOs.CreateBankDTO) (*DTOs.BankItemDT
 }
 
 func UpdateBank(ctx context.Context, id string, data *DTOs.UpdateBankDTO) error {
-	fmt.Println(data)
 	err := repository.UpdateBank(ctx, id, data)
 
 	if err != nil {
