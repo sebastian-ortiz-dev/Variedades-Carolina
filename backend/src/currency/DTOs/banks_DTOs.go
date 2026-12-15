@@ -7,7 +7,7 @@ type CreateBankDTO struct {
 
 type UpdateBankDTO struct {
 	Nombre      *string `json:"nombre"`
-	CodigoBanco *string `json:"codigo_banco" biding:"len=4"`
+	CodigoBanco *string `json:"codigo_banco" biding:"max=4"`
 }
 
 type BankItemDTO struct {
