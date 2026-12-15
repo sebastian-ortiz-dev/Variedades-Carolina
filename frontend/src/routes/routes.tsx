@@ -11,6 +11,7 @@ import historialMovimientosView from "../modules/inventory/pages/historialMovime
 import MovementsPage from "../modules/inventory/pages/movements";
 import RatesPage from "../modules/currency/pages/rates";
 import BanksPage from "../modules/currency/pages/banks";
+import MobilePaymentsPage from "../modules/currency/pages/mobilePayments";
 
 export const router = createBrowserRouter([
     {
@@ -42,6 +43,7 @@ export const router = createBrowserRouter([
                 children:[
                     {index: true, path:"rates", Component: RatesPage},
                     { path: "banks", Component: BanksPage },
+                    { path: "mobile-payments", Component: MobilePaymentsPage },
                 ]
             },
         ]
