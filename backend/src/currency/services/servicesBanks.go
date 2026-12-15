@@ -2,10 +2,13 @@ package services
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"net/http"
 	"variedades_carolina/src/currency/DTOs"
 	"variedades_carolina/src/currency/repository"
 	"variedades_carolina/src/errors"
+    "github.com/jackc/pgx/v5/pgconn"
 )
 
 func ListBanks(ctx context.Context) (*[]DTOs.BankItemDTO, error) {
@@ -26,8 +29,12 @@ func ListBanks(ctx context.Context) (*[]DTOs.BankItemDTO, error) {
 
 func CreateBank(ctx context.Context, data *DTOs.CreateBankDTO) (*DTOs.BankItemDTO, error) {
 	bankCreated, err := repository.CreateNewBank(ctx, data)
-
-	if err != nil {
+	var pgError *pgconn.PgError
+	
+	if errors.As(err, &pgError) && pgError.Code == "23505"{
+		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "Ya existe el banco.", Codigo: "INTERNAL_SERVER_ERROR"}
+		return nil, error_http
+	} else if err != nil {
 		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No se pudo crear el banco.", Codigo: "INTERNAL_SERVER_ERROR"}
 		return nil, error_http
 	}
@@ -38,6 +45,7 @@ func CreateBank(ctx context.Context, data *DTOs.CreateBankDTO) (*DTOs.BankItemDT
 }
 
 func UpdateBank(ctx context.Context, id string, data *DTOs.UpdateBankDTO) error {
+	fmt.Println(data)
 	err := repository.UpdateBank(ctx, id, data)
 
 	if err != nil {
