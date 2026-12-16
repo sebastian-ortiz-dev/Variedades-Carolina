@@ -7,7 +7,7 @@ import type { ApiErrorBody } from "../../../types/errorBody";
 import { GetBanks, PostBank, PatchBank, DeleteBank } from "../services/servicesBanks";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import FormBank from "../components/formBank";
-import DeleteBankCard from "../components/deleteBank";
+import DeleteCard from "../components/deleteCard";
 import ListBanks from "../components/listBanks";
 
 export default function BanksPage() {
@@ -134,7 +134,8 @@ export default function BanksPage() {
       ) : null}
 
       {deleting ? (
-        <DeleteBankCard deleting={deleting} onCancel={() => setDeleting(null)} onDelete={handleDelete} deleteBank={deleteBank}/>
+        <DeleteCard movile={null} bank={deleting}  onCancel={() => setDeleting(null)} onConfirm={() => handleDelete()} isPending={deleteBank.isPending} />
+        
       ) : null}
     </div>
   );

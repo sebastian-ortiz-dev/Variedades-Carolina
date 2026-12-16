@@ -10,7 +10,7 @@ import { GetListUsers } from "../../auth/services/userServices";
 import { GetPayments } from "../services/servicePaymentType";
 import ListMobilePayments from "../components/listMobilePayments";
 import FormMobilePayment from "../components/formMobilePayment";
-import DeactivateMobilePayment from "../components/deactivateMobilePayment";
+import DeleteCard from "../components/deleteCard";
 
 export default function MobilePaymentsPage() {
   const client = useQueryClient();
@@ -145,7 +145,7 @@ export default function MobilePaymentsPage() {
       ) : null}
 
       {deleting ? (
-        <DeactivateMobilePayment deleting={deleting} onCancel={() => setDeleting(null)} onConfirm={handleDeactivate} isPending={deletePayment.isPending} />
+        <DeleteCard movile={deleting} bank={null}  onCancel={() => setDeleting(null)} onConfirm={() => handleDeactivate()} isPending={deletePayment.isPending} />
       ) : null}
     </div>
   );
