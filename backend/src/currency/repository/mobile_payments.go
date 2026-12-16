@@ -53,6 +53,27 @@ func ListMobilePayments(ctx context.Context, data *DTOs.MobilePaymentsQueryFilte
 	return &movils, nil
 }
 
+func ListOneMobilePayments(ctx context.Context, visual string) (*models.PagoMovil, error) {
+	db := config.Poolglobal
+	pool := db.Getpool()
+	sql := `
+	SELECT p.id_pago_visual, u.nombre, p.telefono, p.cedula_rif, b.nombre, b.codigo_banco, t.tipo, p.id_user, p.id_banco, p.tipo FROM currency.pago_movil p 
+	INNER JOIN autenticacion.usuarios u ON p.id_user=u.id_usuario
+	INNER JOIN currency.bancos b ON p.id_banco=b.id_banco
+	INNER JOIN currency.tipo_pago t ON p.tipo=t.id_tipo
+	WHERE p.id_pago_visual = $1 AND p.activo = true ORDER BY id_pago ASC `
+
+	var movil models.PagoMovil
+	err := pool.QueryRow(ctx, sql, visual).Scan(&movil.IdPagoVisual, &movil.NombreUsuario, &movil.Telefono, &movil.CedulaRif, &movil.NombreBanco, &movil.CodigoBanco, &movil.Tipo, &movil.IdUser, &movil.IdBanco, &movil.IdTipo)
+
+	if err != nil {
+		fmt.Println(err)
+		return nil, err
+	}
+
+	return &movil, nil
+}
+
 func CreateNewMobilePayment(ctx context.Context, data *DTOs.CreateMobilePaymentDTO, user int, banco int, tipo int) (*models.PagoMovil, error) {
 	db := config.Poolglobal
 	pool := db.Getpool()
@@ -74,6 +95,7 @@ func UpdateMobilePayment(ctx context.Context, id_pago string, banco int, tipo in
 	sql := "UPDATE currency.pago_movil "
 
 	query, dataDb := BuildUpdateMovile(sql, *data.Telefono, banco, *data.CedulaRif, tipo, idUser, id_pago)
+	fmt.Println(query, dataDb)
 
 	update, err := pool.Exec(ctx, query, dataDb...)
 

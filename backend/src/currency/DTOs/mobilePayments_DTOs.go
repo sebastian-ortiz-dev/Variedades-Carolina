@@ -5,7 +5,7 @@ type MobilePaymentsQueryFilterDTO struct {
 }
 
 type MobilePaymentItemDTO struct {
-	Id            int     `json:"id"`
+	Id            string    `json:"id"`
 	NombreUsuario string  `json:"nombre_usuario"`
 	Telefono      string  `json:"telefono"`
 	CedulaRif     string  `json:"cedula_rif"`
@@ -15,7 +15,7 @@ type MobilePaymentItemDTO struct {
 }
 
 type MobileOnePaymentItemDTO struct {
-	Id            int     `json:"id"`
+	Id            string    `json:"id"`
 	Telefono      string  `json:"telefono"`
 	CedulaRif     string  `json:"cedula_rif"`
 }
