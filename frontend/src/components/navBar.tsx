@@ -116,7 +116,7 @@ function NavBarComponent({ hidden, setHidden, userData }: propHidden){
                         <div onClick={() => navigate("/currency/mobile-payments")} className='h-10 cursor-pointer pt-2 duration-200 hover:duration-250 hover:bg-amber-300 hover:text-white hover:pl-6'>
                             <h2 className='ml-4'>Pago móvil</h2>
                         </div>
-                        <div className='h-10 cursor-pointer pt-2 duration-200 hover:duration-250 hover:bg-amber-300 hover:text-white hover:pl-6'>
+                        <div onClick={() => navigate("/currency/operator-tariffs")} className='h-10 cursor-pointer pt-2 duration-200 hover:duration-250 hover:bg-amber-300 hover:text-white hover:pl-6'>
                             <h2 className='ml-4'>Tarifas de operadoras</h2>
                         </div>
                     </div>

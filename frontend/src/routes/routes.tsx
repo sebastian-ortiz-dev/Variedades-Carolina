@@ -12,6 +12,7 @@ import MovementsPage from "../modules/inventory/pages/movements";
 import RatesPage from "../modules/currency/pages/rates";
 import BanksPage from "../modules/currency/pages/banks";
 import MobilePaymentsPage from "../modules/currency/pages/mobilePayments";
+import OperatorTariffsPage from "../modules/currency/pages/operatorTariffs";
 
 export const router = createBrowserRouter([
     {
@@ -44,6 +45,7 @@ export const router = createBrowserRouter([
                     {index: true, path:"rates", Component: RatesPage},
                     { path: "banks", Component: BanksPage },
                     { path: "mobile-payments", Component: MobilePaymentsPage },
+                    { path: "operator-tariffs", Component: OperatorTariffsPage },
                 ]
             },
         ]
