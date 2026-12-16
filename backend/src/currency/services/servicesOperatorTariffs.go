@@ -58,6 +58,17 @@ func CreateOperatorTariff(ctx context.Context, data *DTOs.CreateOperatorTariffDT
 	return &tariffs, nil
 }
 
+func DeleteOperatorTariff(ctx context.Context, operadora string) error {
+	err := repository.DeleteOperatorTariff(ctx, operadora)
+
+	if err != nil {
+		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No se pudo eliminar la operadora.", Codigo: "INTERNAL_SERVER_ERROR"}
+		return error_http
+	}
+
+	return nil
+}
+
 func UpdateOperatorTariff(ctx context.Context, operadora string, data *DTOs.UpdateOperatorTariffDTO) error {
 	trim := bytes.TrimSpace([]byte(data.Tarifas))
 

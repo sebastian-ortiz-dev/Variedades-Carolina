@@ -63,6 +63,34 @@ func CreateOperatorTariff(c *gin.Context) {
 }
 
 // @Security     BearerAuth
+// @Summary      Delete an operator tariff.
+// @Description  Delete an operator and its tariffs by its name.
+// @Tags         currency
+// @Produce      json
+// @Param        operadora  path  string  true  "Nombre de la operadora"
+// @Success      204  "Operadora eliminada"
+// @Failure      400  {object}  errorHttp.HttpError  "bad request"
+// @Failure      404  {object}  errorHttp.HttpError  "operadora no encontrada"
+// @Failure      500  {object}  errorHttp.HttpError  "Internal server error"
+// @router       /currency/operator-tariffs/{operadora}  [DELETE]
+func DeleteOperatorTariff(c *gin.Context) {
+	ctx := c.Request.Context()
+	operadora := helpers.FirtsLetterUpper(c.Param("operadora"))
+
+	if operadora == "" {
+		c.Error(&errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Los datos enviados son invalidos", Codigo: "BAD_REQUEST"})
+		return
+	}
+
+	if err := services.DeleteOperatorTariff(ctx, operadora); err != nil {
+		c.Error(err)
+		return
+	}
+
+	c.Status(http.StatusNoContent)
+}
+
+// @Security     BearerAuth
 // @Summary      Update an operator tariff.
 // @Description  Update the tariffs of an operator by its name.
 // @Tags         currency

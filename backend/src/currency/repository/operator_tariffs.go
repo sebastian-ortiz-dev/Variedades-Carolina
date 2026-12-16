@@ -13,7 +13,7 @@ import (
 func ListOperatorTariffs(ctx context.Context) (*[]models.TarifasOperadoras, error) {
 	db := config.Poolglobal
 	pool := db.Getpool()
-	sql := "SELECT operadora, tarifas, ultima_actua FROM currency.tarifas_operadoras ORDER BY operadora ASC"
+	sql := "SELECT operadora, tarifas, ultima_actua FROM currency.tarifas_operadoras WHERE borrado = false ORDER BY operadora ASC"
 
 	rows, err := pool.Query(ctx, sql)
 
@@ -59,6 +59,24 @@ func CreateOperatorTariff(ctx context.Context, data *DTOs.CreateOperatorTariffDT
 	}
 
 	return &modelTariff, nil
+}
+
+func DeleteOperatorTariff(ctx context.Context, operadora string) error {
+	db := config.Poolglobal
+	pool := db.Getpool()
+	sql := "UPDATE currency.tarifas_operadoras SET borrado = true WHERE operadora = $1"
+
+	deleted, err := pool.Exec(ctx, sql, operadora)
+
+	if err != nil {
+		return err
+	}
+
+	if deleted.RowsAffected() == 0 {
+		return fmt.Errorf("No se ha eliminado ningun recurso")
+	}
+
+	return nil
 }
 
 func UpdateOperatorTariff(ctx context.Context, operadora string, data *DTOs.UpdateOperatorTariffDTO) error {
