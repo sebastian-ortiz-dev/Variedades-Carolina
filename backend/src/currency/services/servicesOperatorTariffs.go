@@ -39,11 +39,11 @@ func CreateOperatorTariff(ctx context.Context, data *DTOs.CreateOperatorTariffDT
 	trim := bytes.TrimSpace([]byte(data.Tarifas))
 
 	if len(trim) == 0 || bytes.Equal(trim, []byte("null")) {
-		return nil, fmt.Errorf("Datos de las tarifas corrupto")
+		return nil, fmt.Errorf("Datos de las tarifas corruptos.")
 	}
 
 	if !json.Valid(trim) {
-		return nil, fmt.Errorf("La tarifa no es valida")
+		return nil, fmt.Errorf("La tarifa no es válida.")
 	}
 
 	tariff, err := repository.CreateOperatorTariff(ctx, data)
@@ -62,11 +62,11 @@ func UpdateOperatorTariff(ctx context.Context, operadora string, data *DTOs.Upda
 	trim := bytes.TrimSpace([]byte(data.Tarifas))
 
 	if len(trim) == 0 || bytes.Equal(trim, []byte("null")) {
-		return fmt.Errorf("Datos de las tarifas corrupto")
+		return fmt.Errorf("Datos de las tarifas corruptos.")
 	}
 
 	if !json.Valid(trim) {
-		return fmt.Errorf("La tarifa no es valida")
+		return fmt.Errorf("La tarifa no es válida.")
 	}
 
 	err := repository.UpdateOperatorTariff(ctx, operadora, data)
