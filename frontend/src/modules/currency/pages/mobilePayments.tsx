@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { UseQueryResult } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
-import { useOutletContext } from "react-router";
 import { Plus } from "lucide-react";
 import type { CreateMobilePaymentPayload, MobilePaymentFormValues, MobilePaymentItem, UpdateMobilePaymentPayload } from "../types/mobilePayments";
-import type { userdata } from "../../../types/interfacesUser";
 import type { ApiErrorBody } from "../../../types/errorBody";
 import { DeleteMobilePayments, GetMobilePayments, PatchMobilePayments, PostMobilePayments } from "../services/servicesMobilePayments";
 import { GetBanks } from "../services/servicesBanks";
@@ -17,14 +14,13 @@ import DeactivateMobilePayment from "../components/deactivateMobilePayment";
 
 export default function MobilePaymentsPage() {
   const client = useQueryClient();
-  const userData = useOutletContext<UseQueryResult<userdata, Error>>();
-  const [isActive, setIsActive] = useState(true);
-  const [formOpen, setFormOpen] = useState(false);
+  const [isActive, setIsActive] = useState<boolean>(true);
+  const [formOpen, setFormOpen] = useState<boolean>(false);
   const [error, setError] = useState<string>()
   const [message, setMessage] = useState<string>()
   const [editing, setEditing] = useState<MobilePaymentItem | null>(null);
   const [deleting, setDeleting] = useState<MobilePaymentItem | null>(null);
-  const mobileData = useQuery({queryKey:["mobile-payments"], queryFn: GetMobilePayments});
+  const mobileData = useQuery({queryKey:["mobile-payments", isActive], queryFn: () => GetMobilePayments(isActive)});
   const usersData = useQuery({queryKey:["usersList"], queryFn: GetListUsers});
   const bankData = useQuery({queryKey:["banks"], queryFn: GetBanks});
   const paymentData = useQuery({queryKey:["payments"], queryFn: GetPayments});
@@ -34,7 +30,6 @@ export default function MobilePaymentsPage() {
   const listUser = usersData.data;
   const banks = bankData.data;
   const paymentTypes = paymentData.data;
-  const [user, setUser] = useState(editing ? listUser?.find((type) => type.nombre === editing.nombre_usuario)?.id ?? "" : "");
 
   const timeoutNotification = setTimeout(() => {
     setMessage("");
@@ -57,9 +52,8 @@ export default function MobilePaymentsPage() {
   };
 
   const handleSubmit = async (values: MobilePaymentFormValues) => {
-    const idUser = userData.data?.id;
 
-    if(!user){
+    if(!values.id_user){
       setError("No se pudo obtener el usuario.");
       return;
     }
@@ -69,12 +63,16 @@ export default function MobilePaymentsPage() {
       cedula_rif: values.cedula_rif,
       id_banco: values.id_banco,
       tipo: values.tipo,
-      id_user: user,
+      id_user: values.id_user,
     };
 
     try{
       if(editing != null){
-        const payload: UpdateMobilePaymentPayload = {id: user, telefono: values.telefono, cedula_rif: values.cedula_rif, id_banco: values.id_banco, tipo: values.tipo, id_user: idUser};
+        if(!editing.id){
+          setError("No se pudo obtener el id del pago movil.");
+          return;
+        }
+        const payload: UpdateMobilePaymentPayload = {id: editing.id, telefono: values.telefono, cedula_rif: values.cedula_rif, id_banco: values.id_banco, tipo: values.tipo, id_user: values.id_user};
         await updatePayment.mutateAsync(payload);
         setEditing(null);
         setMessage(`Pago móvil: ${values.telefono} fue actualizado.`);
@@ -143,7 +141,7 @@ export default function MobilePaymentsPage() {
       </div>
 
       {formOpen ? (
-        <FormMobilePayment editing={editing} banks={banks} paymentTypes={paymentTypes} onClose={() => setFormOpen(false)} onSubmit={handleSubmit} listUser={listUser} user={user} setUser={setUser} mutationCreate={createPayment} mutationUpdate={updatePayment} />
+        <FormMobilePayment editing={editing} banks={banks} paymentTypes={paymentTypes} onClose={() => setFormOpen(false)} onSubmit={handleSubmit} listUser={listUser} mutationCreate={createPayment} mutationUpdate={updatePayment} />
       ) : null}
 
       {deleting ? (

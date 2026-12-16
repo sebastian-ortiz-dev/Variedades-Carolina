@@ -1,8 +1,8 @@
 import type { MobilePaymentItem, CreateMobilePaymentPayload, UpdateMobilePaymentPayload } from "../types/mobilePayments";
 import { ApiClient } from "../../../config/axiosConfig";
 
-export const GetMobilePayments = async(): Promise<MobilePaymentItem[]> => {
-    const data = await ApiClient.get<MobilePaymentItem[]>("/currency/mobile-payments");
+export const GetMobilePayments = async(active: boolean): Promise<MobilePaymentItem[]> => {
+    const data = await ApiClient.get<MobilePaymentItem[]>("/currency/mobile-payments", {params: {activo: active}});
     return data.data;
 }
 

@@ -15,22 +15,21 @@ interface PropsFormMobilePayment {
   onClose: () => void;
   onSubmit: (values: MobilePaymentFormValues) => void;
   listUser: UserListResponse[] | undefined;
-  user: string;
-  setUser: React.Dispatch<React.SetStateAction<string>>;
   mutationCreate: UseMutationResult<AxiosResponse<any>, Error, CreateMobilePaymentPayload, unknown>;
   mutationUpdate: UseMutationResult<AxiosResponse<any>, Error, UpdateMobilePaymentPayload, unknown>;
 }
 
-function FormMobilePayment({ editing, banks, paymentTypes, onClose, onSubmit, listUser, user, setUser, mutationCreate, mutationUpdate }: PropsFormMobilePayment) {
+function FormMobilePayment({ editing, banks, paymentTypes, onClose, onSubmit, listUser, mutationCreate, mutationUpdate }: PropsFormMobilePayment) {
   const [telefono, setTelefono] = useState(editing?.telefono ?? "");
   const [cedulaRif, setCedulaRif] = useState(editing?.cedula_rif ?? "");
   const [idBanco, setIdBanco] = useState(editing ? banks?.find((bank) => bank.nombre === editing.nombre_banco)?.id ?? "" : "");
   const [tipo, setTipo] = useState(editing ? paymentTypes?.find((type) => type.nombre === editing.tipo)?.id ?? "" : "");
+  const [user, setUser] = useState(editing ? listUser?.find((type) => type.nombre === editing.nombre_usuario)?.id ?? "" : "");
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     if (!telefono || !cedulaRif || !idBanco || !tipo) return;
-    onSubmit({ telefono, cedula_rif: cedulaRif, id_banco: idBanco, tipo });
+    onSubmit({ telefono, cedula_rif: cedulaRif, id_banco: idBanco, tipo, id_user: user });
   };
 
   return (
@@ -69,7 +68,7 @@ function FormMobilePayment({ editing, banks, paymentTypes, onClose, onSubmit, li
             <select required value={user} onChange={(event) => setUser(event.target.value)} className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/30">
               <option value="" disabled>Selecciona un Usuario</option>
               {listUser?.map((user) => (
-                <option key={user.id} value={user.id}>Nombre:{user.nombre} Correo:{user.correo}</option>
+                <option key={user.id} value={user.id}>{user.nombre} Correo:{user.correo}</option>
               ))}
             </select>
           </label>
@@ -100,13 +99,15 @@ function FormMobilePayment({ editing, banks, paymentTypes, onClose, onSubmit, li
             Cancelar
           </button>
 
-          <button type="submit" disabled={editing ? mutationUpdate.isPending : mutationCreate.isPending} className="cursor-pointer rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors disabled:opacity-60">
+          <button type="submit" disabled={editing ? mutationUpdate.isPending : mutationCreate.isPending} className="flex cursor-pointer rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors disabled:opacity-60">
             {editing ? (mutationUpdate.isPending ? 
               (<>
-                <div className="h-6 w-6 rounded-full animate-spin mr-2"><LoaderCircle />Guardando cambios..</div>
+                <p>Guardando cambios..</p>
+                <div className="h-6 w-6 rounded-full animate-spin ml-1.5"><LoaderCircle /></div>
               </>) : "Guardar cambios") : (mutationCreate.isPending ? 
               (<>
-                <div className="h-6 w-6 rounded-full animate-spin mr-2"><LoaderCircle />Creando..</div>
+                <p>Creando</p>
+                <div className="h-6 w-6 rounded-full animate-spin ml-1.5"><LoaderCircle /></div>
               </>) : "Crear pago móvil")}
           </button>
         </div>

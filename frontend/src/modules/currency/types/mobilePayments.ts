@@ -13,6 +13,7 @@ export interface MobilePaymentFormValues {
   cedula_rif: string;
   id_banco: string;
   tipo: string;
+  id_user: string;
 }
 
 export interface CreateMobilePaymentPayload extends MobilePaymentFormValues {
