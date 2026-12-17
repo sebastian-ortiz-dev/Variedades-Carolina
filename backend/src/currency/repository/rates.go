@@ -153,11 +153,11 @@ func UpsertRate(ctx context.Context, data *DTOs.RateGetDTO) (*models.HistorialTa
 	)
 
 	if errors.Is(err, pgx.ErrNoRows) {
-		sqlCreate := `INSERT INTO currency.historial_tasas (id_tasas_visual, moneda, promedio, fuente, fecha_tasa, ultima_actualizacion)
-		VALUES ($1, $2, $3, $4, $5, $6)
-		RETURNING id_tasa, id_tasas_visual, moneda, promedio, fuente, fecha_tasa, ultima_actualizacion`
+		sqlCreate := `INSERT INTO currency.historial_tasas (id_tasas_visual, moneda, promedio, fuente, fecha_tasa)
+		VALUES ($1, $2, $3, $4, $5)
+		RETURNING id_tasa, id_tasas_visual, moneda, promedio, fuente, fecha_tasa`
 
-		err = tx.QueryRow(ctx, sqlCreate, uuid.New().String(), data.Moneda, data.Promedio, data.Fuente, data.FechaActualizacion, data.FechaActualizacion).Scan(
+		err = tx.QueryRow(ctx, sqlCreate, uuid.New().String(), data.Moneda, data.Promedio, data.Fuente, data.FechaActualizacion).Scan(
 			&tasa.Id,
 			&tasa.IdTasasVisual,
 			&tasa.Moneda,
