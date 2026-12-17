@@ -206,35 +206,50 @@ CREATE TABLE IF NOT EXISTS "ventas"."parametros" (
 CREATE TABLE IF NOT EXISTS "currency"."historial_tasas" (
   "id_tasa" SERIAL PRIMARY KEY,
   "id_tasas_visual" varchar(250) UNIQUE NOT NULL,
-  "id_tasas_codigo" varchar(250) UNIQUE NOT NULL,
   "fecha_tasa" date UNIQUE NOT NULL,
-  "valores_currency" jsonb NOT NULL,
-  "ultima_actualizacion" timestamp DEFAULT (now())
+  "ultima_actualizacion" timestamptz DEFAULT (now()),
+  "moneda" varchar(150) NOT NULL,
+  "promedio" numeric(18,8) NOT NULL,
+  "fuente" varchar(150) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS "currency"."bancos" (
   "id_banco" SERIAL PRIMARY KEY,
   "nombre" varchar(250) UNIQUE NOT NULL,
-  "codigo_banco" varchar(250) UNIQUE
+  "codigo_banco" varchar(250) UNIQUE,
+  "borrado" bool DEFAULT true,
+  "id_visible_banco" varchar(250) UNIQUE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS "currency"."tipo_pago" (
+  "id_tipo" BIGSERIAL PRIMARY KEY,
+  "tipo" varchar(100) NOT NULL,
+  "id_visual_tipo" varchar(250) DEFAULT gen_random_uuid() NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS "currency"."tarifas_operadoras" (
-  "id" bigserial PRIMARY KEY NOT NULL,
-  "id_visual" varchar(500) UNIQUE NOT NULL,
-  "operadora" varchar(500) UNIQUE NOT NULL,
+  "id" BIGSERIAL PRIMARY KEY,
+  "id_visual" varchar(200) NOT NULL,
+  "operadora" varchar(200) NOT NULL,
   "tarifas" jsonb,
-  "ultima_actua" timestamptz,
-  "borrado" bool NOT NULL DEFAULT 'false'
+  "borrado" bool DEFAULT false NOT NULL,
+  "ultima_actua" timestamptz
 );
 
 CREATE TABLE IF NOT EXISTS "currency"."pago_movil" (
-  "id_movil" SERIAL PRIMARY KEY,
-  "id_movil_visual" int UNIQUE NOT NULL,
-  "id_user" int NOT NULL,
+  "id_pago" SERIAL PRIMARY KEY,
+  "id_pago_visual" varchar(200) UNIQUE NOT NULL,
+  "id_user" int,
   "telefono" varchar(250) NOT NULL,
   "id_banco" int NOT NULL,
-  "activo" bool NOT NULL DEFAULT 'True'
+  "activo" bool DEFAULT true NOT NULL,
+  "cedula_rif" varchar(250) NOT NULL,
+  "tipo" bigint NOT NULL
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS "operadora_borrado_idx" ON "currency"."tarifas_operadoras" ("operadora") WHERE ("borrado" = false);
+
+CREATE UNIQUE INDEX IF NOT EXISTS "pago_movil_unico_telefono_user" ON "currency"."pago_movil" ("id_user", "telefono") WHERE ("activo" = true);
 
 CREATE TABLE IF NOT EXISTS "deudores"."clientes" (
   "id_cliente" SERIAL PRIMARY KEY,
@@ -315,8 +330,6 @@ COMMENT ON COLUMN "ventas"."historial_cierre"."fecha_cierre" IS 'Fecha y hora ex
 
 COMMENT ON COLUMN "currency"."historial_tasas"."fecha_tasa" IS 'Una fila por día para evitar duplicados';
 
-COMMENT ON COLUMN "currency"."historial_tasas"."valores_currency" IS 'Objeto NoSQL flexible: {"EUR": 0.92, "VES": 36.5, "COP": 3900}';
-
 COMMENT ON COLUMN "deudores"."cuentas_por_cobrar"."estado_cuenta" IS 'false = Abierta/Debe, true = Cerrada/Pagada';
 
 COMMENT ON COLUMN "deudores"."cuentas_por_cobrar"."id_venta_final" IS 'ID de la factura generada en ventas al cerrar la cuenta';
@@ -378,3 +391,5 @@ ALTER TABLE "inventario"."historial" ADD FOREIGN KEY ("id_usuario") REFERENCES "
 ALTER TABLE "currency"."pago_movil" ADD FOREIGN KEY ("id_banco") REFERENCES "currency"."bancos" ("id_banco") DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE "currency"."pago_movil" ADD FOREIGN KEY ("id_user") REFERENCES "autenticacion"."usuarios" ("id_usuario") DEFERRABLE INITIALLY IMMEDIATE;
+
+ALTER TABLE "currency"."pago_movil" ADD FOREIGN KEY ("tipo") REFERENCES "currency"."tipo_pago" ("id_tipo") DEFERRABLE INITIALLY IMMEDIATE;
