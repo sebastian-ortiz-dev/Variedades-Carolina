@@ -64,25 +64,25 @@ func CreateOperatorTariff(c *gin.Context) {
 
 // @Security     BearerAuth
 // @Summary      Delete an operator tariff.
-// @Description  Delete an operator and its tariffs by its name.
+// @Description  Soft delete an operator and its tariffs by its visual id.
 // @Tags         currency
 // @Produce      json
-// @Param        operadora  path  string  true  "Nombre de la operadora"
+// @Param        id   path  string  true  "ID visual de la operadora"
 // @Success      204  "Operadora eliminada"
 // @Failure      400  {object}  errorHttp.HttpError  "bad request"
 // @Failure      404  {object}  errorHttp.HttpError  "operadora no encontrada"
 // @Failure      500  {object}  errorHttp.HttpError  "Internal server error"
-// @router       /currency/operator-tariffs/{operadora}  [DELETE]
+// @router       /currency/operator-tariffs/{id}  [DELETE]
 func DeleteOperatorTariff(c *gin.Context) {
 	ctx := c.Request.Context()
-	operadora := helpers.FirtsLetterUpper(c.Param("operadora"))
+	id := c.Param("id")
 
-	if operadora == "" {
+	if id == "" {
 		c.Error(&errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Los datos enviados son invalidos", Codigo: "BAD_REQUEST"})
 		return
 	}
 
-	if err := services.DeleteOperatorTariff(ctx, operadora); err != nil {
+	if err := services.DeleteOperatorTariff(ctx, id); err != nil {
 		c.Error(err)
 		return
 	}
@@ -92,28 +92,34 @@ func DeleteOperatorTariff(c *gin.Context) {
 
 // @Security     BearerAuth
 // @Summary      Update an operator tariff.
-// @Description  Update the tariffs of an operator by its name.
+// @Description  Update the name and the tariffs of an operator by its visual id.
 // @Tags         currency
 // @Accept       json
 // @Produce      json
-// @Param        operadora  path  string                          true  "Nombre de la operadora"
-// @Param        data       body  DTOs.UpdateOperatorTariffDTO    true  "Tarifas de la operadora"
-// @Success      204  "Tarifas actualizadas"
+// @Param        id    path  string                        true  "ID visual de la operadora"
+// @Param        data  body  DTOs.UpdateOperatorTariffDTO  true  "Datos de la operadora"
+// @Success      204  "Operadora actualizada"
 // @Failure      400  {object}  errorHttp.HttpError  "bad request"
 // @Failure      404  {object}  errorHttp.HttpError  "operadora no encontrada"
+// @Failure      409  {object}  errorHttp.HttpError  "operadora ya existe"
 // @Failure      500  {object}  errorHttp.HttpError  "Internal server error"
-// @router       /currency/operator-tariffs/{operadora}  [PATCH]
+// @router       /currency/operator-tariffs/{id}  [PATCH]
 func UpdateOperatorTariff(c *gin.Context) {
 	ctx := c.Request.Context()
-	operadora := helpers.FirtsLetterUpper(c.Param("operadora"))
+	id := c.Param("id")
 
 	var data DTOs.UpdateOperatorTariffDTO
-	if err := c.ShouldBindJSON(&data); err != nil || operadora == "" {
+	if err := c.ShouldBindJSON(&data); err != nil || id == "" {
 		c.Error(&errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Los datos enviados son invalidos", Codigo: "BAD_REQUEST"})
 		return
 	}
 
-	err := services.UpdateOperatorTariff(ctx, operadora, &data)
+	if data.Operadora != nil {
+		nombre := helpers.FirtsLetterUpper(*data.Operadora)
+		data.Operadora = &nombre
+	}
+
+	err := services.UpdateOperatorTariff(ctx, id, &data)
 
 	if err != nil {
 		c.Error(err)

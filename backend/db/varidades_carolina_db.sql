@@ -219,9 +219,12 @@ CREATE TABLE IF NOT EXISTS "currency"."bancos" (
 );
 
 CREATE TABLE IF NOT EXISTS "currency"."tarifas_operadoras" (
-  "operadora" varchar(500) PRIMARY KEY NOT NULL,
-  "tarifas" jsonb NOT NULL,
-  "ultima_actua" timestamp NOT NULL
+  "id" bigserial PRIMARY KEY NOT NULL,
+  "id_visual" varchar(500) UNIQUE NOT NULL,
+  "operadora" varchar(500) UNIQUE NOT NULL,
+  "tarifas" jsonb,
+  "ultima_actua" timestamptz,
+  "borrado" bool NOT NULL DEFAULT 'false'
 );
 
 CREATE TABLE IF NOT EXISTS "currency"."pago_movil" (

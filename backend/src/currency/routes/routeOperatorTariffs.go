@@ -9,6 +9,6 @@ import (
 func RegisterOperatorTariffs(groupOperatorTariffs *gin.RouterGroup) {
 	groupOperatorTariffs.GET("/operator-tariffs", handlers.ListOperatorTariffs)
 	groupOperatorTariffs.POST("/operator-tariffs", middlewares.AdminRequire(), handlers.CreateOperatorTariff)
-	groupOperatorTariffs.PATCH("/operator-tariffs/:operadora", middlewares.AdminRequire(), handlers.UpdateOperatorTariff)
-	groupOperatorTariffs.DELETE("/operator-tariffs/:operadora", middlewares.AdminRequire(), handlers.DeleteOperatorTariff)
+	groupOperatorTariffs.PATCH("/operator-tariffs/:id", middlewares.AdminRequire(), handlers.UpdateOperatorTariff)
+	groupOperatorTariffs.DELETE("/operator-tariffs/:id", middlewares.AdminRequire(), handlers.DeleteOperatorTariff)
 }

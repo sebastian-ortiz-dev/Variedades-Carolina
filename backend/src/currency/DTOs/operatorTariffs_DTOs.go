@@ -6,9 +6,10 @@ import (
 )
 
 type OperatorTariffItemDTO struct {
+	Id          string          `json:"id"`
 	Operadora   string          `json:"operadora"`
 	Tarifas     json.RawMessage `json:"tarifas"`
-	UltimaActua time.Time       `json:"ultima_actua"`
+	UltimaActua *time.Time      `json:"ultima_actua"`
 }
 
 type CreateOperatorTariffDTO struct {
@@ -17,5 +18,6 @@ type CreateOperatorTariffDTO struct {
 }
 
 type UpdateOperatorTariffDTO struct {
-	Tarifas json.RawMessage `json:"tarifas" binding:"required"`
+	Operadora *string         `json:"operadora"`
+	Tarifas   json.RawMessage `json:"tarifas" binding:"required"`
 }

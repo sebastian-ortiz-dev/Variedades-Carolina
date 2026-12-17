@@ -8,12 +8,14 @@ import (
 	"variedades_carolina/src/config"
 	"variedades_carolina/src/currency/DTOs"
 	"variedades_carolina/src/currency/models"
+
+	"github.com/google/uuid"
 )
 
 func ListOperatorTariffs(ctx context.Context) (*[]models.TarifasOperadoras, error) {
 	db := config.Poolglobal
 	pool := db.Getpool()
-	sql := "SELECT operadora, tarifas, ultima_actua FROM currency.tarifas_operadoras WHERE borrado = false ORDER BY operadora ASC"
+	sql := "SELECT id_visual, operadora, tarifas, ultima_actua FROM currency.tarifas_operadoras WHERE borrado = false ORDER BY operadora ASC"
 
 	rows, err := pool.Query(ctx, sql)
 
@@ -26,6 +28,7 @@ func ListOperatorTariffs(ctx context.Context) (*[]models.TarifasOperadoras, erro
 		var tariff models.TarifasOperadoras
 		var rawTarifas []byte
 		err := rows.Scan(
+			&tariff.IdVisual,
 			&tariff.Operadora,
 			&rawTarifas,
 			&tariff.UltimaActua,
@@ -49,24 +52,24 @@ func ListOperatorTariffs(ctx context.Context) (*[]models.TarifasOperadoras, erro
 func CreateOperatorTariff(ctx context.Context, data *DTOs.CreateOperatorTariffDTO) (*models.TarifasOperadoras, error) {
 	db := config.Poolglobal
 	pool := db.Getpool()
-	sql := "INSERT INTO currency.tarifas_operadoras(operadora, tarifas) VALUES ($1, $2) returning operadora, tarifas"
+	sql := "INSERT INTO currency.tarifas_operadoras(id_visual, operadora, tarifas, borrado) VALUES ($1, $2, $3, $4, false) returning id_visual, operadora, tarifas, ultima_actua"
 
 	var modelTariff models.TarifasOperadoras
-	err := pool.QueryRow(ctx, sql, data.Operadora, data.Tarifas).Scan(&modelTariff.Operadora, &modelTariff.Tarifas)
+	err := pool.QueryRow(ctx, sql, uuid.New(), data.Operadora, data.Tarifas).Scan(&modelTariff.IdVisual, &modelTariff.Operadora, &modelTariff.Tarifas, &modelTariff.UltimaActua)
 
-	if err != nil{
+	if err != nil {
 		return nil, err
 	}
 
 	return &modelTariff, nil
 }
 
-func DeleteOperatorTariff(ctx context.Context, operadora string) error {
+func DeleteOperatorTariff(ctx context.Context, id string) error {
 	db := config.Poolglobal
 	pool := db.Getpool()
-	sql := "UPDATE currency.tarifas_operadoras SET borrado = true WHERE operadora = $1"
+	sql := "UPDATE currency.tarifas_operadoras SET borrado = true WHERE id_visual = $1 AND borrado = false"
 
-	deleted, err := pool.Exec(ctx, sql, operadora)
+	deleted, err := pool.Exec(ctx, sql, id)
 
 	if err != nil {
 		return err
@@ -79,15 +82,15 @@ func DeleteOperatorTariff(ctx context.Context, operadora string) error {
 	return nil
 }
 
-func UpdateOperatorTariff(ctx context.Context, operadora string, data *DTOs.UpdateOperatorTariffDTO) error {
+func UpdateOperatorTariff(ctx context.Context, id string, data *DTOs.UpdateOperatorTariffDTO) error {
 	db := config.Poolglobal
 	pool := db.Getpool()
-	sql := "UPDATE currency.tarifas_operadoras SET tarifas = $1, ultima_actua = $2 WHERE operadora = $3"
+	sql := "UPDATE currency.tarifas_operadoras SET operadora = $1, tarifas = $2, ultima_actua = $3 WHERE id_visual = $4 AND borrado = false"
 	actualizacion := time.Now()
 
-	update, err := pool.Exec(ctx, sql, data.Tarifas, actualizacion, operadora)
+	update, err := pool.Exec(ctx, sql, data.Operadora, data.Tarifas, actualizacion, id)
 
-	if err != nil{
+	if err != nil {
 		return err
 	}
 
