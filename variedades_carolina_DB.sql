@@ -184,10 +184,10 @@ ALTER SEQUENCE autenticacion.usuarios_id_usuario_seq OWNED BY autenticacion.usua
 
 CREATE TABLE IF NOT EXISTS currency.bancos (
     id_banco integer NOT NULL,
-    id_visible_banco character varying(250) NOT NULL,
     nombre character varying(250) NOT NULL,
     codigo_banco character varying(250),
-    borrado boolean DEFAULT true
+    borrado boolean DEFAULT true,
+    id_visible_banco character varying(250) NOT NULL
 );
 
 
@@ -222,11 +222,11 @@ ALTER SEQUENCE currency.bancos_id_banco_seq OWNED BY currency.bancos.id_banco;
 CREATE TABLE IF NOT EXISTS currency.historial_tasas (
     id_tasa integer NOT NULL,
     id_tasas_visual character varying(250) NOT NULL,
+    fecha_tasa date NOT NULL,
+    ultima_actualizacion timestamp with time zone DEFAULT now(),
     moneda character varying(150) NOT NULL,
     promedio numeric(18,8) NOT NULL,
-    fuente character varying(150) NOT NULL,
-    fecha_tasa date NOT NULL,
-    ultima_actualizacion timestamp with time zone DEFAULT now()
+    fuente character varying(150) NOT NULL
 );
 
 
@@ -269,13 +269,13 @@ ALTER SEQUENCE currency.historial_tasas_id_tasa_seq OWNED BY currency.historial_
 
 CREATE TABLE IF NOT EXISTS currency.pago_movil (
     id_pago integer NOT NULL,
-    id_pago_visual integer NOT NULL,
+    id_pago_visual character varying(200) NOT NULL,
     id_user integer,
     telefono character varying(250) NOT NULL,
     id_banco integer NOT NULL,
+    activo boolean DEFAULT true NOT NULL,
     cedula_rif character varying(250) NOT NULL,
-    tipo bigint NOT NULL,
-    activo boolean DEFAULT true NOT NULL
+    tipo bigint NOT NULL
 );
 
 
@@ -308,10 +308,35 @@ ALTER SEQUENCE currency.pago_movil_id_movil_seq OWNED BY currency.pago_movil.id_
 --
 
 CREATE TABLE IF NOT EXISTS currency.tarifas_operadoras (
-    operadora character varying(500) NOT NULL,
-    tarifas jsonb NOT NULL,
-    ultima_actua timestamp with time zone NOT NULL
+    id bigint NOT NULL,
+    id_visual character varying(200) NOT NULL,
+    operadora character varying(200) NOT NULL,
+    tarifas jsonb,
+    borrado boolean DEFAULT false NOT NULL,
+    ultima_actua timestamp with time zone
 );
+
+
+--
+-- TOC entry 286 (class 1259 OID 254087)
+-- Name: tarifas_operadoras_id_seq; Type: SEQUENCE; Schema: currency; Owner: -
+--
+
+CREATE SEQUENCE IF NOT EXISTS currency.tarifas_operadoras_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- TOC entry 5306 (class 0 OID 0)
+-- Dependencies: 286
+-- Name: tarifas_operadoras_id_seq; Type: SEQUENCE OWNED BY; Schema: currency; Owner: -
+--
+
+ALTER SEQUENCE currency.tarifas_operadoras_id_seq OWNED BY currency.tarifas_operadoras.id;
 
 
 --
@@ -321,7 +346,8 @@ CREATE TABLE IF NOT EXISTS currency.tarifas_operadoras (
 
 CREATE TABLE IF NOT EXISTS currency.tipo_pago (
     id_tipo bigint NOT NULL,
-    tipo character varying(100) NOT NULL
+    tipo character varying(100) NOT NULL,
+    id_visual_tipo character varying(250) DEFAULT gen_random_uuid() NOT NULL
 );
 
 
@@ -1472,6 +1498,14 @@ ALTER TABLE ONLY currency.tipo_pago ALTER COLUMN id_tipo SET DEFAULT nextval('cu
 
 
 --
+-- TOC entry 5085 (class 2604 OID 254089)
+-- Name: tarifas_operadoras id; Type: DEFAULT; Schema: currency; Owner: -
+--
+
+ALTER TABLE ONLY currency.tarifas_operadoras ALTER COLUMN id SET DEFAULT nextval('currency.tarifas_operadoras_id_seq'::regclass);
+
+
+--
 -- TOC entry 4949 (class 2604 OID 99864)
 -- Name: clientes id_cliente; Type: DEFAULT; Schema: deudores; Owner: -
 --
@@ -2008,7 +2042,7 @@ BEGIN
           AND conname = 'tarifas_operadoras_pkey'
     ) THEN
         ALTER TABLE ONLY currency.tarifas_operadoras
-            ADD CONSTRAINT tarifas_operadoras_pkey PRIMARY KEY (operadora);
+            ADD CONSTRAINT tarifas_operadoras_pkey PRIMARY KEY (id);
     END IF;
 END $$;
 
@@ -2847,6 +2881,14 @@ END $$;
 --
 
 CREATE UNIQUE INDEX IF NOT EXISTS pago_movil_unico_telefono_user ON currency.pago_movil USING btree (id_user, telefono) WHERE (activo = true);
+
+
+--
+-- TOC entry 5116 (class 1259 OID 254097)
+-- Name: operadora_borrado_idx; Type: INDEX; Schema: currency; Owner: -
+--
+
+CREATE UNIQUE INDEX IF NOT EXISTS operadora_borrado_idx ON currency.tarifas_operadoras USING btree (operadora) WHERE (borrado = false);
 
 
 --

@@ -1,4 +1,4 @@
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { X, LoaderCircle } from "lucide-react";
 import type { AxiosResponse } from "axios";
 import type { UseMutationResult } from "@tanstack/react-query";
@@ -17,6 +17,8 @@ interface PropsFormOperatorTariff {
 }
 
 function FormOperatorTariff({ editing, operadora, tarifas, setOperadora, setTarifas, onClose, onSubmit, mutationCreate, mutationUpdate }: PropsFormOperatorTariff) {
+  const [amount, setAmount] = useState<number>(editing ? tarifas.length : 1);
+  console.log(amount)
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
       <form onSubmit={onSubmit} className="w-full max-w-md bg-white rounded-2xl border border-gray-100 shadow-xl p-6">

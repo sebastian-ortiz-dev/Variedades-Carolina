@@ -10,13 +10,6 @@ interface PropsListOperatorTariffs {
   size: number;
 }
 
-function getTariffEntries(tarifas: unknown): [string, unknown][] {
-  if (tarifas == null) return [];
-  if (Array.isArray(tarifas)) return tarifas.map((value, index) => [String(index + 1), value]);
-  if (typeof tarifas === "object") return Object.entries(tarifas as Record<string, unknown>);
-  return [["Valor", tarifas]];
-}
-
 function ListOperatorTariffs({ tariffData, openEdit, setDeleting, size }: PropsListOperatorTariffs) {
   const tariffs = tariffData.data;
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -62,7 +55,7 @@ function ListOperatorTariffs({ tariffData, openEdit, setDeleting, size }: PropsL
               </tr>
             ) : (
               tariffs?.map((tariff) => {
-                const entries = getTariffEntries(tariff.tarifas);
+                const entries = Object.entries(tariff.tarifas as Record<string, number>) ?? [];
                 const isExpanded = expanded === tariff.id;
 
                 return (
