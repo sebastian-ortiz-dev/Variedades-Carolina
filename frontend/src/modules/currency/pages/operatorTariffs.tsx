@@ -25,16 +25,12 @@ export default function OperatorTariffsPage() {
   const deleteTariff = useMutation({ mutationFn: DeleteOperatorTariff});
   const size = tariffData.data?.length ?? 0;
 
-  const timeoutNotification = setTimeout(() => {
-    setMessage("");
-  }, 25000)
-
   useEffect(() => {
     if (message == "") return;
-    const id = timeoutNotification;
-    clearTimeout(id);
-  }, [message])
-  
+    const timeout = setTimeout(() => setMessage(""), 25000);
+    return () => clearTimeout(timeout);
+  }, [message]);
+
   const openCreate = () => {
     setEditing(null);
     setOperadora("");
@@ -72,7 +68,7 @@ export default function OperatorTariffsPage() {
 
     try {
       if (editing != null) {
-        const payload: OperatorTariffUpdatePayload = {operadora: editing.operadora, tarifas: parsedTarifas};
+        const payload: OperatorTariffUpdatePayload = {id: editing.id, operadora: operadora, tarifas: parsedTarifas};
         await updateTariff.mutateAsync(payload);
         setEditing(null);
         setMessage(`Operadora: ${payload.operadora} fue actualizada.`);
@@ -98,7 +94,7 @@ export default function OperatorTariffsPage() {
     }
 
     try {
-      await deleteTariff.mutateAsync(deleting.operadora);
+      await deleteTariff.mutateAsync(deleting.id);
       await client.invalidateQueries({queryKey:['operator-tariffs']});
       setMessage(`Operadora: ${deleting.operadora} fue eliminada del sistema.`);
     } catch (error: any) {

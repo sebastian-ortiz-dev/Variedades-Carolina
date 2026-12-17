@@ -13,7 +13,7 @@ interface PropsFormOperatorTariff {
   onClose: () => void;
   onSubmit: (event: FormEvent) => void;
   mutationCreate: UseMutationResult<AxiosResponse<any, OperatorTariffPayload, {}, any>, Error, OperatorTariffPayload, unknown>;
-  mutationUpdate: UseMutationResult<AxiosResponse<any, {tarifas: unknown;}, {}, any>, Error, OperatorTariffUpdatePayload, unknown>;
+  mutationUpdate: UseMutationResult<AxiosResponse<any, {operadora: string; tarifas: unknown;}, {}, any>, Error, OperatorTariffUpdatePayload, unknown>;
 }
 
 function FormOperatorTariff({ editing, operadora, tarifas, setOperadora, setTarifas, onClose, onSubmit, mutationCreate, mutationUpdate }: PropsFormOperatorTariff) {
@@ -38,7 +38,7 @@ function FormOperatorTariff({ editing, operadora, tarifas, setOperadora, setTari
         <div className="mt-5 space-y-4">
           <label className="flex flex-col gap-1.5">
             <span className="text-xs font-semibold text-gray-500">Operadora</span>
-            <input type="text" required disabled={editing != null} value={operadora} onChange={(event) => setOperadora(event.target.value)} placeholder="Ej: Movistar" className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 disabled:bg-gray-50 disabled:text-gray-400" />
+            <input type="text" required value={operadora} onChange={(event) => setOperadora(event.target.value)} placeholder="Ej: Movistar" className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 disabled:bg-gray-50 disabled:text-gray-400" />
           </label>
 
           <label className="flex flex-col gap-1.5">

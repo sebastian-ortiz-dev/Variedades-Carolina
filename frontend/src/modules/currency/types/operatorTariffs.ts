@@ -1,7 +1,8 @@
 export interface OperatorTariffItem {
+  id: string;
   operadora: string;
   tarifas: unknown;
-  ultima_actua: string;
+  ultima_actua: string | null;
 }
 
 export interface OperatorTariffPayload {
@@ -10,6 +11,7 @@ export interface OperatorTariffPayload {
 }
 
 export interface OperatorTariffUpdatePayload {
+  id: string;
   operadora: string;
   tarifas: unknown;
 }

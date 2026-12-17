@@ -12,11 +12,11 @@ export const PostOperatorTariff = async(payload: OperatorTariffPayload) => {
 }
 
 export const PatchOperatorTariff = async(payload: OperatorTariffUpdatePayload) => {
-    const data = await ApiClient.patch(`/currency/operator-tariffs/${payload.operadora}`, {tarifas: payload.tarifas});
+    const data = await ApiClient.patch(`/currency/operator-tariffs/${encodeURIComponent(payload.id)}`, {operadora: payload.operadora, tarifas: payload.tarifas});
     return data;
 }
 
-export const DeleteOperatorTariff = async(operadora: string) => {
-    const data = await ApiClient.delete(`/currency/operator-tariffs/${operadora}`);
+export const DeleteOperatorTariff = async(id: string) => {
+    const data = await ApiClient.delete(`/currency/operator-tariffs/${encodeURIComponent(id)}`);
     return data;
 }

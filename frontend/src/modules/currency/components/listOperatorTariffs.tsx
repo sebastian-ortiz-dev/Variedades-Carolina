@@ -2,7 +2,6 @@ import { Fragment, useState } from "react";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { ChevronDown, LoaderCircleIcon, Pencil, Signal, Trash2 } from "lucide-react";
 import type { OperatorTariffItem } from "../types/operatorTariffs";
-import { formatDate } from "../helper/formatDate";
 
 interface PropsListOperatorTariffs {
   tariffData: UseQueryResult<OperatorTariffItem[], Error>;
@@ -22,8 +21,8 @@ function ListOperatorTariffs({ tariffData, openEdit, setDeleting, size }: PropsL
   const tariffs = tariffData.data;
   const [expanded, setExpanded] = useState<string | null>(null);
 
-  const toggle = (operadora: string) => {
-    setExpanded((current) => current === operadora ? null : operadora);
+  const toggle = (id: string) => {
+    setExpanded((current) => current === id ? null : id);
   };
 
   return (
@@ -64,11 +63,11 @@ function ListOperatorTariffs({ tariffData, openEdit, setDeleting, size }: PropsL
             ) : (
               tariffs?.map((tariff) => {
                 const entries = getTariffEntries(tariff.tarifas);
-                const isExpanded = expanded === tariff.operadora;
+                const isExpanded = expanded === tariff.id;
 
                 return (
-                  <Fragment key={tariff.operadora}>
-                    <tr className={`cursor-pointer hover:bg-gray-50/60 ${isExpanded ? "bg-gray-50/60" : ""}`} onClick={() => toggle(tariff.operadora)}>
+                  <Fragment key={tariff.id}>
+                    <tr className={`cursor-pointer hover:bg-gray-50/60 ${isExpanded ? "bg-gray-50/60" : ""}`} onClick={() => toggle(tariff.id)}>
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3">
                           <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
@@ -80,13 +79,13 @@ function ListOperatorTariffs({ tariffData, openEdit, setDeleting, size }: PropsL
                         </div>
                       </td>
                       <td className="px-5 py-3">
-                        <button type="button" aria-expanded={isExpanded} aria-label={`Ver tarifas de ${tariff.operadora}`} onClick={(event) => { event.stopPropagation(); toggle(tariff.operadora); }} className="cursor-pointer inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
+                        <button type="button" aria-expanded={isExpanded} aria-label={`Ver tarifas de ${tariff.operadora}`} onClick={(event) => { event.stopPropagation(); toggle(tariff.id); }} className="cursor-pointer inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
                           <span>{entries.length === 1 ? "1 tarifa" : `${entries.length} tarifas`}</span>
                           <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
                         </button>
                       </td>
                       <td className="px-5 py-3 text-gray-500">
-                        {formatDate(tariff.ultima_actua)}
+                        {tariff.ultima_actua ? new Date(tariff.ultima_actua).toLocaleString("es-VE") : "—"}
                       </td>
                       <td className="px-5 py-3">
                         <div className="flex items-center justify-end gap-2">
