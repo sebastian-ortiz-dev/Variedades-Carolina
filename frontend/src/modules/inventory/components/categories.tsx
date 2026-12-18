@@ -110,7 +110,6 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
     const DeleteCategorie = async () => {
         setConfirmationCD(false);
         //const formData = form;
-        console.log(selectedCategorieDelete)
         const id = selectedCategorieDelete?.id ?? "";
         const nombre = selectedCategorieDelete?.nombre ?? "";
 

@@ -59,8 +59,7 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
             setMeasures([]);
             setNotification(`La unidad de medida ${nombre} (${abreviatura}) se registró correctamente.`)
             setSelectedMeasurementCreate(false);
-        } catch(error: any){
-            console.log(error)
+        } catch {
             setError(true);
         }
 
