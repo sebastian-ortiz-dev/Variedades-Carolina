@@ -5,10 +5,10 @@ interface propsConfirmation{
     text: string;
     action: () => Promise<void>;
     setConfirmation: React.Dispatch<React.SetStateAction<boolean>>;
-    isDelete: boolean;
+    isDelete?: boolean;
 }
 
-function Confirmation({confirmation, text, action, setConfirmation, isDelete}: propsConfirmation){
+function Confirmation({confirmation, text, action, setConfirmation, isDelete = false}: propsConfirmation){
     return(
         <>
         {confirmation && (
