@@ -13,6 +13,7 @@ import RatesPage from "../modules/currency/pages/rates";
 import BanksPage from "../modules/currency/pages/banks";
 import MobilePaymentsPage from "../modules/currency/pages/mobilePayments";
 import OperatorTariffsPage from "../modules/currency/pages/operatorTariffs";
+import NotFound from "../pages/notFound";
 
 export const router = createBrowserRouter([
     {
@@ -21,6 +22,7 @@ export const router = createBrowserRouter([
         element: <NavbarNavegation />,
         children:[
             { index: true, loader: () => redirect("/dashboard")},
+            { path: "*", element: <NotFound />},
             { path:"dashboard", Component: dashboard },
             { 
                 path:"inventory", 
@@ -57,6 +59,6 @@ export const router = createBrowserRouter([
     },
     {
         path: "*",
-        element: <h1>Not Found 404</h1>
+        element: <NotFound />
     },
 ]);
