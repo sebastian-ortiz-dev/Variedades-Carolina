@@ -20,7 +20,8 @@ export const router = createBrowserRouter([
         middleware: [authMiddleware, tokenValidation],
         element: <NavbarNavegation />,
         children:[
-            { index: true, path:"dashboard", Component: dashboard },
+            { index: true, loader: () => redirect("/dashboard")},
+            { path:"dashboard", Component: dashboard },
             { 
                 path:"inventory", 
                 children:[
