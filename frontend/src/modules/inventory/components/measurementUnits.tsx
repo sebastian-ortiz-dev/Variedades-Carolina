@@ -102,11 +102,8 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
         }
     }
 
-    const DeleteMeasureConfirm = async (e: React.SubmitEvent) => {
-        e.preventDefault();
-        const form = e.target;
-        const formData = new FormData(form);
-        setForm(formData);
+    const DeleteMeasureConfirm = async (unit: UnitOfMeasure) => {
+        setSelectedMeasureDelete(unit);
         setText("Esta seguro de eliminar la Medida?");
         
         setConfirmationMD(true);
@@ -114,8 +111,7 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
 
     const DeleteMeasurement = async () => {
         setConfirmationMD(false);
-        const formData = form;
-        const id = formData?.get("id_measurement")?.toString() ?? "";
+        const id = selectedMeasureDelete?.id ?? "";
 
         if(id == ""){
             setError(true);
@@ -179,7 +175,7 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
                                         <button type="button" onClick={() => setSelectedMeasureUpdate(m)} title="Editar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
                                             <Pencil className="w-3.5 h-3.5" />
                                         </button>
-                                        <button type="button" onClick={() => setSelectedMeasureDelete(m)} title="Eliminar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
+                                        <button type="button" onClick={() => DeleteMeasureConfirm(m)} title="Eliminar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
                                             <Trash2 className="w-3.5 h-3.5" />
                                         </button>
                                     </div>
@@ -256,38 +252,8 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
                 </div>
             )}
 
-
-            {puedeEditar && selectedMeasureDelete && (
-                <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-                    <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
-                        <div className="flex justify-between items-center border-b pb-2">
-                            <div>
-                                <h3 className="font-mono font-bold text-lg text-slate-800">Eliminar Unidad Medida</h3>
-                            </div>
-                            <button type="button" onClick={() => setSelectedMeasureDelete(undefined)} aria-label="Cerrar" className="text-slate-400 cursor-pointer hover:text-slate-600 font-bold">
-                                <X />
-                            </button>
-                        </div>
-
-                        <form onSubmit={DeleteMeasureConfirm} method='POST'>
-                            <input type='hidden' name='id_measurement' value={selectedMeasureDelete.id} readOnly/>
-                            <div className='text-black mb-5'>
-                                <label htmlFor='measurement_name'>Nombre: </label> <br/>
-                                <input type='text' id='measurement_name' name='measurement_name' value={selectedMeasureDelete.nombre} className='w-full h-10 bg-gray-50 border border-gray-200 rounded-md px-3 focus:bg-white focus:outline-amber-200' placeholder='Nombre de la medida' readOnly/>
-                            </div>
-                            <div className='text-black mb-5'>
-                                <label htmlFor='abbreviate'>Abreviatura: </label> <br/>
-                                <input type='text' id='abbreviate' name='abbreviate' value={selectedMeasureDelete.abreviatura} className='w-full h-10 bg-gray-50 border border-gray-200 rounded-md px-3 focus:bg-white focus:outline-amber-200' placeholder='abreviatura de la medida' readOnly/>
-                            </div>
-                            <Button loading={mutationDeleteMeasurement.isPending} textLoad='Eliminando...' text='Eliminar unidad de medida' />
-                            {error &&<div className='w-full flex p-1 bg-amber-100/95 border border-red-500 rounded-md mt-4'> <p> Ha ocurrido un error al eliminar la unidad de medida </p></div>}
-                        </form>
-                    </div>
-                </div>
-            )}
-
-            <Confirmation confirmation={confirmationM} text={text} action={UpdateMeasurement} setConfirmation={setConfirmationM}/>
-            <Confirmation confirmation={confirmationMD} text={text} action={DeleteMeasurement} setConfirmation={setConfirmationMD}/>
+            <Confirmation confirmation={confirmationM} text={text} action={UpdateMeasurement} setConfirmation={setConfirmationM} isDelete={false} />
+            <Confirmation confirmation={confirmationMD} text={text} action={DeleteMeasurement} setConfirmation={setConfirmationMD} isDelete={true} />
         </>
     )
 }

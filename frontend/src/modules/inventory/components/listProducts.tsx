@@ -218,7 +218,7 @@ function ListProducts({listProducts, setListProducts, payload, changePayload}: l
         </div>
 
         <ProductInfor selectedProduct={product} setProduct={setProduct} />
-        <Confirmation confirmation={confiBorrar} text={`¿Eliminar ${productBorrar?.nombre} (${productBorrar?.product_codigo_barra})? Dejará de aparecer en el inventario y no podrá venderse, pero conserva su historial de movimientos.`} action={DeleteProducto} setConfirmation={setConfiBorrar} />
+        <Confirmation confirmation={confiBorrar} text={`¿Eliminar ${productBorrar?.nombre} (${productBorrar?.product_codigo_barra})? Dejará de aparecer en el inventario y no podrá venderse, pero conserva su historial de movimientos.`} action={DeleteProducto} setConfirmation={setConfiBorrar} isDelete={true} />
         </>
     )
 }

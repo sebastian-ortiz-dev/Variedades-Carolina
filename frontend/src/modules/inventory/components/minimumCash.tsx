@@ -123,7 +123,7 @@ function MinimumCash({setNotification, setErrorHeader, setErrorHeaderCash}: prop
                 </div>
             </div>
             
-            <Confirmation confirmation={confirmation} text={text} action={confirmationUpdateCash} setConfirmation={setConfirmation}/>
+            <Confirmation confirmation={confirmation} text={text} action={confirmationUpdateCash} setConfirmation={setConfirmation} isDelete={false}/>
         </>
     )
 }

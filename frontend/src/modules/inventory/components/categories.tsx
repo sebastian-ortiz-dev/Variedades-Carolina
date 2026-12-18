@@ -96,11 +96,12 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
         }
     }
 
-    const DeleteCategorieConfirm = async (e: React.SubmitEvent) => {
-        e.preventDefault();
-        const form = e.target;
-        const formData = new FormData(form);
-        setForm(formData);
+    const DeleteCategorieConfirm = async (categorie: ListCategoriesCount) => {
+        //e.preventDefault();
+        //const form = e.target;
+        //const formData = new FormData(form);
+        //setForm(formData);
+        setSelectedCategorieDelete(categorie)
         setText("Esta seguro de eliminar la categoria?");
         
         setConfirmationCD(true);
@@ -108,9 +109,10 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
 
     const DeleteCategorie = async () => {
         setConfirmationCD(false);
-        const formData = form;
-        const id = formData?.get("id_categorie")?.toString() ?? "";
-        const nombre = formData?.get("categorie_name")?.toString();
+        //const formData = form;
+        console.log(selectedCategorieDelete)
+        const id = selectedCategorieDelete?.id ?? "";
+        const nombre = selectedCategorieDelete?.nombre ?? "";
 
         if(id == ""){
             setError(true);
@@ -176,7 +178,7 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
                                         <button type="button" onClick={() => setSelectedCategorieUpdate(cat)} title="Editar Categoría" className="cursor-pointer p-1.5 text-gray-400 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors">
                                             <Pencil className="w-4 h-4" />
                                         </button>
-                                        <button type="button" onClick={() => setSelectedCategorieDelete(cat)} title="Eliminar Categoría" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
+                                        <button type="button" onClick={() => DeleteCategorieConfirm(cat)} title="Eliminar Categoría" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
                                             <Trash2 className="w-4 h-4" />
                                         </button>
                                     </div>
@@ -237,33 +239,9 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
                 </div>
             )}
 
-            {puedeEditar && selectedCategorieDelete && (
-                <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-40">
-                    <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
-                        <div className="flex justify-between items-center border-b pb-2">
-                            <div>
-                                <h3 className="font-mono font-bold text-lg text-slate-800">Eliminar Categoria</h3>
-                            </div>
-                            <button type="button" onClick={() => setSelectedCategorieDelete(undefined)} aria-label="Cerrar" className="text-slate-400 cursor-pointer hover:text-slate-600 font-bold">
-                                <X />
-                            </button>
-                        </div>
 
-                        <form onSubmit={DeleteCategorieConfirm} method='POST'>
-                            <div className='text-black mb-5'>
-                                <input type='hidden' name='id_categorie' value={selectedCategorieDelete.id} readOnly/>
-                                <label htmlFor='categorie_name'>Nombre: </label> <br/>
-                                <input type='text' name='categorie_name' className='w-full h-10 bg-gray-50 border border-gray-200 rounded-md px-3 focus:bg-white focus:outline-amber-200' value={selectedCategorieDelete.nombre} placeholder='Nombre de categoria' readOnly/>
-                            </div>
-                            <Button loading={mutationCreateCategorie.isPending} textLoad='Borrando...' text='Borrar Categoria' />
-                        </form>
-                        {error &&<div className='w-full flex p-1 bg-amber-100/95 border border-red-500 rounded-md mt-4'> <p> Ha ocurrido un error al tratar de borrar la categoria </p></div>}
-                    </div>
-                </div>
-            )}
-
-            <Confirmation confirmation={confirmationC} text={text} action={UpdaCategorie} setConfirmation={setConfirmationC}/>
-            <Confirmation confirmation={confirmationCD} text={text} action={DeleteCategorie} setConfirmation={setConfirmationCD}/>
+            <Confirmation confirmation={confirmationC} text={text} action={UpdaCategorie} setConfirmation={setConfirmationC} isDelete={false}/>
+            <Confirmation confirmation={confirmationCD} text={text} action={DeleteCategorie} setConfirmation={setConfirmationCD} isDelete={true}/>
         </>
     )
 }
