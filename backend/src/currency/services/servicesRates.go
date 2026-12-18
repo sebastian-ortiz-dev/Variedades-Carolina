@@ -4,11 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"github.com/jackc/pgx/v5"
 	"net/http"
 	"variedades_carolina/src/currency/DTOs"
 	"variedades_carolina/src/currency/repository"
 	"variedades_carolina/src/errors"
+	"github.com/jackc/pgx/v5"
 )
 
 func GetLatestRate(ctx context.Context) (*DTOs.LatestRateDTO, error) {

@@ -164,7 +164,6 @@ func UpsertRate(ctx context.Context, data *DTOs.RateGetDTO) (*models.HistorialTa
 			&tasa.Promedio,
 			&tasa.Fuente,
 			&tasa.FechaTasa,
-			&tasa.UltimaActualizacion,
 		)
 
 		if err != nil {
