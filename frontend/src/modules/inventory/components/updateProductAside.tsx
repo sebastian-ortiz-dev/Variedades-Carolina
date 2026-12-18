@@ -1,8 +1,10 @@
 import { ImagePlus } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { GetLatestRate } from "../../currency/services/servicesRates";
+import { GetMinimumCash } from "../services/minimumCashService";
 import type { ListIva } from "../types/iva";
 import type { OneProduct, ProductoForm } from "../types/inventoryInterfaces";
-
-const TASA_BCV = 744.6;
+import { calculatePrices } from "../helpers/roundPrices";
 
 interface propsAside{
     product: OneProduct;
@@ -13,9 +15,12 @@ interface propsAside{
 }
 
 function AsideProduct({product, image, formData, ivaOptions, setImagen}: propsAside){
+    const rateData = useQuery({queryKey:['latestRate'], queryFn: () => GetLatestRate() })
+    const listCash = useQuery({queryKey: ['cash'], queryFn: () => GetMinimumCash()})
+    const TASA_BCV = rateData.data?.promedio ?? 0
     const iva = ivaOptions.find(iv => iv.id == formData.iva)?.iva ?? product.iva
-    const precioUSD = formData.precio_compra ?? 0 * (1 + (formData.porcentaje_ganancia ?? 0.0 / 100));
-    const precioVes = precioUSD * TASA_BCV;
+    const precioUSD = formData.precio_compra ?? 0;
+    const precioVes = calculatePrices((precioUSD * TASA_BCV) / formData.porcentaje_ganancia, listCash.data?.minimum_cash ?? 10);
     const ivaMonto = (precioVes * iva) / 100;
 
     function truncarTwoDecimals(numberChose: number){
@@ -80,8 +85,8 @@ function AsideProduct({product, image, formData, ivaOptions, setImagen}: propsAs
                 <h2 className="text-sm font-bold text-gray-900">Precio de venta</h2>
                 <p className="text-xs text-gray-500 mt-1">Calculado con el costo, la ganancia y la tasa BCV.</p>
 
-                <div className="mt-4 rounded-xl bg-amber-50/60 border border-amber-100 p-4">
-                    <span className="text-[10px] font-bold text-amber-800 uppercase">Tasa BCV</span>
+                <div className="mt-4 rounded-xl bg-green-50/60 border border-green-100 p-4">
+                    <span className="text-[10px] font-bold text-green-800 uppercase">Tasa BCV</span>
                     <p className="text-lg font-extrabold text-gray-900">
                     {TASA_BCV} <span className="text-xs text-gray-500 font-bold">VES</span>
                     </p>
@@ -109,8 +114,8 @@ function AsideProduct({product, image, formData, ivaOptions, setImagen}: propsAs
                     <span className="font-mono font-semibold text-gray-800">{truncarTwoDecimals(ivaMonto)}</span>
                     </div>
                     <div className="flex justify-between border-t border-gray-100 pt-2">
-                    <span className="font-semibold text-gray-700">Total</span>
-                    <span className="font-mono font-bold text-gray-900">{truncarTwoDecimals(precioVes + ivaMonto)} VES</span>
+                    <span className="font-semibold text-gray-700">Total</span> 
+                    <span className="font-mono font-bold text-gray-900">{calculatePrices(precioVes + ivaMonto, listCash.data?.minimum_cash ?? 10)} VES</span>
                     </div>
                 </div>
                 </section>
