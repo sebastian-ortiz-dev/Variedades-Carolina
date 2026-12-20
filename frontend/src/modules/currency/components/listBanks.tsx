@@ -7,9 +7,10 @@ interface PropsListBanks {
   openEdit: (bank: BankItem) => void;
   setDeleting: (bank: BankItem) => void;
   size: number;
+  isAble: boolean;
 }
 
-function ListBanks({ bankData, openEdit, setDeleting, size }: PropsListBanks) {
+function ListBanks({ bankData, openEdit, setDeleting, size, isAble }: PropsListBanks) {
   const banks = bankData.data;
 
   return (
@@ -20,7 +21,7 @@ function ListBanks({ bankData, openEdit, setDeleting, size }: PropsListBanks) {
             <tr>
               <th className="px-5 py-3 font-semibold">Banco</th>
               <th className="px-5 py-3 font-semibold">Código</th>
-              <th className="px-5 py-3 font-semibold text-right">Acciones</th>
+              {isAble && <th className="px-5 py-3 font-semibold text-right">Acciones</th> }
             </tr>
           </thead>
 
@@ -62,19 +63,21 @@ function ListBanks({ bankData, openEdit, setDeleting, size }: PropsListBanks) {
                   <td className="px-5 py-3 text-gray-500">
                     {bank.codigo_banco || "—"}
                   </td>
-                  <td className="px-5 py-3">
-                    <div className="flex items-center justify-end gap-2">
-                      <button type="button" onClick={() => openEdit(bank)} aria-label={`Editar ${bank.nombre}`} className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-                        <Pencil className="w-3.5 h-3.5" />
-                        Editar
-                      </button>
+                  { isAble && 
+                    <td className="px-5 py-3">
+                      <div className="flex items-center justify-end gap-2">
+                        <button type="button" onClick={() => openEdit(bank)} aria-label={`Editar ${bank.nombre}`} className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
+                          <Pencil className="w-3.5 h-3.5" />
+                          Editar
+                        </button>
 
-                      <button type="button" onClick={() => setDeleting(bank)} aria-label={`Eliminar ${bank.nombre}`} className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors">
-                        <Trash2 className="w-3.5 h-3.5" />
-                        Eliminar
-                      </button>
-                    </div>
-                  </td>
+                        <button type="button" onClick={() => setDeleting(bank)} aria-label={`Eliminar ${bank.nombre}`} className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors">
+                          <Trash2 className="w-3.5 h-3.5" />
+                          Eliminar
+                        </button>
+                      </div>
+                    </td>
+                  }
                 </tr>
               ))
             )}

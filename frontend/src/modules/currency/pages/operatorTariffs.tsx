@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import type { AxiosError } from "axios";
 import { Plus } from "lucide-react";
+import { useOutletContext } from 'react-router';
+import type { UseQueryResult } from "@tanstack/react-query";
+import type { userdata } from "../../../types/interfacesUser";
 import type { OperatorTariffItem, OperatorTariffPayload, OperatorTariffUpdatePayload } from "../types/operatorTariffs";
 import type { ApiErrorBody } from "../../../types/errorBody";
 import { GetOperatorTariffs, PostOperatorTariff, PatchOperatorTariff, DeleteOperatorTariff } from "../services/servicesOperatorTariffs";
@@ -24,6 +27,8 @@ export default function OperatorTariffsPage() {
   const updateTariff = useMutation({ mutationFn: PatchOperatorTariff});
   const deleteTariff = useMutation({ mutationFn: DeleteOperatorTariff});
   const size = tariffData.data?.length ?? 0;
+  const userData = useOutletContext<UseQueryResult<userdata, Error>>();
+  const isAble = (userData.data?.rol ?? 'Trabajador') != "Trabajador";
 
   useEffect(() => {
     if (message == "") return;
@@ -116,10 +121,12 @@ export default function OperatorTariffsPage() {
             </p>
           </div>
 
-          <button type="button" onClick={openCreate} className="cursor-pointer inline-flex items-center justify-center gap-2 self-start md:self-auto bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors">
-            <Plus className="w-4 h-4" />
-            Nueva operadora
-          </button>
+          {isAble && 
+            <button type="button" onClick={openCreate} className="cursor-pointer inline-flex items-center justify-center gap-2 self-start md:self-auto bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+              <Plus className="w-4 h-4" />
+              Nueva operadora
+            </button>
+          }
         </div>
 
         {message ? (
@@ -134,7 +141,7 @@ export default function OperatorTariffsPage() {
           </div>
         ) : null}
 
-        <ListOperatorTariffs tariffData={tariffData} openEdit={openEdit} setDeleting={setDeleting} size={size} />
+        <ListOperatorTariffs tariffData={tariffData} openEdit={openEdit} setDeleting={setDeleting} size={size} isAble={isAble} />
       </div>
 
       {formOpen ? (

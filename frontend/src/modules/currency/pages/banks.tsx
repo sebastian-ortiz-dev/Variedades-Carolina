@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import type { AxiosError } from "axios";
 import { Plus } from "lucide-react";
+import { useOutletContext } from 'react-router';
+import type { UseQueryResult } from "@tanstack/react-query";
+import type { userdata } from "../../../types/interfacesUser";
 import type { BankItem, BankPayload, BankUpdate } from "../types/banks";
 import type { ApiErrorBody } from "../../../types/errorBody";
 import { GetBanks, PostBank, PatchBank, DeleteBank } from "../services/servicesBanks";
@@ -24,6 +27,8 @@ export default function BanksPage() {
   const updateBank = useMutation({ mutationFn: PatchBank});
   const deleteBank = useMutation({ mutationFn: DeleteBank});
   const size = bankData.data?.length ?? 0;
+  const userData = useOutletContext<UseQueryResult<userdata, Error>>();
+  const isAble = (userData.data?.rol ?? 'Trabajador') != "Trabajador";
 
   const timeoutNotification = setTimeout(() => {
     setMessage("");
@@ -108,10 +113,12 @@ export default function BanksPage() {
             </p>
           </div>
 
-          <button type="button" onClick={openCreate} className="cursor-pointer inline-flex items-center justify-center gap-2 self-start md:self-auto bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors">
-            <Plus className="w-4 h-4" />
-            Nuevo banco
-          </button>
+          {isAble && 
+            <button type="button" onClick={openCreate} className="cursor-pointer inline-flex items-center justify-center gap-2 self-start md:self-auto bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+              <Plus className="w-4 h-4" />
+              Nuevo banco
+            </button>
+          }
         </div>
 
         {message ? (
@@ -126,7 +133,7 @@ export default function BanksPage() {
           </div>
         ) : null}
 
-        <ListBanks bankData={bankData} openEdit={openEdit} setDeleting={setDeleting} size={size} />
+        <ListBanks bankData={bankData} openEdit={openEdit} setDeleting={setDeleting} size={size} isAble={isAble} />
       </div>
 
       {formOpen ? (

@@ -13,9 +13,10 @@ interface PropsListMobilePayments {
   onChangeTab: (isActive: boolean) => void;
   openEdit: (payment: MobilePaymentItem) => void;
   setDeleting: (payment: MobilePaymentItem) => void;
+  isAble: boolean;
 }
 
-function ListMobilePayments({mobileData, isActive, onChangeTab, openEdit, setDeleting }: PropsListMobilePayments) {
+function ListMobilePayments({mobileData, isActive, onChangeTab, openEdit, setDeleting, isAble }: PropsListMobilePayments) {
   const payments = mobileData.data;
   const size = payments?.length ?? 0;
 
@@ -39,7 +40,7 @@ function ListMobilePayments({mobileData, isActive, onChangeTab, openEdit, setDel
               <th className="px-5 py-3 font-semibold">Cédula / RIF</th>
               <th className="px-5 py-3 font-semibold">Banco</th>
               <th className="px-5 py-3 font-semibold">Tipo</th>
-              <th className="px-5 py-3 font-semibold text-right">Acciones</th>
+              {isAble && <th className="px-5 py-3 font-semibold text-right">Acciones</th> }
             </tr>
           </thead>
 
@@ -93,21 +94,23 @@ function ListMobilePayments({mobileData, isActive, onChangeTab, openEdit, setDel
                   <td className="px-5 py-3 text-gray-500">
                     {payment.tipo}
                   </td>
-                  <td className="px-5 py-3">
-                    <div className="flex items-center justify-end gap-2">
-                      <button type="button" onClick={() => openEdit(payment)} aria-label={`Editar pago móvil de ${payment.nombre_usuario}`} className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-                        <Pencil className="w-3.5 h-3.5" />
-                        Editar
-                      </button>
-
-                      {isActive ? (
-                        <button type="button" onClick={() => setDeleting(payment)} aria-label={`Desactivar pago móvil de ${payment.nombre_usuario}`} className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors">
-                          <Trash2 className="w-3.5 h-3.5" />
-                          Desactivar
+                  {isAble && 
+                    <td className="px-5 py-3">
+                      <div className="flex items-center justify-end gap-2">
+                        <button type="button" onClick={() => openEdit(payment)} aria-label={`Editar pago móvil de ${payment.nombre_usuario}`} className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
+                          <Pencil className="w-3.5 h-3.5" />
+                          Editar
                         </button>
-                      ) : null}
-                    </div>
-                  </td>
+
+                        {isActive ? (
+                          <button type="button" onClick={() => setDeleting(payment)} aria-label={`Desactivar pago móvil de ${payment.nombre_usuario}`} className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors">
+                            <Trash2 className="w-3.5 h-3.5" />
+                            Desactivar
+                          </button>
+                        ) : null}
+                      </div>
+                    </td>
+                  }
                 </tr>
               ))
             )}
