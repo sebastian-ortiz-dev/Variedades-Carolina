@@ -97,10 +97,6 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
     }
 
     const DeleteCategorieConfirm = async (categorie: ListCategoriesCount) => {
-        //e.preventDefault();
-        //const form = e.target;
-        //const formData = new FormData(form);
-        //setForm(formData);
         setSelectedCategorieDelete(categorie)
         setText("Esta seguro de eliminar la categoria?");
         
@@ -109,7 +105,6 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
 
     const DeleteCategorie = async () => {
         setConfirmationCD(false);
-        //const formData = form;
         const id = selectedCategorieDelete?.id ?? "";
         const nombre = selectedCategorieDelete?.nombre ?? "";
 
