@@ -84,19 +84,21 @@ function MinimumCash({setNotification, setErrorHeader, setErrorHeaderCash}: prop
                         </div>
                     </div>
 
-                    {puedeEditar && (!isEditingBill ? (
-                        <div className="flex items-center gap-4">
+                    {(!isEditingBill ? (
+                        <div className="md:flex md:items-center md:gap-4">
                             <div className="text-right">
                                 <span className="block text-xs font-medium text-gray-400 uppercase">Mínimo Actual</span>
                                 <span className="text-xl font-extrabold text-gray-900">{cash?.minimum_cash.toFixed(2)} VES</span>
                             </div>
-                            <button type="button" onClick={() => { setIsEditingBill(true); }} className="cursor-pointer px-3.5 py-2 bg-gray-50 hover:bg-gray-100 text-gray-700 text-sm font-semibold rounded-xl border border-gray-200 transition-colors flex items-center gap-1.5">
-                                <Pencil className="w-4 h-4 text-gray-500" />
-                                Modificar
-                            </button>
+                            {puedeEditar && 
+                                <button type="button" onClick={() => { setIsEditingBill(true); }} className="cursor-pointer px-3.5 py-2 bg-gray-50 hover:bg-gray-100 text-gray-700 text-sm font-semibold rounded-xl border border-gray-200 transition-colors flex items-center gap-1.5">
+                                    <Pencil className="w-4 h-4 text-gray-500" />
+                                    Modificar
+                                </button>
+                            }
                         </div>
                         ) : (
-                        <div className="flex items-center gap-2">
+                        <div className="md:flex md:items-center md:gap-2">
                             <span className='mx-2 text-gray-900 font-extrabold'>Valor actual: {cash?.minimum_cash}</span>
                             <form onSubmit={updateMinimumCash} method='POST' className="relative flex">
                                 <input type='hidden' name='id' value={cash?.id_billete_visual}/>

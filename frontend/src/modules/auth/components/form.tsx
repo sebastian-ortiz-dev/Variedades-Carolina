@@ -67,7 +67,7 @@ export function FormLogin(){
           <div className='text-black'>
               <label htmlFor='password'>Contraseña: </label> <br/>
               <RectangleEllipsis className='absolute text-gray-400 mt-2 ml-1'/>
-              {show ? <Eye onClick={changeInputType} className='absolute cursor-pointer text-gray-400 mt-2 ml-52 md:ml-90 lg:ml-90'/> : <EyeClosed onClick={changeInputType} className='absolute cursor-pointer text-gray-400 mt-2 ml-52 md:ml-90 lg:ml-90'/>}
+              {show ? <Eye onClick={changeInputType} className='absolute cursor-pointer text-gray-400 mt-2 ml-52 md:ml-90 lg:ml-90'/> : <EyeClosed onClick={changeInputType} className='absolute cursor-pointer text-gray-400 mt-2 ml-58 md:ml-90 lg:ml-90'/>}
               <input type={type} id='password' name='password' className='w-full h-10 bg-gray-50 border border-gray-200 rounded-md px-8 focus:bg-white focus:outline-amber-200' placeholder='Contraseña' required/>
           </div>
           <ButtonForm isLoading={loginMutation.isPending} />
