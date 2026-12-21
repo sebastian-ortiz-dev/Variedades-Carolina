@@ -1,10 +1,14 @@
-import { Store, NotepadText, TriangleAlert } from "lucide-react"
-import { GetLatestRate } from "../modules/currency/services/servicesRates"
-import { useQuery } from "@tanstack/react-query"
+import { Store, NotepadText, TriangleAlert, Check } from "lucide-react"
+import { GetLatestRate } from "../modules/currency/services/servicesRates";
+import { GetCountInventory } from '../services/inventory';
+import { useQuery } from "@tanstack/react-query";
 
 function dashboard(){
-    const rateData = useQuery({queryKey:['latestRate'], queryFn: () => GetLatestRate() })
-    const latest = rateData.data
+    const rateData = useQuery({queryKey:['latestRate'], queryFn: () => GetLatestRate() });
+    const countData = useQuery({queryKey: ['count'], queryFn: () => GetCountInventory()})
+    const count = countData.data?.alert ?? 0;
+    const latest = rateData.data;
+
     return(
         <>
             <title>Dashboard</title>
@@ -81,15 +85,15 @@ function dashboard(){
                     <span className="text-xs font-semibold uppercase tracking-wider text-gray-400 block">
                         Stock Crítico
                     </span>
-                    <h3 className="text-2xl md:text-3xl font-extrabold text-amber-600 mt-1">
-                        12 <span className="text-base font-bold text-gray-700">Alertas</span>
+                    <h3 className={"text-2xl md:text-3xl font-extrabold mt-1" + (count == 0 ? " text-green-500" : count <= 5 ? " text-amber-600" : " text-red-500")}>
+                        {count} <span className="text-base font-bold text-gray-700">Alertas</span>
                     </h3>
-                    <p className="text-xs text-amber-600 font-medium mt-1">
+                    <p className={"text-xs font-medium mt-1" + (count == 0 ? " text-green-500" : count <= 5 ? " text-amber-600" : " text-red-500")}>
                         Por debajo del stock mínimo
                     </p>
                     </div>
-                    <div className="w-11 h-11 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center font-bold shrink-0">
-                        <TriangleAlert />
+                    <div className={"w-11 h-11 rounded-xl flex items-center justify-center font-bold shrink-0" + (count == 0 ? " text-green-500 bg-green-50" : count <= 5 ? " text-amber-600 bg-amber-50" : " text-red-500 bg-red-50")}>
+                        { count == 0 ? <Check /> : <TriangleAlert /> }
                     </div>
                 </div>
 
