@@ -49,8 +49,8 @@ All endpoints live under `/api/v1`. Except for `POST /auth/login`, routes requir
 | Group | Base path | Highlights |
 | --- | --- | --- |
 | Auth | `/auth` | `login`, `logout`, `me`, `users` |
-| Inventory | `/inventory` | `products` (list, detail, search, alerts, update, delete), `categories`, `measurement-units`, `moviments`, `historial`, `iva`, `settings/minimum-cash` |
-| Currency | `/currency` | `rates` (latest, history, create), `banks`, `mobile-payments`, `payment-types`, `operator-tariffs` |
+| Inventory | `/inventory` | `products` (list, detail, search, alerts, low-stock, update, delete), `categories`, `measurement-units`, `moviments`, `historial`, `iva`, `settings/minimum-cash` |
+| Currency | `/currency` | `rates` (latest, recent, history, create), `banks`, `mobile-payments`, `payment-types`, `operator-tariffs` |
 
 Interactive documentation is served at `/swagger/index.html`.
 
