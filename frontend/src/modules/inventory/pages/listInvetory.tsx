@@ -38,7 +38,7 @@ function inventory(){
         <div className="space-y-6">
             <HeaderListInventory lowStock={lowStock} setLowStock={setLowStock} categories={categories} setListProducts={setListProducts} payload={payload} changePayload={changePayload} />
             {message && 
-                <div className="bg-green-50 p-4 rounded-2xl border border-green-200 shadow-md flex flex-col md:flex-row items-center mb-5">
+                <div role="status" className="bg-green-50 p-4 rounded-2xl border border-green-200 shadow-md flex flex-col md:flex-row items-center mb-5">
                     <p className="text-md text-green-700 font-semibold flex">{message}</p>
                 </div>
             }

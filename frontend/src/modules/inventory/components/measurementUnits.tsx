@@ -134,31 +134,31 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
         <>
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                 <div className="flex items-center justify-between p-5 bg-white transition-colors border-b border-gray-100">
-                    <button type="button" onClick={() => setIsMeasuresOpen(!isMeasuresOpen)} aria-expanded={isMeasuresOpen} className="cursor-pointer flex items-center gap-3 text-left">
-                        <div className="p-2.5 bg-blue-50 rounded-xl text-blue-600 border border-blue-100">
+                    <button type="button" onClick={() => setIsMeasuresOpen(!isMeasuresOpen)} aria-expanded={isMeasuresOpen} aria-controls="measurements-panel" className="cursor-pointer flex items-center gap-3 text-left">
+                        <span aria-hidden="true" className="p-2.5 bg-blue-50 rounded-xl text-blue-600 border border-blue-100">
                             <Ruler className="w-5 h-5" />
-                        </div>
-                        <div>
-                            <h2 className="text-lg font-bold text-gray-900">Unidades de Medida</h2>
-                            <p className="text-xs text-gray-500">Unidades empleadas para definir presentación y pesaje</p>
-                        </div>
+                        </span>
+                        <span className="block">
+                            <span className="block text-lg font-bold text-gray-900">Unidades de Medida</span>
+                            <span className="block text-xs text-gray-500">Unidades empleadas para definir presentación y pesaje</span>
+                        </span>
                     </button>
 
                     <div className="flex items-center gap-3">
                         {puedeEditar && (
                             <button type="button" onClick={() => setSelectedMeasurementCreate(true)} className="cursor-pointer px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1 shadow-sm">
-                                <Plus className="w-4 h-4" />
+                                <Plus aria-hidden="true" className="w-4 h-4" />
                                 Nueva Medida
                             </button>
                         )}
-                        <button type="button" onClick={() => setIsMeasuresOpen(!isMeasuresOpen)} aria-expanded={isMeasuresOpen} aria-label={isMeasuresOpen ? "Contraer unidades de medida" : "Expandir unidades de medida"} className="cursor-pointer text-gray-400 p-1 rounded-lg hover:bg-gray-100">
-                            {isMeasuresOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+                        <button type="button" onClick={() => setIsMeasuresOpen(!isMeasuresOpen)} aria-expanded={isMeasuresOpen} aria-controls="measurements-panel" aria-label={isMeasuresOpen ? "Contraer unidades de medida" : "Expandir unidades de medida"} className="cursor-pointer text-gray-400 p-1 rounded-lg hover:bg-gray-100">
+                            {isMeasuresOpen ? <ChevronUp aria-hidden="true" className="w-5 h-5" /> : <ChevronDown aria-hidden="true" className="w-5 h-5" />}
                         </button>
                     </div>
                 </div>
 
                 {isMeasuresOpen && (
-                    <div className="p-5 bg-gray-50/30">
+                    <div id="measurements-panel" className="p-5 bg-gray-50/30">
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                             {measures.map((m: UnitOfMeasure) => (
                             <div key={m.id} className="bg-white p-3.5 rounded-xl border border-gray-100 shadow-xs flex items-center justify-between hover:border-blue-200 transition-all">
@@ -171,11 +171,11 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
 
                                 {puedeEditar && (
                                     <div className="flex items-center gap-1">
-                                        <button type="button" onClick={() => setSelectedMeasureUpdate(m)} title="Editar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
-                                            <Pencil className="w-3.5 h-3.5" />
+                                        <button type="button" onClick={() => setSelectedMeasureUpdate(m)} title="Editar Medida" aria-label={`Editar medida ${m.nombre}`} className="cursor-pointer p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                                            <Pencil aria-hidden="true" className="w-3.5 h-3.5" />
                                         </button>
-                                        <button type="button" onClick={() => DeleteMeasureConfirm(m)} title="Eliminar Medida" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
-                                            <Trash2 className="w-3.5 h-3.5" />
+                                        <button type="button" onClick={() => DeleteMeasureConfirm(m)} title="Eliminar Medida" aria-label={`Eliminar medida ${m.nombre}`} className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
+                                            <Trash2 aria-hidden="true" className="w-3.5 h-3.5" />
                                         </button>
                                     </div>
                                 )}
@@ -188,13 +188,13 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
 
             {puedeEditar && selectedMeasurementCreate && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-                    <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
+                    <div role="dialog" aria-modal="true" aria-labelledby="create-measurement-title" className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
                         <div className="flex justify-between items-center border-b pb-2">
                             <div>
-                                <h3 className="font-mono font-bold text-lg text-slate-800">Crear Nueva Unidad Medida</h3>
+                                <h3 id="create-measurement-title" className="font-mono font-bold text-lg text-slate-800">Crear Nueva Unidad Medida</h3>
                             </div>
                             <button type="button" onClick={() => setSelectedMeasurementCreate(false)} aria-label="Cerrar" className="text-slate-400 cursor-pointer hover:text-slate-600 font-bold">
-                                <X />
+                                <X aria-hidden="true" />
                             </button>
                         </div>
 
@@ -212,7 +212,7 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
                                 <input type='text' id='code' name='code' className='w-full h-10 bg-gray-50 border border-gray-200 rounded-md px-3 focus:bg-white focus:outline-amber-200' placeholder='PKG' required/>
                             </div>
                             <Button loading={mutationCreateMeasurement.isPending} textLoad='Creando...' text='Crear unidad de medida' />
-                            {error &&<div className='w-full flex p-1 bg-amber-100/95 border border-red-500 rounded-md mt-4'> <p> Ha ocurrido un error al crear la unidad de medida (No pueden haber dos medidas con el mismo nombre) </p></div>}
+                            {error &&<div role="alert" className='w-full flex p-1 bg-amber-100/95 border border-red-500 rounded-md mt-4'> <p> Ha ocurrido un error al crear la unidad de medida (No pueden haber dos medidas con el mismo nombre) </p></div>}
                         </form>
                     </div>
                 </div>
@@ -220,13 +220,13 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
 
             {puedeEditar && selectedMeasureUpdate && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-                    <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
+                    <div role="dialog" aria-modal="true" aria-labelledby="update-measurement-title" className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
                         <div className="flex justify-between items-center border-b pb-2">
                             <div>
-                                <h3 className="font-mono font-bold text-lg text-slate-800">Modificar Unidad Medida</h3>
+                                <h3 id="update-measurement-title" className="font-mono font-bold text-lg text-slate-800">Modificar Unidad Medida</h3>
                             </div>
                             <button type="button" onClick={() => setSelectedMeasureUpdate(undefined)} aria-label="Cerrar" className="text-slate-400 cursor-pointer hover:text-slate-600 font-bold">
-                                <X />
+                                <X aria-hidden="true" />
                             </button>
                         </div>
 
@@ -245,7 +245,7 @@ function Measurements({setNotification, setErrorHeader}: propsMeasurements){
                                 <input type='text' id='code' name='code' className='w-full h-10 bg-gray-50 border border-gray-200 rounded-md px-3 focus:bg-white focus:outline-amber-200' placeholder='Codigo estandar'/>
                             </div>
                             <Button loading={mutationUpdateMeasurement.isPending} textLoad='Modificando...' text='Modificar unidad de medida' />
-                            {error &&<div className='w-full flex p-1 bg-amber-100/95 border border-red-500 rounded-md mt-4'> <p> Ha ocurrido un error al eliminar la unidad de medida (No pueden haber dos medidas con el mismo nombre) </p></div>}
+                            {error &&<div role="alert" className='w-full flex p-1 bg-amber-100/95 border border-red-500 rounded-md mt-4'> <p> Ha ocurrido un error al eliminar la unidad de medida (No pueden haber dos medidas con el mismo nombre) </p></div>}
                         </form>
                     </div>
                 </div>

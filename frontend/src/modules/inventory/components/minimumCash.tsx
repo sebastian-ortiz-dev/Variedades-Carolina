@@ -68,7 +68,7 @@ function MinimumCash({setNotification, setErrorHeader, setErrorHeaderCash}: prop
             <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="p-3 bg-amber-50 rounded-xl text-amber-600 border border-amber-100">
+                        <div aria-hidden="true" className="p-3 bg-amber-50 rounded-xl text-amber-600 border border-amber-100">
                             <Banknote className="w-6 h-6" />
                         </div>
                         <div>
@@ -92,7 +92,7 @@ function MinimumCash({setNotification, setErrorHeader, setErrorHeaderCash}: prop
                             </div>
                             {puedeEditar && 
                                 <button type="button" onClick={() => { setIsEditingBill(true); }} className="cursor-pointer px-3.5 py-2 bg-gray-50 hover:bg-gray-100 text-gray-700 text-sm font-semibold rounded-xl border border-gray-200 transition-colors flex items-center gap-1.5">
-                                    <Pencil className="w-4 h-4 text-gray-500" />
+                                    <Pencil aria-hidden="true" className="w-4 h-4 text-gray-500" />
                                     Modificar
                                 </button>
                             }
@@ -106,7 +106,7 @@ function MinimumCash({setNotification, setErrorHeader, setErrorHeaderCash}: prop
                                 {mutationCash.isPending ? 
                                     <button type="submit" className="h-7 mt- ml-2 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition-colors" disabled>
                                         Guardando... 
-                                        <div className='text-white animate-spin'></div>
+                                        <span aria-hidden="true" className='inline-block text-white animate-spin'></span>
                                     </button> :
                                     <button type="submit" className="cursor-pointer h-7 mt-1.5 ml-2 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition-colors">
                                         Guardar 
@@ -120,7 +120,7 @@ function MinimumCash({setNotification, setErrorHeader, setErrorHeaderCash}: prop
                         ))}
                 </div>
                 <div className="mt-3 pt-3 border-t border-gray-50 flex items-center gap-2 text-xs text-amber-700 bg-amber-50/50 px-3 py-2 rounded-lg">
-                    <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                    <AlertCircle aria-hidden="true" className="w-4 h-4 text-amber-600 shrink-0" />
                     <span>Los precios calculados en la caja registradora se ajustarán automáticamente hacia arriba tomando como base este monto mínimo.</span>
                 </div>
             </div>

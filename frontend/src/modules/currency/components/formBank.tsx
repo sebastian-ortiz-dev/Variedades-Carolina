@@ -21,11 +21,14 @@ function FormBank({editing, nombre, codigo, setNombre, setCodigo, onClose, onSub
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
       <form
         onSubmit={onSubmit}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bank-form-title"
         className="w-full max-w-md bg-white rounded-2xl border border-gray-100 shadow-xl p-6"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-lg font-bold text-gray-900">
+            <h2 id="bank-form-title" className="text-lg font-bold text-gray-900">
               {editing ? "Editar banco" : "Nuevo banco"}
             </h2>
             <p className="text-xs text-gray-500 mt-1">
@@ -34,7 +37,7 @@ function FormBank({editing, nombre, codigo, setNombre, setCodigo, onClose, onSub
           </div>
 
           <button type="button" onClick={onClose} aria-label="Cerrar" className="cursor-pointer rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600">
-            <X className="w-4 h-4" />
+            <X aria-hidden="true" className="w-4 h-4" />
           </button>
         </div>
 
@@ -62,10 +65,10 @@ function FormBank({editing, nombre, codigo, setNombre, setCodigo, onClose, onSub
           <button type="submit" disabled={editing ? mutationUpdate.isPending : mutationCreate.isPending} className="cursor-pointer rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors">
             {editing ? (mutationUpdate.isPending ? 
               (<>
-                <div className="h-6 w-6 rounded-full animate-spin mr-2"><LoaderCircle />Guardando cambios..</div>
+                <span className="inline-block h-6 w-6 rounded-full animate-spin mr-2"><LoaderCircle aria-hidden="true" />Guardando cambios..</span>
               </>) : "Guardar cambios") : (mutationCreate.isPending ? 
               (<>
-                <div className="h-6 w-6 rounded-full animate-spin mr-2"><LoaderCircle />Creando..</div>
+                <span className="inline-block h-6 w-6 rounded-full animate-spin mr-2"><LoaderCircle aria-hidden="true" />Creando..</span>
               </>) : "Crear banco")}
           </button>
         </div>

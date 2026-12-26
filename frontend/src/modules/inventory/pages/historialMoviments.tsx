@@ -57,13 +57,13 @@ export default function historialMovimientosView() {
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex cursor-pointer items-center space-x-2 bg-slate-50 px-3 py-1.5 rounded-md border-gray-100 text-xs">
-            <Calendar className="w-4 h-4 text-slate-400" />
+            <Calendar aria-hidden="true" className="w-4 h-4 text-slate-400" />
             <label htmlFor="fecha-desde" className="text-slate-500 font-medium">Desde:</label>
             <input id="fecha-desde" type="date" value={fechaDesde} onChange={(e) => setFechaDesde(e.target.value)} className="bg-transparent text-slate-700 outline-none font-mono" />
           </div>
 
           <div className="flex cursor-pointer items-center space-x-2 bg-slate-50 px-3 py-1.5 rounded-md border-gray-900 text-xs">
-            <Calendar className="w-4 h-4 text-slate-400" />
+            <Calendar aria-hidden="true" className="w-4 h-4 text-slate-400" />
             <label htmlFor="fecha-hasta" className="text-slate-500 font-medium">Hasta:</label>
             <input id="fecha-hasta" type="date" value={fechaHasta} onChange={(e) => setFechaHasta(e.target.value)} className="bg-transparent text-slate-700 outline-none font-mono" />
           </div>
@@ -86,14 +86,15 @@ export default function historialMovimientosView() {
       <div className="bg-white rounded-lg shadow-sm border-gray-100 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-gray-400-collapse text-sm">
+            <caption className="sr-only">Historial de movimientos de inventario</caption>
             <thead>
               <tr className="bg-slate-100/70 border-gray-400-b text-slate-600 text-xs uppercase font-mono">
-                <th className="p-3">Tipo</th>
-                <th className="p-3">Producto</th>
-                <th className="p-3 text-center">Cantidad</th>
-                <th className="p-3">Descripción / Motivo</th>
-                <th className="p-3">Usuario</th>
-                <th className="p-3">Fecha y Hora</th>
+                <th scope="col" className="p-3">Tipo</th>
+                <th scope="col" className="p-3">Producto</th>
+                <th scope="col" className="p-3 text-center">Cantidad</th>
+                <th scope="col" className="p-3">Descripción / Motivo</th>
+                <th scope="col" className="p-3">Usuario</th>
+                <th scope="col" className="p-3">Fecha y Hora</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -108,7 +109,7 @@ export default function historialMovimientosView() {
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' 
                             : 'bg-amber-50 text-amber-700 border border-amber-200'
                         }`}>
-                          {isEntrada ? <ArrowDownLeft className="w-3 h-3" /> : <ArrowUpRight className="w-3 h-3" />}
+                          {isEntrada ? <ArrowDownLeft aria-hidden="true" className="w-3 h-3" /> : <ArrowUpRight aria-hidden="true" className="w-3 h-3" />}
                           {item.tipo_movimiento}
                         </span>
                       </td>
@@ -153,7 +154,7 @@ export default function historialMovimientosView() {
                 : 
                 (<tr>
                     <td colSpan={6} className="text-center py-8 text-slate-400 text-sm">
-                      No se encontraron registros de movimientos.
+                      <span role="status">No se encontraron registros de movimientos.</span>
                     </td>
                   </tr>
                 )
@@ -167,24 +168,24 @@ export default function historialMovimientosView() {
             Mostrando <span className="font-bold text-slate-700">{(current_page - 1) * limitPage + 1}</span> a <span className="font-bold text-slate-700">{Math.min(current_page * limit, total_items)}</span> de <span className="font-bold text-slate-700">{total_items}</span> registros
           </div>
 
-          <div className="flex items-center space-x-1">
+          <nav aria-label="Paginación del historial" className="flex items-center space-x-1">
             <button type="button" onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={current_page <= 1} aria-label="Página anterior" className="cursor-pointer p-2 border rounded-md hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-600">
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft aria-hidden="true" className="w-4 h-4" />
             </button>
             
             {Array.from({ length: historial.data?.meta.total_pages ?? 0 }, (_, i) => i + 1).map((page) => {
               const isSelected = page === historial.data?.meta.current_page;
               return (
-                <button key={page} onClick={() => setCurrentPage(page)} className={`cursor-pointer px-3 py-1.5 rounded-md font-mono font-medium transition-colors ${isSelected ? 'bg-slate-800 text-white' : 'border hover:bg-slate-50 text-slate-700'}`}>
+                <button type="button" key={page} onClick={() => setCurrentPage(page)} aria-current={isSelected ? "page" : undefined} className={`cursor-pointer px-3 py-1.5 rounded-md font-mono font-medium transition-colors ${isSelected ? 'bg-slate-800 text-white' : 'border hover:bg-slate-50 text-slate-700'}`}>
                   {page}
                 </button>
               );
             })}
 
             <button type="button" onClick={() => setCurrentPage(prev => Math.min(prev + 1, total_pages))} disabled={current_page >= total_pages} aria-label="Página siguiente" className="cursor-pointer p-2 border rounded-md hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-600">
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight aria-hidden="true" className="w-4 h-4" />
             </button>
-          </div>
+          </nav>
         </div>
       </div>
     </div>

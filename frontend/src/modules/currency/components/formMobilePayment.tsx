@@ -34,10 +34,10 @@ function FormMobilePayment({ editing, banks, paymentTypes, onClose, onSubmit, li
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <form onSubmit={handleSubmit} className="w-full max-w-md bg-white rounded-2xl border border-gray-100 shadow-xl p-6">
+      <form onSubmit={handleSubmit} role="dialog" aria-modal="true" aria-labelledby="mobile-payment-form-title" className="w-full max-w-md bg-white rounded-2xl border border-gray-100 shadow-xl p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-lg font-bold text-gray-900">
+            <h2 id="mobile-payment-form-title" className="text-lg font-bold text-gray-900">
               {editing ? "Editar pago móvil" : "Nuevo pago móvil"}
             </h2>
             <p className="text-xs text-gray-500 mt-1">
@@ -48,7 +48,7 @@ function FormMobilePayment({ editing, banks, paymentTypes, onClose, onSubmit, li
           </div>
 
           <button type="button" onClick={onClose} aria-label="Cerrar" className="cursor-pointer rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600">
-            <X className="w-4 h-4" />
+            <X aria-hidden="true" className="w-4 h-4" />
           </button>
         </div>
 
@@ -102,12 +102,12 @@ function FormMobilePayment({ editing, banks, paymentTypes, onClose, onSubmit, li
           <button type="submit" disabled={editing ? mutationUpdate.isPending : mutationCreate.isPending} className="flex cursor-pointer rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors disabled:opacity-60">
             {editing ? (mutationUpdate.isPending ? 
               (<>
-                <p>Guardando cambios..</p>
-                <div className="h-6 w-6 rounded-full animate-spin ml-1.5"><LoaderCircle /></div>
+                <span>Guardando cambios..</span>
+                <span aria-hidden="true" className="h-6 w-6 rounded-full animate-spin ml-1.5"><LoaderCircle /></span>
               </>) : "Guardar cambios") : (mutationCreate.isPending ? 
               (<>
-                <p>Creando</p>
-                <div className="h-6 w-6 rounded-full animate-spin ml-1.5"><LoaderCircle /></div>
+                <span>Creando</span>
+                <span aria-hidden="true" className="h-6 w-6 rounded-full animate-spin ml-1.5"><LoaderCircle /></span>
               </>) : "Crear pago móvil")}
           </button>
         </div>

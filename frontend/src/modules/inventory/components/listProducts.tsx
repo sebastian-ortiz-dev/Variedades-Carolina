@@ -115,33 +115,33 @@ function ListProducts({listProducts, setListProducts, payload, changePayload}: l
     return(
         <>
         {query.isError && 
-            <div className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center">
+            <div role="alert" className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center">
                 <p className="text-md text-red-700 font-semibold">Error: {query.error?.message}</p>
             </div>
         }
 
         {mensaje && 
-                <div className="bg-green-50 p-4 rounded-2xl border border-green-200 shadow-md flex flex-col md:flex-row items-center mb-5">
+                <div role="status" className="bg-green-50 p-4 rounded-2xl border border-green-200 shadow-md flex flex-col md:flex-row items-center mb-5">
                     <p className="text-md text-green-700 font-semibold flex">{mensaje}</p>
                 </div>
         }
 
         {error && 
-            <div className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center">
+            <div role="alert" className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center">
                 <p className="text-md text-red-700 font-semibold">Error: {error}</p>
             </div>
         }
 
         {query.isLoading ? 
             <div className="flex items-center-safe justify-center-safe h-80">
-                    <span className="text-xl">Cargando Productos...</span>
-                    <div className="w-7 h-7 ml-2 mt-1.5 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+                    <span role="status" className="text-xl">Cargando Productos...</span>
+                    <div aria-hidden="true" className="w-7 h-7 ml-2 mt-1.5 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
             </div> 
         : 
         (listProducts.length > 0 ? 
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 {listProducts.map((product: GetInventoryCatalog) => (
-                    <div key={product.id_product_visual} className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all p-4 flex flex-col justify-between"> 
+                    <article key={product.id_product_visual} aria-labelledby={`product-title-${product.id_product_visual}`} className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all p-4 flex flex-col justify-between"> 
                         <div>
                             <div className="flex justify-between items-center mb-3">
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 bg-gray-50 px-2 py-0.5 rounded-md">
@@ -152,9 +152,9 @@ function ListProducts({listProducts, setListProducts, payload, changePayload}: l
                                 </span>
                             </div>
 
-                            <img  src={product.imagen != "product_defecto.jpg" ? import.meta.env.VITE_IMAGES + "/products/" + product.imagen : import.meta.env.VITE_IMAGES + '/' + product.imagen } alt={"imagen_" + product.nombre.toLocaleLowerCase().replaceAll(" ", "_").trim()} className="w-full h-45 bg-gray-50 rounded-xl mb-3 flex items-center justify-center text-xl text-center border border-dashed border-gray-200" />
+                            <img  src={product.imagen != "product_defecto.jpg" ? import.meta.env.VITE_IMAGES + "/products/" + product.imagen : import.meta.env.VITE_IMAGES + '/' + product.imagen } alt={`Imagen de ${product.nombre}`} className="w-full h-45 bg-gray-50 rounded-xl mb-3 flex items-center justify-center text-xl text-center border border-dashed border-gray-200" />
 
-                            <h3 className="font-bold text-gray-800 text-base leading-snug">
+                            <h3 id={`product-title-${product.id_product_visual}`} className="font-bold text-gray-800 text-base leading-snug">
                                 {product.nombre}
                             </h3>
                             <p className="text-xs text-gray-400 font-mono mt-0.5">
@@ -184,35 +184,35 @@ function ListProducts({listProducts, setListProducts, payload, changePayload}: l
                             </div>
                             <div className="flex items-center gap-1">
                                 <button type="button" onClick={() => setProduct(product)} title="Información del producto" aria-label="Ver información del producto" className="cursor-pointer p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-50 rounded-lg transition-colors">
-                                    <Info className="w-4.5 h-4.5" />
+                                    <Info aria-hidden="true" className="w-4.5 h-4.5" />
                                 </button>
                                 {rolUsuario.toLowerCase() !== "trabajador" && (
                                     <>
                                         <Link to={"/inventory/edit/" + product.id_product_visual} title="Editar producto" aria-label="Editar producto" className="cursor-pointer p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
-                                            <Pencil className="w-4.5 h-4.5" />
+                                            <Pencil aria-hidden="true" className="w-4.5 h-4.5" />
                                         </Link>
                                         <button type="button" onClick={() => {setProductBorrar(product); setConfiBorrar(true)}} title="Eliminar producto" aria-label="Eliminar producto" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
-                                            <Trash2 className="w-4.5 h-4.5"/>
+                                            <Trash2 aria-hidden="true" className="w-4.5 h-4.5"/>
                                         </button>
                                     </>
                                 )}
                             </div>
                         </div>
 
-                    </div>
+                    </article>
                     ))}
                 </div> : 
 
                 <div className="flex items-center-safe justify-center-safe h-80">
-                    <PackageSearch className="size-10 mr-2" />
-                    <span>No se encontraron productos.</span>
+                    <PackageSearch aria-hidden="true" className="size-10 mr-2" />
+                    <span role="status">No se encontraron productos.</span>
                 </div>
                 )
         }
 
         <div ref={elementoRef} className="py-4 flex justify-center">
             <button type="button" className="px-5 py-2.5 bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 font-bold text-xs rounded-xl shadow-xs transition-all flex items-center gap-2">
-                <div className="w-3.5 h-3.5 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+                <span aria-hidden="true" className="inline-block w-3.5 h-3.5 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></span>
                 <span>Cargando más productos...</span>
             </button>
         </div>

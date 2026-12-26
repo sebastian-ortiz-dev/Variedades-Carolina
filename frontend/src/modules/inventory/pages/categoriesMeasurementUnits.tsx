@@ -34,19 +34,19 @@ function categoriesAndMeasuresPage(){
             </div>
 
             {notification != "" && 
-                <div className="bg-green-50 p-4 rounded-2xl border border-green-200 shadow-md flex flex-col md:flex-row items-center mb-5">
+                <div role="status" className="bg-green-50 p-4 rounded-2xl border border-green-200 shadow-md flex flex-col md:flex-row items-center mb-5">
                     <p className="text-md text-green-700 font-semibold flex">{notification}</p>
                 </div>
             }
 
             {headerError && 
-                <div className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center mb-5">
+                <div role="alert" className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center mb-5">
                     <p className="text-md text-red-700 font-semibold flex">Error: Ha ocurrido un error al tratar de conectar con el servidor!</p>
                 </div>
             }
 
             {headerErrorCash && 
-                <div className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center mb-5">
+                <div role="alert" className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center mb-5">
                     <p className="text-md text-red-700 font-semibold">Error: Ocurrio un error al actualizar el billete minimo</p>
                 </div>
             }

@@ -38,11 +38,11 @@ function AsideProduct({product, image, formData, ivaOptions, setImagen}: propsAs
                     </span>
                 </div>
 
-                <img src={product?.imagen === "product_defecto.jpg" ? `${import.meta.env.VITE_IMAGES}/${product?.imagen}` : `${import.meta.env.VITE_IMAGES}/products/${product?.imagen}`} alt={`imagen_${product?.nombre.toLocaleLowerCase().replaceAll(" ", "_").trim()}`} className="w-full h-44 object-cover rounded-xl border border-gray-100 bg-gray-50" />
+                <img src={product?.imagen === "product_defecto.jpg" ? `${import.meta.env.VITE_IMAGES}/${product?.imagen}` : `${import.meta.env.VITE_IMAGES}/products/${product?.imagen}`} alt={`Imagen de ${product?.nombre ?? "producto"}`} className="w-full h-44 object-cover rounded-xl border border-gray-100 bg-gray-50" />
                 
                 <label htmlFor="select-image" className="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-gray-400 bg-gray-50 border border-dashed border-gray-200 rounded-xl cursor-pointer hover:bg-gray-100">
                     <input id="select-image" type='file' accept="image/*" className="hidden" onChange={(event) => setImagen(event.target.files?.[0] ?? null)} placeholder="Cambiar imagen"/>
-                    <ImagePlus className="w-4 h-4" />
+                    <ImagePlus aria-hidden="true" className="w-4 h-4" />
                     {image ? 'Imagen Cargada' : 'Cambiar Imagen'}
                 </label>
 

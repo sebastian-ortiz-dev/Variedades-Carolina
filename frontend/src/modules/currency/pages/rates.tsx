@@ -52,19 +52,19 @@ export default function RatesPage() {
           </div>
 
           <button type="button" onClick={handleRefresh} className="cursor-pointer inline-flex items-center justify-center gap-2 self-start md:self-auto bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors">
-            <RefreshCw className={"w-4 h-4 " + (updateRate.isPending && "animate-spin")} />
+            <RefreshCw aria-hidden="true" className={"w-4 h-4 " + (updateRate.isPending && "animate-spin")} />
             {updateRate.isPending ? "Actualizando tasa" : "Actualizar tasa"}
           </button>
         </div>
 
         {error ? (
-          <div className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-sm">
+          <div role="alert" className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-sm">
             <p className="text-sm text-red-700 font-semibold">Error: <span className="ml-0.5">{error}</span></p>
           </div>
         ) : null}
 
         {message ? (
-          <div className="bg-green-50 p-4 rounded-2xl border border-green-200 shadow-sm">
+          <div role="status" className="bg-green-50 p-4 rounded-2xl border border-green-200 shadow-sm">
             <p className="text-sm text-green-700 font-semibold"><span className="ml-0.5">{message}</span></p>
           </div>
         ) : null}

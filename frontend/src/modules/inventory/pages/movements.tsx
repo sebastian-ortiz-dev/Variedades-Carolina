@@ -44,14 +44,14 @@ export default function MovementsPage() {
           </div>
 
           <span className="inline-flex items-center gap-1.5 self-start md:self-auto bg-white border border-gray-200 text-gray-600 text-xs font-semibold px-3 py-1.5 rounded-full">
-            <Info className="w-3.5 h-3.5 text-emerald-600" />
+            <Info aria-hidden="true" className="w-3.5 h-3.5 text-emerald-600" />
             Cada movimiento queda en el historial
           </span>
         </div>
 
         <section className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
           <div className="flex items-center gap-3 p-5 border-b border-gray-100">
-            <div className="p-2.5 bg-amber-50 rounded-xl text-amber-600 border border-amber-100">
+            <div aria-hidden="true" className="p-2.5 bg-amber-50 rounded-xl text-amber-600 border border-amber-100">
               <ArrowLeftRight className="w-5 h-5" />
             </div>
 
@@ -76,13 +76,13 @@ export default function MovementsPage() {
         </section>
 
         {message && 
-          <div className="bg-green-50 p-4 rounded-2xl border border-green-200 shadow-md flex flex-col md:flex-row items-center mb-5">
+          <div role="status" className="bg-green-50 p-4 rounded-2xl border border-green-200 shadow-md flex flex-col md:flex-row items-center mb-5">
             <p className="text-md text-green-700 font-semibold flex">{message}</p>
           </div>
         }
 
         {error && 
-          <div className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center mb-5">
+          <div role="alert" className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center mb-5">
             <p className="text-md text-red-700 font-semibold flex">Error: {error}</p>
           </div>
         }
@@ -91,7 +91,7 @@ export default function MovementsPage() {
           <MovementForm key={selected.id} movement={selected} new_product={NEW_PRODUCT_MOVEMENT} setError={setError} setMessage={setMesagge} />
         ) : (
           <div className="bg-white rounded-2xl border border-dashed border-gray-200 p-8 text-center">
-            <PackagePlus className="w-8 h-8 text-gray-300 mx-auto" />
+            <PackagePlus aria-hidden="true" className="w-8 h-8 text-gray-300 mx-auto" />
             <p className="text-sm font-semibold text-gray-500 mt-3">
               Selecciona un movimiento para empezar
             </p>

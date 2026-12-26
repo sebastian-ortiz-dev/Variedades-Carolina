@@ -22,23 +22,23 @@ function MovementTypeCard({movement, selected, new_product, onSelect}: MovementT
           : ArrowLeftRight;
 
   return (
-    <button type="button" onClick={() => onSelect(movement)}
+    <button type="button" onClick={() => onSelect(movement)} aria-pressed={selected}
       className={`text-left rounded-xl border p-4 transition-all duration-350 cursor-pointer ${selected
           ? "border-emerald-400 bg-emerald-50/60 ring-2 ring-emerald-500/15 shadow-sm"
           : "border-gray-100 bg-white hover:border-gray-200 hover:shadow-sm"}`}>
-      <div className="flex items-start justify-between gap-2">
+      <span className="flex items-start justify-between gap-2">
         <span className={`p-2 rounded-lg border ${tone.icon}`}>
-          <Icon className="w-5 h-5" />
+          <Icon aria-hidden="true" className="w-5 h-5" />
         </span>
-        {selected && <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
-      </div>
+        {selected && <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-emerald-600" />}
+      </span>
 
-      <p className="mt-3 text-sm font-bold text-gray-900 leading-snug">
+      <span className="block mt-3 text-sm font-bold text-gray-900 leading-snug">
         {movement.nombre}
-      </p>
-      <p className="mt-0.5 text-[11px] text-gray-500">
+      </span>
+      <span className="block mt-0.5 text-[11px] text-gray-500">
         {movementHelper(movement.nombre, new_product)}
-      </p>
+      </span>
     </button>
   );
 }

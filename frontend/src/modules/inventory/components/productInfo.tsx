@@ -17,13 +17,13 @@ function ProductInfor({selectedProduct, setProduct}: productInfoProps){
                                 <h3 className="font-mono font-bold text-lg text-slate-800">Informacion del producto</h3>
                             </div>
                             <button type="button" onClick={() => setProduct(undefined)} aria-label="Cerrar" className="text-slate-400 cursor-pointer hover:text-slate-600 font-bold">
-                                <X />
+                                <X aria-hidden="true" />
                             </button>
                         </div>
                         <div className="space-y-3 text-sm">
                        
                             <div className="flex justify-center mb-3">
-                                <img  src={selectedProduct.imagen != "product_defecto.jpg" ? import.meta.env.VITE_IMAGES + "/products/" + selectedProduct.imagen : import.meta.env.VITE_IMAGES + '/' + selectedProduct.imagen}  alt={"imagen_" + selectedProduct.nombre.toLocaleLowerCase().replaceAll(" ", "_").trim()}  className="w-28 h-28 object-cover rounded-md border" />
+                                <img  src={selectedProduct.imagen != "product_defecto.jpg" ? import.meta.env.VITE_IMAGES + "/products/" + selectedProduct.imagen : import.meta.env.VITE_IMAGES + '/' + selectedProduct.imagen}  alt={`Imagen de ${selectedProduct.nombre}`}  className="w-28 h-28 object-cover rounded-md border" />
                             </div>
 
                             <div>

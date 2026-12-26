@@ -44,7 +44,7 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
           <label htmlFor="select-image" className="flex items-center gap-3 w-full h-11 px-3 bg-gray-50 border border-dashed border-gray-200 rounded-xl cursor-pointer hover:bg-gray-100 hover:border-emerald-300 transition-all">
             <input id="select-image" type='file' accept="image/*" className="hidden" onChange={(event) => setImagen(event.target.files?.[0] ?? null)} placeholder="Cambiar imagen"/>
             <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-white border border-gray-200 text-gray-400 shrink-0">
-              <ImagePlus className="w-4 h-4" />
+              <ImagePlus aria-hidden="true" className="w-4 h-4" />
             </span>
             <span className="text-sm font-medium text-gray-600">
               {image ? 'Imagen Cargada' : 'Cambiar Imagen'}
@@ -86,7 +86,7 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
           </select>
 
           {listCategories.isError &&
-            <div className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center mb-5">
+            <div role="alert" className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center mb-5">
               <p className="text-md text-red-700 font-semibold flex">Error: Ha ocurrido un error con lascategoriasa! Recargue la pagina o intentelo mas tarde</p>
             </div>
           }
@@ -109,7 +109,7 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
           </select>
 
           {listMeasurementUnits.isError &&
-            <div className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center mb-5">
+            <div role="alert" className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center mb-5">
               <p className="text-md text-red-700 font-semibold flex">Error: Ha ocurrido un error con las unidades de medida! Recargue la pagina o intentelo mas tarde</p>
             </div>
           }
@@ -146,7 +146,7 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
           </select>
 
           {listIva.isError &&
-            <div className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center mb-5">
+            <div role="alert" className="bg-red-50 p-4 rounded-2xl border border-red-200 shadow-md flex flex-col md:flex-row items-center mb-5">
               <p className="text-md text-red-700 font-semibold flex">Error: Ha ocurrido un error con las alícuotas de IVA! Recargue la pagina o intentelo mas tarde</p>
             </div>
           }
@@ -175,7 +175,7 @@ function NewProductFields({draft, updateDraft, quantity, setQuantity, descriptio
       </div>
 
       <div className="flex items-start gap-2 text-xs text-blue-800 bg-blue-50 border border-blue-100 rounded-xl p-3">
-        <Info className="w-4 h-4 mt-0.5 shrink-0 text-blue-600" />
+        <Info aria-hidden="true" className="w-4 h-4 mt-0.5 shrink-0 text-blue-600" />
         <p> El producto se crea con la cantidad inicial indicada y queda registrado en el historial como su primer movimiento.</p>
       </div>
     </div>

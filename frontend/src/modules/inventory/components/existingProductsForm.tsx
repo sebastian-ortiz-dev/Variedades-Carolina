@@ -57,7 +57,7 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
         {product ? (
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-gray-100 bg-gray-50/60 p-4">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-lg bg-white border border-gray-100 flex items-center justify-center shrink-0">
+              <div aria-hidden="true" className="w-10 h-10 rounded-lg bg-white border border-gray-100 flex items-center justify-center shrink-0">
                 <Package className="w-5 h-5 text-emerald-600" />
               </div>
 
@@ -84,13 +84,13 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
         ) : (
           <>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
 
               <input ref={inputRef} type="search" aria-label="Buscar producto" onChange={(event) => {setTimeout(() => temporizatorQ(event.target.value), 2000); }} placeholder="Buscar por nombre o código de barras..." className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all h-11 pl-9 pr-9" />
 
               {ref?.value != "" && (
                 <button type="button" onClick={() => putEmpty()} className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600" aria-label="Limpiar búsqueda">
-                  <X className="w-4 h-4" />
+                  <X aria-hidden="true" className="w-4 h-4" />
                 </button>
               )}
             </div>
@@ -100,20 +100,20 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
                 Escribe al menos 2 letras para buscar.
               </p>
             ) : productsData.isLoading ? (
-              <p className="text-xs text-gray-400 mt-2">Buscando...</p>
+              <p role="status" className="text-xs text-gray-400 mt-2">Buscando...</p>
             ) : productsData.isError ? (
-             <div className="flex mt-3 min-h-15 max-h-64 overflow-y-auto items-center justify-center-safe rounded-xl border border-gray-100 divide-y divide-gray-100">
+             <div role="alert" className="flex mt-3 min-h-15 max-h-64 overflow-y-auto items-center justify-center-safe rounded-xl border border-gray-100 divide-y divide-gray-100">
                 <p className="text-md text-red-500">
                   No se pudo buscar productos.
                 </p>
-                <GlobeX className="w-6 h-6 ml-1.5 text-red-500" />
+                <GlobeX aria-hidden="true" className="w-6 h-6 ml-1.5 text-red-500" />
               </div>
             ) : productsList.length === 0 ? (
-              <div className="flex mt-3 min-h-15 max-h-64 overflow-y-auto items-center justify-center-safe rounded-xl border border-gray-100 divide-y divide-gray-100">
+              <div role="status" className="flex mt-3 min-h-15 max-h-64 overflow-y-auto items-center justify-center-safe rounded-xl border border-gray-100 divide-y divide-gray-100">
                 <p className="text-md text-gray-700">
                   No se encontraron resultados.
                 </p>
-                <PackageXIcon className="w-6 h-6 ml-1.5 text-gray-700" />
+                <PackageXIcon aria-hidden="true" className="w-6 h-6 ml-1.5 text-gray-700" />
               </div>
             ) : (
               <div className="mt-3 max-h-64 overflow-y-auto rounded-xl border border-gray-100 divide-y divide-gray-100">
@@ -124,14 +124,14 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
                     onClick={() => setProduct(item)}
                     className="cursor-pointer w-full flex items-center justify-between gap-3 p-3 text-left bg-white hover:bg-amber-50/40 transition-colors"
                   >
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-gray-800 truncate">
+                    <span className="block min-w-0">
+                      <span className="block text-sm font-semibold text-gray-800 truncate">
                         {item.nombre}
-                      </p>
-                      <p className="text-[11px] font-mono text-gray-400 truncate">
+                      </span>
+                      <span className="block text-[11px] font-mono text-gray-400 truncate">
                         {item.product_codigo_barra}
-                      </p>
-                    </div>
+                      </span>
+                    </span>
 
                     <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full px-2 py-0.5 shrink-0">
                       {item.cantidad} Unid.
@@ -159,7 +159,7 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
                   className="cursor-pointer w-11 h-11 flex items-center justify-center bg-white border border-gray-200 rounded-xl text-gray-600 hover:bg-gray-50 transition-colors"
                   aria-label="Restar una unidad"
                 >
-                  <Minus className="w-4 h-4" />
+                  <Minus aria-hidden="true" className="w-4 h-4" />
                 </button>
 
                 <input id="cantidad-movimiento" type="number" min={1} value={quantity} onChange={(event) => setQuantity(event.target.value)} className="w-24 h-11 text-center text-lg font-extrabold font-mono text-gray-900 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" />
@@ -170,7 +170,7 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
                   className="cursor-pointer w-11 h-11 flex items-center justify-center bg-white border border-gray-200 rounded-xl text-gray-600 hover:bg-gray-50 transition-colors"
                   aria-label="Sumar una unidad"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus aria-hidden="true" className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -212,7 +212,7 @@ function ExistingProductFields({product, setProduct, quantity, setQuantity, desc
 
               {insufficient && (
                 <p className="text-[11px] text-rose-600 mt-1 flex items-center gap-1">
-                  <TriangleAlert className="w-3 h-3" />
+                  <TriangleAlert aria-hidden="true" className="w-3 h-3" />
                   Solo hay {currentStock} unidades disponibles.
                 </p>
               )}

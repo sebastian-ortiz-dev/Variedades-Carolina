@@ -32,7 +32,7 @@ function FormUpdate({handleSubmit, product, cantidad, ivaData, ivaOptions, updat
         <>
             <section className="lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                 <div className="flex items-center gap-3 p-5 border-b border-gray-100">
-                    <div className="p-2.5 bg-emerald-50 rounded-xl text-emerald-700 border border-emerald-100">
+                    <div aria-hidden="true" className="p-2.5 bg-emerald-50 rounded-xl text-emerald-700 border border-emerald-100">
                         <Package className="w-5 h-5" />
                     </div>
                     <div>
@@ -101,7 +101,7 @@ function FormUpdate({handleSubmit, product, cantidad, ivaData, ivaOptions, updat
                         <div>
                             <span className="block text-sm font-semibold text-gray-700 mb-2">Stock actual</span>
                             <div className="flex items-center gap-2 h-11 px-3 rounded-xl border border-gray-200 bg-gray-100 text-sm text-gray-500">
-                                <Lock className="w-4 h-4" />
+                                <Lock aria-hidden="true" className="w-4 h-4" />
                                 <span className="font-mono font-semibold">{cantidad}</span>
                                 <span className="ml-auto text-[10px] font-bold uppercase text-gray-400">Solo movimientos</span>
                             </div>
@@ -114,17 +114,17 @@ function FormUpdate({handleSubmit, product, cantidad, ivaData, ivaOptions, updat
                     </div>
 
                     <div className="flex items-start gap-2 text-xs text-blue-800 bg-blue-50 border border-blue-100 rounded-xl p-3">
-                        <Info className="w-4 h-4 mt-0.5 shrink-0 text-blue-600" />
+                        <Info aria-hidden="true" className="w-4 h-4 mt-0.5 shrink-0 text-blue-600" />
                         <p>Solo se enviarán los campos que modifiques. El stock y el precio de venta no forman parte del formulario.</p>
                     </div>
 
                     <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row gap-3">
                         <button disabled={same} type="submit" className="cursor-pointer flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white rounded-xl transition-colors bg-emerald-700 hover:bg-emerald-800">
-                            <Save className="w-4 h-4" />
+                            <Save aria-hidden="true" className="w-4 h-4" />
                             Guardar cambios
                         </button>
                         <Link to="/inventory/list" className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-gray-600 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl transition-colors">
-                            <X className="w-4 h-4" />
+                            <X aria-hidden="true" className="w-4 h-4" />
                             Cancelar
                         </Link>
                     </div>

@@ -131,7 +131,7 @@ function MovementForm({ movement, new_product, setError, setMessage }: MovementF
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-5 border-b border-gray-100">
         <div className="flex items-center gap-3">
           <div className={`p-2.5 rounded-xl border ${tone.icon}`}>
-            <Icon className="w-5 h-5" />
+            <Icon aria-hidden="true" className="w-5 h-5" />
           </div>
 
           <div>
@@ -170,7 +170,7 @@ function MovementForm({ movement, new_product, setError, setMessage }: MovementF
             }`}
             disabled={insufficient}
             >
-            <Icon className="w-4 h-4" />
+            <Icon aria-hidden="true" className="w-4 h-4" />
             {isNewProduct ? "Crear producto" : `Registrar ${movement.nombre.toLowerCase()}`}
           </button>
 

@@ -130,31 +130,31 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
         <>
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                 <div className="flex items-center justify-between p-5 bg-white transition-colors border-b border-gray-100">
-                    <button type="button" onClick={() => setIsCategoriesOpen(!isCategoriesOpen)} aria-expanded={isCategoriesOpen} className="cursor-pointer flex items-center gap-3 text-left">
-                    <div className="p-2.5 bg-emerald-50 rounded-xl text-emerald-600 border border-emerald-100">
+                    <button type="button" onClick={() => setIsCategoriesOpen(!isCategoriesOpen)} aria-expanded={isCategoriesOpen} aria-controls="categories-panel" className="cursor-pointer flex items-center gap-3 text-left">
+                    <span aria-hidden="true" className="p-2.5 bg-emerald-50 rounded-xl text-emerald-600 border border-emerald-100">
                         <Layers className="w-5 h-5" />
-                    </div>
-                    <div>
-                        <h2 className="text-lg font-bold text-gray-900">Categorías de Productos</h2>
-                        <p className="text-xs text-gray-500">Agrupaciones principales para el catálogo del inventario</p>
-                    </div>
+                    </span>
+                    <span className="block">
+                        <span className="block text-lg font-bold text-gray-900">Categorías de Productos</span>
+                        <span className="block text-xs text-gray-500">Agrupaciones principales para el catálogo del inventario</span>
+                    </span>
                     </button>
 
                     <div className="flex items-center gap-3">
                         {puedeEditar && (
                             <button type="button" onClick={() => setSelectedCategorieCreate(true)} className="cursor-pointer px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1 shadow-sm">
-                                <Plus className="w-4 h-4" />
+                                <Plus aria-hidden="true" className="w-4 h-4" />
                                 Nueva Categoría
                             </button>
                         )}
-                        <button type="button" onClick={() => setIsCategoriesOpen(!isCategoriesOpen)} aria-expanded={isCategoriesOpen} aria-label={isCategoriesOpen ? "Contraer categorías" : "Expandir categorías"} className="cursor-pointer text-gray-400 p-1 rounded-lg hover:bg-gray-100">
-                            {isCategoriesOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+                        <button type="button" onClick={() => setIsCategoriesOpen(!isCategoriesOpen)} aria-expanded={isCategoriesOpen} aria-controls="categories-panel" aria-label={isCategoriesOpen ? "Contraer categorías" : "Expandir categorías"} className="cursor-pointer text-gray-400 p-1 rounded-lg hover:bg-gray-100">
+                            {isCategoriesOpen ? <ChevronUp aria-hidden="true" className="w-5 h-5" /> : <ChevronDown aria-hidden="true" className="w-5 h-5" />}
                         </button>
                     </div>
                 </div>
 
                 {isCategoriesOpen && (
-                    <div className="p-5 bg-gray-50/30">
+                    <div id="categories-panel" className="p-5 bg-gray-50/30">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {categories.map((cat: ListCategoriesCount) => (
                             <div key={cat.id} className="bg-white p-4 rounded-xl border border-gray-100 shadow-xs flex items-center justify-between hover:border-emerald-200 transition-all">
@@ -169,11 +169,11 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
 
                                 {puedeEditar && (
                                     <div className="flex items-center gap-1">
-                                        <button type="button" onClick={() => setSelectedCategorieUpdate(cat)} title="Editar Categoría" className="cursor-pointer p-1.5 text-gray-400 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors">
-                                            <Pencil className="w-4 h-4" />
+                                        <button type="button" onClick={() => setSelectedCategorieUpdate(cat)} title="Editar Categoría" aria-label={`Editar categoría ${cat.nombre}`} className="cursor-pointer p-1.5 text-gray-400 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors">
+                                            <Pencil aria-hidden="true" className="w-4 h-4" />
                                         </button>
-                                        <button type="button" onClick={() => DeleteCategorieConfirm(cat)} title="Eliminar Categoría" className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
-                                            <Trash2 className="w-4 h-4" />
+                                        <button type="button" onClick={() => DeleteCategorieConfirm(cat)} title="Eliminar Categoría" aria-label={`Eliminar categoría ${cat.nombre}`} className="cursor-pointer p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
+                                            <Trash2 aria-hidden="true" className="w-4 h-4" />
                                         </button>
                                     </div>
                                 )}
@@ -186,13 +186,13 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
 
             {puedeEditar && selectedCategorieCreate && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-                    <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
+                    <div role="dialog" aria-modal="true" aria-labelledby="create-category-title" className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
                         <div className="flex justify-between items-center border-b pb-2">
                             <div>
-                                <h3 className="font-mono font-bold text-lg text-slate-800">Crear Nueva Categoria</h3>
+                                <h3 id="create-category-title" className="font-mono font-bold text-lg text-slate-800">Crear Nueva Categoria</h3>
                             </div>
                             <button type="button" onClick={() => setSelectedCategorieCreate(false)} aria-label="Cerrar" className="text-slate-400 cursor-pointer hover:text-slate-600 font-bold">
-                                <X />
+                                <X aria-hidden="true" />
                             </button>
                         </div>
 
@@ -203,20 +203,20 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
                             </div>
                             <Button loading={mutationCreateCategorie.isPending} textLoad='Creando...' text='Crear Categoria' />
                         </form>
-                        {error &&<div className='w-full flex p-1 bg-amber-100/95 border border-red-500 rounded-md mt-4'> <p> Ha ocurrido un error al tratar de crear la categoria </p></div>}
+                        {error &&<div role="alert" className='w-full flex p-1 bg-amber-100/95 border border-red-500 rounded-md mt-4'> <p> Ha ocurrido un error al tratar de crear la categoria </p></div>}
                     </div>
                 </div>
             )}
 
             {puedeEditar && selectedCategorieUpdate && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-40">
-                    <div className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
+                    <div role="dialog" aria-modal="true" aria-labelledby="update-category-title" className="bg-white rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border">
                         <div className="flex justify-between items-center border-b pb-2">
                             <div>
-                                <h3 className="font-mono font-bold text-lg text-slate-800">Actualizar Categoria</h3>
+                                <h3 id="update-category-title" className="font-mono font-bold text-lg text-slate-800">Actualizar Categoria</h3>
                             </div>
                             <button type="button" onClick={() => setSelectedCategorieUpdate(undefined)} aria-label="Cerrar" className="text-slate-400 cursor-pointer hover:text-slate-600 font-bold">
-                                <X />
+                                <X aria-hidden="true" />
                             </button>
                         </div>
 
@@ -228,7 +228,7 @@ function Categories({setNotification, setErrorHeader}: propsCategories){
                             </div>
                             <Button loading={mutationUpdateCategorie.isPending} textLoad='Actualizando...' text='Actualizar Categoria' />
                         </form>
-                        {error &&<div className='w-full flex p-1 bg-amber-100/95 border border-red-500 rounded-md mt-4'> <p> Ha ocurrido un error al actualizar la categoria </p></div>}
+                        {error &&<div role="alert" className='w-full flex p-1 bg-amber-100/95 border border-red-500 rounded-md mt-4'> <p> Ha ocurrido un error al actualizar la categoria </p></div>}
                     </div>
                 </div>
             )}
