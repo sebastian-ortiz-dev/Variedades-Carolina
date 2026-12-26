@@ -265,8 +265,6 @@ function Dashboard(){
                     </section>
                 
                 </div>
-                
-        
             </div>
         </>
     )
