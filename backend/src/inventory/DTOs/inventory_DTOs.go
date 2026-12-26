@@ -66,3 +66,9 @@ type UpdateProduct struct {
 type AlertCount struct {
 	Alert int `json:"alert"`
 }
+
+type LowStockProduct struct {
+	IdVisual string `json:"id_product_visual"`
+	Nombre   string `json:"nombre"`
+	Cantidad int    `json:"cantidad"`
+}

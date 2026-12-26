@@ -182,3 +182,24 @@ func GetProductAlert(c *gin.Context){
 
 	c.JSON(http.StatusOK, minimum)
 }
+
+// @Security	BearerAuth
+// @Summary      Get low stock products.
+// @Description  Get products with quantity at or below their minimum stock.
+// @Tags         Inventory
+// @Produce      json
+// @Success      200			{object}	[]DTOs.LowStockProduct 	 "ok"
+// @Failure		 500			{object}   	errorHttp.HttpError		 "Internal server error"
+// @router		 /inventory/products/low-stock  [GET]
+func GetLowStockProducts(c *gin.Context){
+	ctx := c.Request.Context()
+
+	products, err := services.GetLowStockProducts(ctx)
+
+	if err != nil{
+		c.Error(err)
+		return
+	}
+
+	c.JSON(http.StatusOK, products)
+}

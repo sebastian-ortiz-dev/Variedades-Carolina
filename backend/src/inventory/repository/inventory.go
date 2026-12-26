@@ -7,7 +7,6 @@ import (
 	"variedades_carolina/src/config"
 	"variedades_carolina/src/inventory/DTOs"
 	"variedades_carolina/src/inventory/models"
-
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 )
@@ -204,6 +203,42 @@ func GetProductMinum(ctx context.Context) (int, error) {
 	return cantidad, nil
 }
 
+
+func GetProductsLessMinum(ctx context.Context) (*[]models.Inventory, error) {
+	db := config.Poolglobal
+	pool := db.Getpool()
+	sql := `SELECT id_product_visual, nombre, cantidad FROM inventario.productos 
+	WHERE borrado=false AND cantidad <= cantidad_minima
+	ORDER BY cantidad ASC`
+
+	rows, err := pool.Query(ctx, sql)
+
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var products []models.Inventory
+	for rows.Next(){
+		var product models.Inventory
+		err := rows.Scan(
+			&product.IdVisual,
+			&product.Nombre,
+			&product.Cantidad,
+		)
+		if err != nil {
+			return nil, err
+		}
+		products = append(products, product)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return &products, nil
+}
+
 func GetProductByIdTx(ctx context.Context, id string, pool pgx.Tx) (*models.Inventory, error) {
 	sql := `SELECT p.id_product, p.cantidad FROM inventario.productos p WHERE p.id_product_visual = $1 AND p.borrado = false FOR UPDATE`
 
@@ -216,6 +251,7 @@ func GetProductByIdTx(ctx context.Context, id string, pool pgx.Tx) (*models.Inve
 
 	return &product, nil
 }
+
 
 func InsertProduct(ctx context.Context, data *DTOs.CreateMovementDTO, categoria int, medida int, iva int, imagen string, pool pgx.Tx) (*models.Inventory, error) {
 	sql := `INSERT INTO inventario.productos(id_product_visual, product_codigo_barra, nombre, imagen, cantidad, precio_compra, porcentaje_ganancia, descripcion, id_categoria, id_medida, cantidad_minima, iva, fecha_creacion, borrado)

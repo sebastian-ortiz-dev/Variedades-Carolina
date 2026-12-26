@@ -163,6 +163,23 @@ func GetAlerMinumum(ctx context.Context) (*DTOs.AlertCount, error) {
 	return minimumDto, nil
 }
 
+func GetLowStockProducts(ctx context.Context) (*[]DTOs.LowStockProduct, error) {
+	products, err := repository.GetProductsLessMinum(ctx)
+
+	if err != nil {
+		error_http := &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No se pudieron obtener los productos con stock bajo.", Codigo: "INTERNAL_SERVER_ERROR"}
+		return nil, error_http
+	}
+
+	lowStockProducts := []DTOs.LowStockProduct{}
+	for _, product := range *products {
+		current := DTOs.LowStockProduct{IdVisual: product.IdVisual, Nombre: product.Nombre, Cantidad: product.Cantidad}
+		lowStockProducts = append(lowStockProducts, current)
+	}
+
+	return &lowStockProducts, nil
+}
+
 func CreateProdcut(ctx context.Context, data *DTOs.CreateMovementDTO) error {
 	if data.IDCategoria == nil || data.IDMedida == nil || data.Iva == nil {
 		error_http := &errorHttp.HttpError{Status: http.StatusBadRequest, Detail: "Faltan datos del producto: categoría, medida o alícuota.", Codigo: "BAD_REQUEST"}
