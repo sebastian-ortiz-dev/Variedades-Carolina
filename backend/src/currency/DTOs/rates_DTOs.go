@@ -57,3 +57,9 @@ type PaginatedRatesResponseDTO struct {
 	Data []RateItemDTO       `json:"data"`
 	Meta RatesPaginationMeta `json:"meta"`
 }
+
+type RecentRateDTO struct {
+	Id       string    `json:"id"`
+	Fecha    time.Time `json:"fecha"`
+	Promedio float64   `json:"promedio"`
+}

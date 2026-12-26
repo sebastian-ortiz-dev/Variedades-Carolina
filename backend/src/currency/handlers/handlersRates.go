@@ -98,3 +98,24 @@ func CreateRate(c *gin.Context) {
 			c.JSON(http.StatusOK, errorHttp.HttpError{Detail: "La tasa no sufrió cambios.", Codigo: "NO_CHANGES"})
 	}
 }
+
+// @Security     BearerAuth
+// @Summary      Get the four most recent currency rates.
+// @Description  Get the last four official USD rates ordered from newest to oldest.
+// @Tags         currency
+// @Produce      json
+// @Success      200  {object}  []DTOs.RecentRateDTO  "ok"
+// @Failure      500  {object}  errorHttp.HttpError   "Internal server error"
+// @router       /currency/rates/recent  [GET]
+func GetRecentRates(c *gin.Context) {
+	ctx := c.Request.Context()
+
+	rates, err := services.GetRecentRates(ctx)
+
+	if err != nil {
+		c.Error(err)
+		return
+	}
+
+	c.JSON(http.StatusOK, rates)
+}

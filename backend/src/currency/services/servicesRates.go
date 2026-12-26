@@ -69,6 +69,22 @@ func GetRatesHistory(ctx context.Context, data *DTOs.RatesQueryFilterDTO) (*DTOs
 	return list, nil
 }
 
+func GetRecentRates(ctx context.Context) (*[]DTOs.RecentRateDTO, error) {
+	records, err := repository.ListRatesInfo(ctx, nil, 0)
+
+	if err != nil {
+		return nil, &errorHttp.HttpError{Status: http.StatusInternalServerError, Detail: "No se pudieron obtener las últimas tasas.", Codigo: "INTERNAL_SERVER_ERROR"}
+	}
+
+	recentRates := []DTOs.RecentRateDTO{}
+	for _, current := range *records {
+		currentRate := DTOs.RecentRateDTO{Id: current.IdTasasVisual, Fecha: current.FechaTasa, Promedio: current.Promedio}
+		recentRates = append(recentRates, currentRate)
+	}
+
+	return &recentRates, nil
+}
+
 func CreateRate(ctx context.Context, httpClient *http.Client) (int, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://ve.dolarapi.com/v1/estado", nil)
 	if err != nil {

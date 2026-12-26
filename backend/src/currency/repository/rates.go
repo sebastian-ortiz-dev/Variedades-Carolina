@@ -118,6 +118,39 @@ func ListRates(ctx context.Context, data *DTOs.RatesQueryFilterDTO, offset int) 
 	return &records, nil
 }
 
+func ListRatesInfo(ctx context.Context, data *DTOs.RatesQueryFilterDTO, offset int) (*[]models.HistorialTasas, error) {
+	db := config.Poolglobal
+	pool := db.Getpool()
+	sql := "SELECT id_tasas_visual, fecha_tasa, promedio FROM currency.historial_tasas ORDER BY fecha_tasa DESC LIMIT 4"
+	
+	var records []models.HistorialTasas
+	rows, err := pool.Query(ctx, sql)
+	
+	if err != nil{
+		return nil, err
+	}
+	defer rows.Close()
+
+	for rows.Next(){
+		var record models.HistorialTasas
+		err := rows.Scan(
+			&record.IdTasasVisual,
+			&record.FechaTasa,
+			&record.Promedio,
+		)
+		if err != nil{
+			return nil, fmt.Errorf("Error al obtener los registros.")
+		}
+		records = append(records, record)
+	}
+
+	if err := rows.Err(); err != nil{
+		return nil, err
+	}
+
+	return &records, nil
+}
+
 type RateUpsertResult int
 
 const (
