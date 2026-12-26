@@ -644,14 +644,61 @@ const docTemplate = `{
                 }
             }
         },
-        "/currency/operator-tariffs/{operadora}": {
+        "/currency/operator-tariffs/{id}": {
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Soft delete an operator and its tariffs by its visual id.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Delete an operator tariff.",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "ID visual de la operadora",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Operadora eliminada"
+                    },
+                    "400": {
+                        "description": "bad request",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "404": {
+                        "description": "operadora no encontrada",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            },
             "patch": {
                 "security": [
                     {
                         "BearerAuth": []
                     }
                 ],
-                "description": "Update the tariffs of an operator by its name.",
+                "description": "Update the name and the tariffs of an operator by its visual id.",
                 "consumes": [
                     "application/json"
                 ],
@@ -665,13 +712,13 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "Nombre de la operadora",
-                        "name": "operadora",
+                        "description": "ID visual de la operadora",
+                        "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "Tarifas de la operadora",
+                        "description": "Datos de la operadora",
                         "name": "data",
                         "in": "body",
                         "required": true,
@@ -682,7 +729,7 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "204": {
-                        "description": "Tarifas actualizadas"
+                        "description": "Operadora actualizada"
                     },
                     "400": {
                         "description": "bad request",
@@ -692,6 +739,12 @@ const docTemplate = `{
                     },
                     "404": {
                         "description": "operadora no encontrada",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "409": {
+                        "description": "operadora ya existe",
                         "schema": {
                             "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
                         }
@@ -874,6 +927,40 @@ const docTemplate = `{
                         "description": "No hay tasas registradas",
                         "schema": {
                             "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
+        },
+        "/currency/rates/recent": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Get the last four official USD rates ordered from newest to oldest.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "currency"
+                ],
+                "summary": "Get the four most recent currency rates.",
+                "responses": {
+                    "200": {
+                        "description": "ok",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/variedades_carolina_src_currency_DTOs.RecentRateDTO"
+                            }
                         }
                     },
                     "500": {
@@ -1535,6 +1622,40 @@ const docTemplate = `{
                 }
             }
         },
+        "/inventory/products/low-stock": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Get products with quantity at or below their minimum stock.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Inventory"
+                ],
+                "summary": "Get low stock products.",
+                "responses": {
+                    "200": {
+                        "description": "ok",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/variedades_carolina_src_inventory_DTOs.LowStockProduct"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
+        },
         "/inventory/products/search": {
             "get": {
                 "security": [
@@ -1997,7 +2118,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "id": {
-                    "type": "integer"
+                    "type": "string"
                 },
                 "telefono": {
                     "type": "string"
@@ -2014,7 +2135,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "id": {
-                    "type": "integer"
+                    "type": "string"
                 },
                 "nombre_banco": {
                     "type": "string"
@@ -2033,6 +2154,9 @@ const docTemplate = `{
         "variedades_carolina_src_currency_DTOs.OperatorTariffItemDTO": {
             "type": "object",
             "properties": {
+                "id": {
+                    "type": "string"
+                },
                 "operadora": {
                     "type": "string"
                 },
@@ -2115,6 +2239,20 @@ const docTemplate = `{
                 }
             }
         },
+        "variedades_carolina_src_currency_DTOs.RecentRateDTO": {
+            "type": "object",
+            "properties": {
+                "fecha": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "promedio": {
+                    "type": "number"
+                }
+            }
+        },
         "variedades_carolina_src_currency_DTOs.UpdateBankDTO": {
             "type": "object",
             "properties": {
@@ -2153,6 +2291,9 @@ const docTemplate = `{
                 "tarifas"
             ],
             "properties": {
+                "operadora": {
+                    "type": "string"
+                },
                 "tarifas": {
                     "type": "array",
                     "items": {
@@ -2483,6 +2624,20 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "id": {
+                    "type": "string"
+                },
+                "nombre": {
+                    "type": "string"
+                }
+            }
+        },
+        "variedades_carolina_src_inventory_DTOs.LowStockProduct": {
+            "type": "object",
+            "properties": {
+                "cantidad": {
+                    "type": "integer"
+                },
+                "id_product_visual": {
                     "type": "string"
                 },
                 "nombre": {
