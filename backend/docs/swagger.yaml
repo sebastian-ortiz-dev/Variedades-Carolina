@@ -525,6 +525,13 @@ definitions:
       product_codigo_barra:
         type: string
     type: object
+  variedades_carolina_src_sales_DTOs.ListPaymentMethods:
+    properties:
+      id_movimiento:
+        type: string
+      nombre:
+        type: string
+    type: object
 info:
   contact:
     email: support@swagger.io
@@ -1738,6 +1745,27 @@ paths:
       summary: Minimum cash.
       tags:
       - Inventory
+  /sales/payment-methods:
+    get:
+      description: List the payment methods ordered by id.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            items:
+              $ref: '#/definitions/variedades_carolina_src_sales_DTOs.ListPaymentMethods'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/variedades_carolina_src_errors.HttpError'
+      security:
+      - BearerAuth: []
+      summary: List the payment methods.
+      tags:
+      - sales
 securityDefinitions:
   BearerAuth:
     description: 'Escribe ''Bearer '' seguido de tu token JWT Ejemplo: "Bearer tokenJWT"'

@@ -1194,6 +1194,7 @@ ALTER SEQUENCE ventas.motivos_devolucion_id_motivo_seq OWNED BY ventas.motivos_d
 
 CREATE TABLE IF NOT EXISTS ventas.movimiento_caja (
     id_movimiento integer NOT NULL,
+    id_movimiento_visual character varying(100) DEFAULT gen_random_uuid() NOT NULL,
     nombre character varying(100) NOT NULL
 );
 
@@ -3531,6 +3532,19 @@ FROM (VALUES
 ) AS v(id_visual, nombre)
 WHERE NOT EXISTS (
     SELECT 1 FROM inventario.movimientos m WHERE m.id_visual = v.id_visual
+);
+
+INSERT INTO ventas.movimiento_caja (nombre)
+SELECT v.nombre
+FROM (VALUES
+    ('Efectivo'),
+    ('Divisa'),
+    ('Pago Móvil'),
+    ('Punto de venta'),
+    ('Transferencia')
+) AS v(nombre)
+WHERE NOT EXISTS (
+    SELECT 1 FROM ventas.movimiento_caja m WHERE m.nombre = v.nombre
 );
 
 

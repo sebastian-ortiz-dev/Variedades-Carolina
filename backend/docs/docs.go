@@ -1923,6 +1923,40 @@ const docTemplate = `{
                     }
                 }
             }
+        },
+        "/sales/payment-methods": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "List the payment methods ordered by id.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "sales"
+                ],
+                "summary": "List the payment methods.",
+                "responses": {
+                    "200": {
+                        "description": "ok",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/variedades_carolina_src_sales_DTOs.ListPaymentMethods"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/variedades_carolina_src_errors.HttpError"
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
@@ -2726,6 +2760,17 @@ const docTemplate = `{
                     "type": "number"
                 },
                 "product_codigo_barra": {
+                    "type": "string"
+                }
+            }
+        },
+        "variedades_carolina_src_sales_DTOs.ListPaymentMethods": {
+            "type": "object",
+            "properties": {
+                "id_movimiento": {
+                    "type": "string"
+                },
+                "nombre": {
                     "type": "string"
                 }
             }

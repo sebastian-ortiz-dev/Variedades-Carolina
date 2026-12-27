@@ -9,6 +9,7 @@ import (
 	"variedades_carolina/src/cron"
 	"variedades_carolina/src/currency/routes"
 	"variedades_carolina/src/inventory/routes"
+	"variedades_carolina/src/sales/routes"
 	"variedades_carolina/src/middlewares"
 	"github.com/joho/godotenv"
 )
@@ -70,6 +71,9 @@ func main() {
 		
 		// routes of currency module
 		routesCurrency.RegisterCurrency(v1)
+
+		// routes of sales module
+		routesSales.Registersales(v1)
 
 		// routes of auth module
 		routesLogin.RegisterMe(v1)
